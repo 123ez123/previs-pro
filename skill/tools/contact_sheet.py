@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 P, R, OUTP = sys.argv[1:4]
 # macOS 使用自带的黑体显示中文，避免 Linux 字体路径缺失后回退成方框字。
 FONT = "/System/Library/Fonts/STHeiti Light.ttc" if sys.platform == "darwin" else "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+if sys.platform == "win32":
+    FONT = os.environ.get("PREVIS_FONT", "C:/Windows/Fonts/msyh.ttc")
 f = lambda n: ImageFont.truetype(FONT, n) if os.path.exists(FONT) else ImageFont.load_default()
 D = {s["id"]: s for s in json.load(open(os.path.join(P, "director.json")))["shots"]}
 DP = {s["id"]: s for s in json.load(open(os.path.join(P, "dp.json")))["shots"]}

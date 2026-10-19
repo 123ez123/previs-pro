@@ -1,3 +1,4 @@
+import sys
 """输入变更不得复用旧帧；错误必须留原始日志和阶段状态。"""
 import contextlib
 import importlib.util
@@ -66,7 +67,7 @@ class PipelineTests(unittest.TestCase):
         # 用确定不存在的预检数据触发真实子进程失败，尚未调用昂贵 Blender。
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
-            with patch.dict('os.environ', {'BLENDER': shutil.which('true') or '/usr/bin/true'}):
+            with patch.dict('os.environ', {'BLENDER': sys.executable}):
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     rc = pipeline.main([str(project), 'out', 'contact'])
             status = json.loads((project/'out/pipeline_status.json').read_text())
@@ -100,7 +101,7 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
             (project/'director.json').write_text('{"shots":[{"id":"SH01"}]}')
-            with patch.dict('os.environ', {'BLENDER': shutil.which('true')}):
+            with patch.dict('os.environ', {'BLENDER': sys.executable}):
                 with patch.object(pipeline.subprocess, 'run', return_value=SimpleNamespace(returncode=0)) as run:
                     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                         rc = pipeline.main([str(project), 'out', 'check', '--shots=SH999'])
@@ -121,7 +122,7 @@ class PipelineTests(unittest.TestCase):
                     (project/'out/qa_report.json').write_text('{}')
                 return SimpleNamespace(returncode=0)
 
-            with patch.dict('os.environ', {'BLENDER': shutil.which('true')}):
+            with patch.dict('os.environ', {'BLENDER': sys.executable}):
                 with patch.object(pipeline.subprocess, 'run', side_effect=mock_process):
                     with patch.object(pipeline.subprocess, 'check_output', return_value='Blender mock\n'):
                         with contextlib.redirect_stdout(io.StringIO()):
@@ -154,7 +155,7 @@ class PipelineTests(unittest.TestCase):
                         return SimpleNamespace(returncode=accept_rc)
                     return SimpleNamespace(returncode=0)
 
-                with patch.dict('os.environ', {'BLENDER': shutil.which('true')}):
+                with patch.dict('os.environ', {'BLENDER': sys.executable}):
                     with patch.object(pipeline.subprocess, 'run', side_effect=mock_process):
                         with patch.object(pipeline.subprocess, 'check_output', return_value='Blender mock\n'):
                             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

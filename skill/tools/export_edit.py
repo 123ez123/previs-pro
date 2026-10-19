@@ -30,6 +30,11 @@ def main():
     E = os.path.join(R, "export"); os.makedirs(E + "/clips", exist_ok=True); os.makedirs(E + "/first_frames", exist_ok=True)
     # macOS 没有 Linux 的字体目录，镜头编号使用系统自带的 Arial；其他平台保持原路径。
     FONT = "/System/Library/Fonts/Supplemental/Arial.ttf" if sys.platform == "darwin" else "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    if sys.platform == "win32":
+        font_source = os.environ.get("PREVIS_FONT", "C:/Windows/Fonts/msyh.ttc")
+        FONT = "previs_font.ttf"
+        if os.path.abspath(font_source) != os.path.abspath(FONT):
+            shutil.copyfile(font_source, FONT)
     clips = []; prompts = []
     # v7 colour legend + hand-off sheet (idea from scenario-labs scenario-blender-blockout, MIT; see skill/NOTICE)
     QA = read_json(os.path.join(R, "qa_report.json")) if os.path.exists(os.path.join(R, "qa_report.json")) else {}

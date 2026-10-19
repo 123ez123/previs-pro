@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "audio": "silent",
+    "overlays": false,
+    "max_seconds": 30
+  },
+  "generation": {
+    "style": "真人电影质感，自然光线与真实材质",
+    "bgm": false,
+    "audio": ["dialogue", "sfx"],
+    "opening": "以 @00_预演视频.mp4 为构图与运镜参考，结合最终的图片资产，生成一段真人电影质感的最终视频。"
+  },
+  "assets": {
+    "hero_ref": {
+      "path": "references/角色/人物参考.png",
+      "file": "01_人物参考.png",
+      "description": "人物外形与服装参考"
+    }
+  },
+  "roles": {
+    "hero": {
+      "name": "人物",
+      "asset": "hero_ref",
+      "voice_ref": "@人物音色"
+    }
+  },
+  "segments": [
+    {
+      "id": "SEG01",
+      "title": "示例段落",
+      "shots": ["SH01"],
+      "assets": ["hero_ref"],
+      "roles": ["hero"],
+      "emotion": "克制而专注，以眼神和停顿表现犹豫",
+      "space": "人物位于画面左侧，面向右侧门口",
+      "performances": {
+        "SH01": "人物先停步观察，再缓慢抬眼；镜头保持稳定的中景。"
+      },
+      "fixes": ["保持人物发型和服装连续"],
+      "sfx": ["轻微脚步声"]
+    }
+  ]
+}

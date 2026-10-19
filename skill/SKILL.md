@@ -77,6 +77,12 @@ python3 "$T/accept.py" "$PROJ" "$PROJ/final_r1" --stage final --video "$PROJ/fin
 
 用户要看工作过程时打开已保存工程和当前预览，告诉其确切输出位置。最终用可点击视频链接/预览交付，不能只说“已生成”。正式报告包括：完整路径、ffprobe 时长/帧数/24 fps 及与渲染帧数一致的核对、完整 G/S 表与结论、QA 每轮字段修改、镜头/场景时长、声明静止及理由、各阶段耗时、未完成项。草稿用同样真实数据，并明确“未通过正式验收”。
 
+## 可选：纯净分段交接与摄影复核
+
+用户要求视频模型交接包时，使用 [交接流程](references/HANDOFF_WORKFLOW.md) 与 `templates/handoff_contract.example.json` 建立项目内 `handoff.json`；模板中的素材路径和表演必须按项目填写。该入口独立于原成片导出：每段独立文件夹，原生720P/24fps、≤30秒、完全静音且无叠加文字，附对应图片、提示词与核验。最终生成的对白、音效和BGM要求另写入协议，不从静音预演推断。先审一段仅在用户要求时执行。
+
+摄影和对白复核使用 `tools/shot_language_review.py`；实际机位复核使用 `tools/capture_camera_evidence.py` + `tools/review_continuity.py`。它们给出证据与待复核项，不自动修改机位或代替视觉审片，不改变G1–G13。完整职责和串并行规则见 [工作室流转](references/STUDIO_WORKFLOW.md)。
+
 ## 数据不变量与实现参考
 
 - Z 向上、米制，人物参考身高 1.75 m；yaw 0 面向 +Y。

@@ -53,3 +53,30 @@
 独立前向复核后的修正（同属上述文件）：`pipeline.py`显式解析所有受支持的Blender附加参数，规范化`--shots=SH02`，拒绝未知参数；在TTS前拒绝空/未知/重复镜头，状态记录实际范围；在昂贵步骤前校验显式spec及交付时默认spec的存在、可读JSON结构；`--deliver`拒绝关闭运动代理，`--save 0`真正不保存工程。补齐相应回归。`accept.py`的完整成片技术通过字段命名为`full_technical_pass`，避免草稿技术通过被误读为正式/视觉批准；主说明同步区分preview_ready与正式档待视觉审片状态。
 
 最终验证结果：51项回归测试全部通过（6.343秒），quick_validate通过；原/新Blender小fixture像素一致。完整market副本4镜443帧，18.458333秒，480×270/24fps，实际JPEG、timing、ffprobe帧数一致；G1–G13和S min_pov全部PASS。同输入续跑不改写443张JPEG。修正后完整入口再次验证通过，full_technical_pass仅表技术验收，保留视觉审片待办。T12的74个文本/JSON、原示例与模板78文件哈希未变。完整报告、原始验收和备份在本次outputs/previs-pro_技能升级_20261019/。
+
+## 2026-10-19：对白焦点与镜头语言只读诊断
+
+用户授权：新增独立只读诊断工具和测试，并补充 DIRECTOR/DP 角色说明；不改核心工具、镜头 JSON、阈值或 EP14 项目。任务备份位于 work/skill_upgrade/handoff_review_20261019_214213/。
+
+- 新增 tools/shot_language_review.py：命令行接受 PROJECT 与必填 --output PATH，读取 director.json、dp.json 和可选 timing.json，输出 JSON 复核报告，不写项目输入。报告检查可见对白 speaker 与 DP subject/over 的差异、明确画外对白及插入/群像等合法选择、长时间听者近景对白、连续近景和 ELS、动作节拍的窄景别/静止或仅推镜覆盖，以及情绪曲线转折处覆盖未变化。每项提供镜头证据与可选导演问题；不强制“说话拍说话者”、比例或运镜，也不自动改镜头。DP 的 OTS 元数据不作为真实肩部可见证据。可读 shot.review_note、director camera_motion.hold_reason、DP static_reason 和 moves[].hold_reason 作为明确例外说明。
+- 新增 tools/tests/test_shot_language_review.py：8项临时夹具测试覆盖长句听者近景、画外道具插入、合理短反应、有意重复运镜、近景/ELS长串、动作节拍覆盖、情绪转折覆盖、CLI输出与只读性。
+- DIRECTOR/DP 新增可选“空间→关系→行动/细节→反应→结果”与开场/转折覆盖思考说明；不要求每镜或每节拍齐全，不设比例配额。
+- 本轮测试：test_shot_language_review.py 8 tests PASS。真实 EP14 只读运行结果另按命令输出检查；工具不会自动改写剧本或项目数据。
+
+镜头语言诊断器（2026-10-19）：新增 `tools/shot_language_review.py` 与 `tools/tests/test_shot_language_review.py`；DIRECTOR/DP 增补可选的空间、关系、行动、反应、结果覆盖思路，以及开场/转折时摄影变化的动机原则。工具只读 `director.json`、`dp.json` 和可选 `timing.json`，提供 CLI `PROJECT --output PATH`，按场景/beat输出景别、机位角度、placement/OTS元数据、镜头运动家族及逐镜重复覆盖串；检查对白主体差异、长时间听者近景、动作beat覆盖与情绪转折覆盖。离画对白、group、insert、明确反应意图和 review_note/hold_reason 会作为合法选择或解释记录；OTS字段不证明肩部实际可见。所有结果均为带证据的复核建议，无硬性比例、强制谁说话拍谁、自动修改或G13运动要求。
+
+验证：独立诊断器测试11项通过；全套 `tools/tests` 共84项通过、1项跳过。对 `projects/ep14_ai_rooftop` 只读运行得63镜、2场、38句对白、0项对白主体差异、0条长听者对白、1条长近景串、0条ELS串、13项合法选择，合计1项复核提示。输出报告写入系统临时目录；未启动Blender。
+
+镜头语言诊断器回归修正（2026-10-19）：读取 `timing.json` 时现同时索引shot内嵌套lines（优先于top-level旧式lines），并采用timing实际offscreen标记。长整句占据听者CU/MCU大部分时长，无论offscreen标记或泛化“听者反应”字样都会生成REVIEW；仅独立review_note/hold_reason可解释豁免，insert、also_in_frame群像和短反应例外保留。回归覆盖嵌套时码、offscreen长反应、独立理由豁免。诊断器测试12项通过，全套共94项，93项通过、1项跳过。EP14 revision_r3_baseline检出SH14/SH16/SH39三条长听者对白；当前项目验收R4为0条，未出现当前版本过度误报。
+
+
+
+## 2026-10-19：前四项交付优化最终整合
+
+授权与范围：谨慎增加交付协议、独立纯净分段导出、对白/镜头语言诊断、动态实际机位轴线诊断；保留原结构与G1–G13。完整技能备份和基线SHA见 work/skill_upgrade/handoff_review_20261019_214213/。
+
+新增工具：handoff_contract.py、export_handoff.py、shot_language_review.py、capture_camera_evidence.py、review_continuity.py及对应四个测试文件；新增handoff_contract.example.json、HANDOFF_WORKFLOW.md、STUDIO_WORKFLOW.md。原SKILL/DIRECTOR/DP/QA仅补充入口、摄影覆盖思路与职责。旧核心工具、示例和原模板未改。
+
+最终回归：共95项，94项通过、1项Windows符号链接测试跳过。真实首段393帧/16.375秒/1280×720/24fps，无音轨或字幕轨；原EP14的262个文本、JSON及blend文件未变。旧R2检出三条长听者对白，当前R4为零；保存相机各10镜50样本，旧R3五处切镜换侧，当前零处；各有一镜证据不足，当前一处切换证据不足，未强行判PASS。源manifest缺失明确记录unverified。来源文件哈希清单包含存在的blocking.json，交付目录不能处于旧渲染目录中。
+
+完整报告：outputs/previs-pro_交付与镜头诊断升级_20261019/升级报告.md。未改已验收工程、原渲染入口或物理/相机求解器，未声称自动丰富摄影或完成全帧轴线证明。
