@@ -1,0 +1,231 @@
+{
+ "scenes": [
+  {
+   "scene_id": "S1",
+   "story_spine": "小雨逛早市，被香味和街口的车吸引",
+   "scene_purpose": "建立日常、热闹的街",
+   "dramatic_question": "她会停在哪？",
+   "pov_character": "xiaoyu",
+   "objectives": [],
+   "subtext": "",
+   "emotional_curve": [
+    {
+     "beat": "A1",
+     "tension": 1,
+     "tone": "闲"
+    },
+    {
+     "beat": "A2",
+     "tension": 2,
+     "tone": "被吸引"
+    }
+   ],
+   "peak_beat": "A2",
+   "visual_concept": "两排摊位夹出的纵深，人流在背景滑过",
+   "motifs": [],
+   "axis_and_screen_direction": "小雨一直向 +Y（画面纵深）走",
+   "mode": "animation",
+   "exaggeration_level": "轻"
+  }
+ ],
+ "shots": [
+  {
+   "id": "SH01",
+   "seq": "Q1",
+   "beat": "A1",
+   "dramatic_intent": "穿过早市",
+   "audience_focus": "小雨在人流中",
+   "subject": "xiaoyu.head",
+   "shot_size": "LS",
+   "angle": "high",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "穿过早市",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "舒缓",
+   "actions": [
+    {
+     "actor": "xiaoyu",
+     "verb": "步行",
+     "intent": "逛早市",
+     "intensity": 2,
+     "speed_feel": "正常",
+     "ref_speed": "1.3 m/s",
+     "weight": "轻",
+     "physical_reference": "真实人体",
+     "anticipation": "身体前倾",
+     "impact": "脚步落地",
+     "follow_through": "重心前移"
+    }
+   ],
+   "dialogue": [],
+   "why_this_shot": "建立空间：摊位、树、路灯、人流",
+   "subjective": "objective",
+   "cut_in": "",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "continuity": "",
+   "sound_cue": "",
+   "health_flags": [
+    {
+     "flag": "no_insert",
+     "justification": "20 秒的日常小段，以人和空间为主，不插细节（导演决定）"
+    },
+    {
+     "flag": "few_close_shots",
+     "justification": "只有一个情绪点，用 CU + POV 承担"
+    }
+   ]
+  },
+  {
+   "id": "SH02",
+   "seq": "Q1",
+   "beat": "A1",
+   "dramatic_intent": "边走边看摊位",
+   "audience_focus": "小雨和两侧摊位",
+   "subject": "xiaoyu.head",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "边走边看摊位",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "舒缓",
+   "actions": [
+    {
+     "actor": "xiaoyu",
+     "verb": "步行",
+     "intent": "逛早市",
+     "intensity": 2,
+     "speed_feel": "正常",
+     "ref_speed": "1.3 m/s",
+     "weight": "轻",
+     "physical_reference": "真实人体",
+     "anticipation": "身体前倾",
+     "impact": "脚步落地",
+     "follow_through": "重心前移"
+    }
+   ],
+   "dialogue": [],
+   "why_this_shot": "侧跟，让摊位在前景滑过",
+   "subjective": "objective",
+   "cut_in": "",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "continuity": "",
+   "sound_cue": "",
+   "health_flags": []
+  },
+  {
+   "id": "SH03",
+   "seq": "Q1",
+   "beat": "A2",
+   "dramatic_intent": "闻到香味停下",
+   "audience_focus": "小雨的脸",
+   "subject": "xiaoyu.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "闻到香味停下",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "稍长",
+   "actions": [
+    {
+     "actor": "xiaoyu",
+     "verb": "放慢脚步",
+     "intent": "逛早市",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "0.3 m/s",
+     "weight": "轻",
+     "physical_reference": "真实人体",
+     "anticipation": "身体前倾",
+     "impact": "脚步落地",
+     "follow_through": "重心前移"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "xiaoyu",
+     "line": "好香啊……",
+     "offscreen": false
+    }
+   ],
+   "why_this_shot": "情绪点：被香味吸引（CU）",
+   "subjective": "objective",
+   "cut_in": "",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "continuity": "",
+   "sound_cue": "",
+   "health_flags": [
+    {
+     "flag": "speaker_gets_shot",
+     "justification": "情绪点就是她自己的反应：CU 拍说话者即反应"
+    },
+    {
+     "flag": "no_offscreen_dialogue",
+     "justification": "SH04 的「咦？」压在 POV 上"
+    }
+   ]
+  },
+  {
+   "id": "SH04",
+   "seq": "Q1",
+   "beat": "A2",
+   "dramatic_intent": "抬头看街口驶过的车",
+   "audience_focus": "街口的车",
+   "subject": [
+    0,
+    16.8,
+    1.0
+   ],
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "pan",
+    "motivation": "抬头看街口驶过的车",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短",
+   "actions": [
+    {
+     "actor": "xiaoyu",
+     "verb": "抬头望向",
+     "intent": "逛早市",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "0.2 m/s",
+     "weight": "轻",
+     "physical_reference": "真实人体",
+     "anticipation": "身体前倾",
+     "impact": "脚步落地",
+     "follow_through": "重心前移"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "xiaoyu",
+     "line": "咦？",
+     "offscreen": true
+    }
+   ],
+   "why_this_shot": "她的主观视线：车从街口驶过",
+   "subjective": "pov",
+   "cut_in": "",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "continuity": "",
+   "sound_cue": "",
+   "health_flags": []
+  }
+ ]
+}

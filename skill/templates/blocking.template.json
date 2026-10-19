@@ -1,0 +1,5 @@
+{"fps":24,"sequences":[{"id":"Q1","location":"L1","tracks":[
+ {"actor":"name","events":[{"t":0,"op":"place","pos":[0,0,0],"yaw":0,"pose":"stand"},{"t":"SH01+0.5","op":"move","to":[2,0],"verb":"walk","show_in":"SH01"}]},
+ {"prop":"keys","events":[{"t":0,"op":"attach","actor":"name","part":"hand_R"},{"t":"SH02+0.8","op":"throw","verb":"slam_throw","to":[0.2,0.4,0.76],"bounce":0.1,"show_in":"SH03"}]},
+ {"door":"door_a","events":[{"t":0,"op":"place","angle":85},{"t":"@keys.impact+0.5","op":"door","to":0,"verb":"door_slam","show_in":"SH04"}]},
+ {"vehicle":"car","events":[{"t":0,"op":"place","pos":[0,0,0],"yaw":0},{"t":1,"op":"drive","verb":"car_race","path":[[0,300]],"v_end":55}]}]}]}

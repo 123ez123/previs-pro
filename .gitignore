@@ -1,0 +1,25 @@
+# 本机环境、密钥与缓存
+.venv/
+venv/
+env.sh
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pem
+*.key
+
+# 个人项目、验证副本与重型渲染产物
+/projects/
+/test_market/
+/work/
+/outputs/
+*.blend
+*.blend1
+*.blend2
+*.mp4
+*.wav
+*.mp3
+*.log

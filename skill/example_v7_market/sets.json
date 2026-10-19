@@ -1,0 +1,304 @@
+{
+ "world_color": "#a9bccf",
+ "world_strength": 1.0,
+ "camera_fill": 30,
+ "locations": {
+  "L1": {
+   "spec": "早市小街：街宽约 8 m，沿 +Y；两侧摊位 x=±4，树/路灯 x=±6.2，楼 x=±11；y=16 是横向马路。",
+   "prims": [
+    {
+     "type": "box",
+     "name": "ground",
+     "center": [
+      0,
+      2,
+      -0.05
+     ],
+     "size": [
+      70,
+      70,
+      0.1
+     ],
+     "color": "#6b6f73"
+    },
+    {
+     "type": "box",
+     "name": "road",
+     "center": [
+      0,
+      16,
+      0.0
+     ],
+     "size": [
+      70,
+      6,
+      0.02
+     ],
+     "color": "#3e4247"
+    },
+    {
+     "type": "stall",
+     "name": "stall_e0",
+     "pos": [
+      4.0,
+      -6
+     ],
+     "facing": 90,
+     "tier": "shaped",
+     "color": "#a0784a"
+    },
+    {
+     "type": "stall",
+     "name": "stall_w0",
+     "pos": [
+      -4.0,
+      -4.5
+     ],
+     "facing": -90,
+     "tier": "shaped",
+     "color": "#8f7350"
+    },
+    {
+     "type": "stall",
+     "name": "stall_e1",
+     "pos": [
+      4.0,
+      -1.5
+     ],
+     "facing": 90,
+     "tier": "shaped",
+     "color": "#8a6a50"
+    },
+    {
+     "type": "stall",
+     "name": "stall_w1",
+     "pos": [
+      -4.0,
+      0.0
+     ],
+     "facing": -90,
+     "tier": "shaped",
+     "color": "#a3825c"
+    },
+    {
+     "type": "stall",
+     "name": "stall_e2",
+     "pos": [
+      4.0,
+      3
+     ],
+     "facing": 90,
+     "tier": "shaped",
+     "color": "#9a7b55"
+    },
+    {
+     "type": "stall",
+     "name": "stall_w2",
+     "pos": [
+      -4.0,
+      4.5
+     ],
+     "facing": -90,
+     "tier": "shaped",
+     "color": "#7f6448"
+    },
+    {
+     "type": "tree",
+     "name": "tree_e0",
+     "pos": [
+      6.2,
+      -9
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "lamp",
+     "name": "lamp_w0",
+     "pos": [
+      -6.2,
+      -7
+     ],
+     "tier": "shaped",
+     "facing": -90
+    },
+    {
+     "type": "tree",
+     "name": "tree_e1",
+     "pos": [
+      6.2,
+      -3.5
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "lamp",
+     "name": "lamp_w1",
+     "pos": [
+      -6.2,
+      -1.5
+     ],
+     "tier": "shaped",
+     "facing": -90
+    },
+    {
+     "type": "tree",
+     "name": "tree_e2",
+     "pos": [
+      6.2,
+      6.5
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "lamp",
+     "name": "lamp_w2",
+     "pos": [
+      -6.2,
+      8.5
+     ],
+     "tier": "shaped",
+     "facing": -90
+    },
+    {
+     "type": "building",
+     "name": "bld_e0",
+     "pos": [
+      11,
+      -8
+     ],
+     "facing": 90,
+     "size": [
+      9,
+      6,
+      9
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "building",
+     "name": "bld_w0",
+     "pos": [
+      -11,
+      -8
+     ],
+     "facing": -90,
+     "size": [
+      9,
+      6,
+      12
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "building",
+     "name": "bld_e1",
+     "pos": [
+      11,
+      2
+     ],
+     "facing": 90,
+     "size": [
+      9,
+      6,
+      9
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "building",
+     "name": "bld_w1",
+     "pos": [
+      -11,
+      2
+     ],
+     "facing": -90,
+     "size": [
+      9,
+      6,
+      12
+     ],
+     "tier": "shaped"
+    },
+    {
+     "type": "rock",
+     "name": "rock0",
+     "pos": [
+      2.6,
+      9.5
+     ],
+     "tier": "rough"
+    },
+    {
+     "type": "parked_vehicle",
+     "name": "van0",
+     "pos": [
+      -7.5,
+      11
+     ],
+     "facing": 0,
+     "tier": "shaped",
+     "color": "#d8d8d0"
+    }
+   ],
+   "lights": [
+    {
+     "type": "sun",
+     "rot": [
+      50,
+      0,
+      30
+     ],
+     "energy": 3,
+     "color": "#fff1dc"
+    }
+   ],
+   "crowd": {
+    "count": 10,
+    "area": [
+     -6.5,
+     -11,
+     6.5,
+     12
+    ],
+    "speed": [
+     0.6,
+     1.2
+    ],
+    "seed": 3
+   },
+   "traffic": [
+    {
+     "lane": [
+      [
+       -32,
+       16.8
+      ],
+      [
+       32,
+       16.8
+      ]
+     ],
+     "count": 1,
+     "speed": 8.0,
+     "start": 13.2,
+     "color": "#3b6fa0"
+    }
+   ]
+  }
+ },
+ "actors": {
+  "xiaoyu": {
+   "hero": true,
+   "height": 1.62,
+   "desc": "小雨（20岁女生，浅色外套）",
+   "voice": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   }
+  }
+ },
+ "props": {},
+ "doors": {},
+ "vehicles": {}
+}

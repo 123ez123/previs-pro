@@ -1,0 +1,294 @@
+{
+ "_note": "v6 片段示例：把需要的部分合并进你的 sets.json / blocking.json。坐标：沙滩在 y>0，海在 y<0，海岸线 y=0。",
+ "sets_fragment": {
+  "sky_color": "#9cc3e0",
+  "world_color": "#9cc3e0",
+  "world_strength": 0.8,
+  "locations": {
+   "BEACH": {
+    "spec": "沙滩，海岸线沿 x 轴（y=0），陆地 +Y，海 -Y；沙面 z=0",
+    "prims": [
+     {
+      "name": "sand",
+      "type": "box",
+      "center": [
+       0,
+       40,
+       -0.05
+      ],
+      "size": [
+       300,
+       80,
+       0.1
+      ],
+      "color": "#cdb88f"
+     }
+    ],
+    "water": {
+     "level": -0.03,
+     "area": [
+      -150,
+      -260,
+      150,
+      0
+     ],
+     "color": "#2f6f8f",
+     "shallow_color": "#86c9d2",
+     "swell": {
+      "amp": 0.06,
+      "wavelength": 9,
+      "dir_deg": 0
+     },
+     "shore": {
+      "axis": "y",
+      "line": 0.0,
+      "land": 1,
+      "beach_z": 0.0,
+      "rest": 0.3
+     }
+    },
+    "ambience": {
+     "sea": 0.06,
+     "wind": 0.025
+    },
+    "footsteps": "sand",
+    "lights": [
+     {
+      "type": "sun",
+      "pos": [
+       0,
+       0,
+       30
+      ],
+      "rot": [
+       40,
+       0,
+       30
+      ],
+      "energy": 3.0,
+      "color": "#fff1dc"
+     }
+    ]
+   }
+  },
+  "actors": {
+   "ahai": {
+    "height": 1.75,
+    "color": "#3d6b9a",
+    "desc": "阿海（30岁渔民，藏蓝外套、白色帆布鞋）"
+   }
+  },
+  "props": {
+   "shoe_R": {
+    "size": [
+     0.11,
+     0.27,
+     0.1
+    ],
+    "color": "#f2f2f2",
+    "desc": "白色帆布鞋"
+   },
+   "spray": {
+    "size": [
+     1.4,
+     0.8,
+     0.9
+    ],
+    "color": "#eef6fa",
+    "vfx": true,
+    "alpha": 0.7
+   }
+  },
+  "vehicles": {
+   "boat": {
+    "type": "boat",
+    "size": [
+     4.6,
+     1.6,
+     0.75
+    ],
+    "color": "#8a5a3a",
+    "draft": 0.2,
+    "floor": 0.12,
+    "seats": [
+     -1.3,
+     0.3
+    ],
+    "outboard": true,
+    "engine": {
+     "kind": "boat_motor",
+     "gain": 0.06
+    },
+    "desc": "旧木质小渔船"
+   }
+  }
+ },
+ "blocking_fragment": {
+  "sequences": [
+   {
+    "id": "Q1",
+    "location": "BEACH",
+    "tracks": [
+     {
+      "actor": "ahai",
+      "events": [
+       {
+        "t": 0,
+        "op": "place",
+        "pos": [
+         0,
+         2.3,
+         0
+        ],
+        "yaw": 180,
+        "pose": "lie_back"
+       },
+       {
+        "t": "@wet+0.6",
+        "op": "get_up",
+        "speed": "startled",
+        "show_in": "SH02"
+       },
+       {
+        "t": "@ahai.up+0.4",
+        "op": "move",
+        "to": [
+         1.6,
+         -0.3
+        ],
+        "verb": "walk",
+        "show_in": "SH03",
+        "mark": "walk_end"
+       },
+       {
+        "t": "@ahai.walk_end",
+        "op": "board",
+        "vehicle": "boat",
+        "seat": 0,
+        "via": "step",
+        "show_in": "SH03"
+       },
+       {
+        "t": "@boat.beached+0.5",
+        "op": "alight",
+        "to": [
+         40.6,
+         -0.4
+        ],
+        "via": "jump",
+        "show_in": "SH09"
+       }
+      ]
+     },
+     {
+      "prop": "shoe_R",
+      "events": [
+       {
+        "t": 0,
+        "op": "attach",
+        "actor": "ahai",
+        "part": "sole_R",
+        "offset": [
+         0,
+         0.06,
+         0.05
+        ],
+        "orient": true
+       }
+      ]
+     },
+     {
+      "vehicle": "boat",
+      "events": [
+       {
+        "t": 0,
+        "op": "place",
+        "pos": [
+         1.6,
+         -2.9,
+         0
+        ],
+        "yaw": 180
+       },
+       {
+        "t": "@ahai.boarded+1.0",
+        "op": "drive",
+        "verb": "motorboat",
+        "path": [
+         [
+          1.6,
+          -30
+         ],
+         [
+          20,
+          -60
+         ]
+        ],
+        "v_end": 6.0,
+        "show_in": "SH05"
+       },
+       {
+        "t": "SH08+0.2",
+        "op": "drive",
+        "verb": "motorboat_beach",
+        "v0": 6.0,
+        "path": [
+         [
+          40.6,
+          -2.9
+         ]
+        ],
+        "mark": "beached",
+        "show_in": "SH08"
+       }
+      ]
+     },
+     {
+      "water": "sea",
+      "events": [
+       {
+        "t": "SH01+1.6",
+        "op": "swash",
+        "reach_to": "ahai.sole_R",
+        "over": 0.25,
+        "mark": "wet",
+        "show_in": "SH01"
+       },
+       {
+        "t": "SH07+0.9",
+        "op": "crest",
+        "target": "veh:boat.front",
+        "height": 0.5,
+        "width": 6,
+        "name": "crest1",
+        "show_in": "SH07"
+       }
+      ]
+     },
+     {
+      "prop": "spray",
+      "events": [
+       {
+        "t": "@crest1.hit",
+        "op": "burst",
+        "vehicle": "boat",
+        "offset": [
+         0,
+         2.3,
+         0.5
+        ],
+        "vel": [
+         0,
+         -2.5,
+         3.5
+        ],
+        "dur": 1.0,
+        "show_in": "SH07"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

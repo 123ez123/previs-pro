@@ -1,0 +1,142 @@
+{
+ "fps": 24,
+ "shots": [
+  {
+   "id": "SH01",
+   "seq": "Q1",
+   "start": 0.0,
+   "dur": 6.666666666666667,
+   "frames": 160,
+   "gstart": 1,
+   "gend": 160,
+   "lines": [],
+   "base_dur": 2.4,
+   "dialogue_end": 0,
+   "action_need": 6.675,
+   "trim": 0.0
+  },
+  {
+   "id": "SH02",
+   "seq": "Q1",
+   "start": 6.666666666666667,
+   "dur": 6.958333333333333,
+   "frames": 167,
+   "gstart": 161,
+   "gend": 327,
+   "lines": [],
+   "base_dur": 2.4,
+   "dialogue_end": 0,
+   "action_need": 6.949,
+   "trim": 0.0
+  },
+  {
+   "id": "SH03",
+   "seq": "Q1",
+   "start": 13.625,
+   "dur": 2.4166666666666665,
+   "frames": 58,
+   "gstart": 328,
+   "gend": 385,
+   "lines": [
+    {
+     "key": "SH03_0",
+     "char": "xiaoyu",
+     "line": "好香啊……",
+     "at": 0.25,
+     "dur": 0.591,
+     "offscreen": false
+    }
+   ],
+   "base_dur": 2.4,
+   "dialogue_end": 1.291,
+   "action_need": 0.0,
+   "trim": 0.0
+  },
+  {
+   "id": "SH04",
+   "seq": "Q1",
+   "start": 16.041666666666668,
+   "dur": 2.4166666666666665,
+   "frames": 58,
+   "gstart": 386,
+   "gend": 443,
+   "lines": [
+    {
+     "key": "SH04_0",
+     "char": "xiaoyu",
+     "line": "咦？",
+     "at": 0.25,
+     "dur": 0.275,
+     "offscreen": true
+    }
+   ],
+   "base_dur": 2.4,
+   "dialogue_end": 0.975,
+   "action_need": 0.0,
+   "trim": 0.0
+  }
+ ],
+ "lines": [
+  {
+   "key": "SH03_0",
+   "char": "xiaoyu",
+   "line": "好香啊……",
+   "at": 0.25,
+   "dur": 0.591,
+   "offscreen": false,
+   "shot": "SH03",
+   "gtime": 13.875
+  },
+  {
+   "key": "SH04_0",
+   "char": "xiaoyu",
+   "line": "咦？",
+   "at": 0.25,
+   "dur": 0.275,
+   "offscreen": true,
+   "shot": "SH04",
+   "gtime": 16.291666666666668
+  }
+ ],
+ "total_sec": 18.458333333333332,
+ "markers": {
+  "Q1:x_mid": 6.55514488211263,
+  "Q1:xiaoyu.x_mid": 6.55514488211263,
+  "Q1:x_stop": 13.495233939819288,
+  "Q1:xiaoyu.x_stop": 13.495233939819288,
+  "Q1:x_look": 21.393354975713184,
+  "Q1:xiaoyu.x_look": 21.393354975713184
+ },
+ "auto_adjust": {
+  "SH01": 4.267,
+  "SH02": 4.558
+ },
+ "notes": [
+  "SH01: 动作窗口并集需要 6.67s > 基础 2.40s → 延长 4.28s",
+  "SH02: 动作窗口并集需要 6.95s > 基础 2.40s → 延长 4.55s"
+ ],
+ "events": [
+  {
+   "seq": "Q1",
+   "ent": "xiaoyu",
+   "op": "move",
+   "verb": "walk",
+   "t0": 0.3,
+   "t1": 6.55514488211263,
+   "tref": 0.3,
+   "show_in": "SH01",
+   "cut_on_action": false
+  },
+  {
+   "seq": "Q1",
+   "ent": "xiaoyu",
+   "op": "move",
+   "verb": "walk",
+   "t0": 6.85514488211263,
+   "t1": 13.495233939819288,
+   "tref": "@x_mid+0.3",
+   "show_in": "SH02",
+   "cut_on_action": false
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "shots": [
+  {
+   "id": "SH01",
+   "subject": "xiaoyu.head",
+   "framing": "LS",
+   "lens_mm": 28,
+   "placement": "front",
+   "azimuth": 180,
+   "height": "high",
+   "moves": [
+    {
+     "type": "follow"
+    }
+   ],
+   "motivation": "高位跟拍穿过早市",
+   "rig": "tripod",
+   "occlusion": "无",
+   "base": "follow"
+  },
+  {
+   "id": "SH02",
+   "subject": "xiaoyu.head",
+   "framing": "MS",
+   "lens_mm": 35,
+   "placement": "front",
+   "azimuth": 90,
+   "height": "chest",
+   "moves": [
+    {
+     "type": "follow"
+    }
+   ],
+   "motivation": "侧跟，摊位前景滑过",
+   "rig": "tripod",
+   "occlusion": "无",
+   "base": "follow"
+  },
+  {
+   "id": "SH03",
+   "subject": "xiaoyu.head",
+   "framing": "CU",
+   "lens_mm": 50,
+   "placement": "front",
+   "azimuth": 20,
+   "height": "eye",
+   "moves": [
+    {
+     "type": "push_in"
+    }
+   ],
+   "motivation": "慢推进她被香味吸引的脸",
+   "rig": "tripod",
+   "occlusion": "无"
+  },
+  {
+   "id": "SH04",
+   "subject": [
+    0,
+    16.8,
+    1.0
+   ],
+   "framing": "LS",
+   "lens_mm": 35,
+   "placement": "pov",
+   "pov_of": "xiaoyu",
+   "size_free": true,
+   "moves": [
+    {
+     "type": "pan"
+    }
+   ],
+   "motivation": "主观视线跟着驶过的车",
+   "rig": "tripod",
+   "occlusion": "无"
+  }
+ ]
+}

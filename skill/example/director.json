@@ -1,0 +1,1821 @@
+{
+ "scenes": [
+  {
+   "scene_id": "S1",
+   "story_spine": "倔强的小满想让沉默的父亲去送别要远走的母亲；父亲用沉默掩饰害怕，最终在女儿的眼泪前放下自尊，载她追上末班车。",
+   "scene_purpose": "建立父女僵局与未说出口的爱；以摔门为第一幕高潮，以一次轻抛钥匙完成转折",
+   "dramatic_question": "老周会不会去送阿琳？",
+   "pov_character": "小满（B5-B7 切到老周）",
+   "objectives": [
+    {
+     "character": "xiaoman",
+     "wants": "让爸爸去送妈妈",
+     "obstacle": "爸爸的沉默与自尊",
+     "tactics": [
+      "提醒时间",
+      "直接问",
+      "激将",
+      "离开"
+     ]
+    },
+    {
+     "character": "dad",
+     "wants": "不在女儿面前崩溃",
+     "obstacle": "女儿逼问",
+     "tactics": [
+      "转移话题",
+      "推卸",
+      "发怒",
+      "让步"
+     ]
+    }
+   ],
+   "subtext": "老周说'她自己要走的'=我被抛下了，我很疼；倒拿的报纸=他根本没在看",
+   "emotional_curve": [
+    {
+     "beat": "B1",
+     "tension": 1,
+     "tone": "安静、等待"
+    },
+    {
+     "beat": "B2",
+     "tension": 2,
+     "tone": "冷"
+    },
+    {
+     "beat": "B3",
+     "tension": 4,
+     "tone": "刺痛"
+    },
+    {
+     "beat": "B4",
+     "tension": 5,
+     "tone": "爆发"
+    },
+    {
+     "beat": "B5",
+     "tension": 2,
+     "tone": "空、悔"
+    },
+    {
+     "beat": "B6",
+     "tension": 3,
+     "tone": "屏息"
+    },
+    {
+     "beat": "B7",
+     "tension": 3,
+     "tone": "和解"
+    }
+   ],
+   "peak_beat": "B4",
+   "visual_concept": "饭桌是两人之间的河：前半场两人永远被桌子隔开在画面两侧；摔门后老周独自穿过这条河走到女儿门前",
+   "motifs": [
+    "挂钟时间",
+    "玻璃罐（自发光）",
+    "裂开的全家福"
+   ],
+   "axis_and_screen_direction": "客厅轴线=小满(画左)—老周(画右)，机位在桌子南侧(-Y 侧)半圆。卧室门在画右。",
+   "mode": "animation",
+   "exaggeration_level": "轻"
+  },
+  {
+   "scene_id": "S2",
+   "story_spine": "同上",
+   "scene_purpose": "第二幕动作：把父亲的决定变成速度",
+   "dramatic_question": "追得上吗？",
+   "pov_character": "老周",
+   "objectives": [
+    {
+     "character": "dad",
+     "wants": "追上公交",
+     "obstacle": "距离、路口、三轮车",
+     "tactics": [
+      "满油门",
+      "闪避",
+      "抄近道"
+     ]
+    }
+   ],
+   "subtext": "他终于用行动说话",
+   "emotional_curve": [
+    {
+     "beat": "C1",
+     "tension": 4,
+     "tone": "决心"
+    },
+    {
+     "beat": "C2",
+     "tension": 5,
+     "tone": "危险"
+    },
+    {
+     "beat": "C3",
+     "tension": 5,
+     "tone": "豁出去"
+    }
+   ],
+   "peak_beat": "C3",
+   "visual_concept": "永远向画右冲；公交在画面深处越来越远，直到他钻进黑巷——画面突然变窄",
+   "motifs": [
+    "红色尾灯",
+    "玻璃罐的光"
+   ],
+   "axis_and_screen_direction": "摩托与公交始终沿 +Y 行驶=画左→画右（侧拍时机位在道路西侧 -X）。",
+   "mode": "animation",
+   "exaggeration_level": "中"
+  },
+  {
+   "scene_id": "S3",
+   "story_spine": "同上",
+   "scene_purpose": "高潮与释放：拦车、告别、父女牵手",
+   "dramatic_question": "他会说出那句话吗？",
+   "pov_character": "小满→老周",
+   "objectives": [
+    {
+     "character": "dad",
+     "wants": "让阿琳知道他在乎",
+     "obstacle": "他不会说",
+     "tactics": [
+      "拦车",
+      "递外套"
+     ]
+    },
+    {
+     "character": "alin",
+     "wants": "体面离开",
+     "obstacle": "女儿的罐子",
+     "tactics": [
+      "沉默",
+      "承诺"
+     ]
+    }
+   ],
+   "subtext": "'路上冷'='我爱你，别走'",
+   "emotional_curve": [
+    {
+     "beat": "D1",
+     "tension": 5,
+     "tone": "刺眼、危险"
+    },
+    {
+     "beat": "D2",
+     "tension": 4,
+     "tone": "静止"
+    },
+    {
+     "beat": "D3",
+     "tension": 3,
+     "tone": "心碎"
+    },
+    {
+     "beat": "D4",
+     "tension": 1,
+     "tone": "释放、温暖"
+    }
+   ],
+   "peak_beat": "D3",
+   "visual_concept": "从车灯的压迫（低角度、广角）到三人之间越来越近的距离（长焦、特写），最后一切拉远，只剩两个小人和一条桥的灯",
+   "motifs": [
+    "外套",
+    "玻璃罐",
+    "桥灯"
+   ],
+   "axis_and_screen_direction": "站台在画左(-X)，公交车门朝西；父女与阿琳对视轴线：阿琳画右、小满/老周画左。",
+   "mode": "animation",
+   "exaggeration_level": "轻"
+  }
+ ],
+ "shots": [
+  {
+   "id": "SH01",
+   "seq": "Q1",
+   "beat": "B1",
+   "dramatic_intent": "时间在流逝，等待",
+   "audience_focus": "挂钟 22:21 与雨声",
+   "subject": "point:clock",
+   "shot_size": "INSERT",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": false,
+   "proxy_level": "box",
+   "why_this_shot": "开场不给人物，先给'时间'——全片的倒计时母题",
+   "health_flags": [
+    {
+     "flag": "long_static_empty",
+     "justification": "开场倒计时母题，刻意延留"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "挂钟滴答+雨",
+   "subjective": "insert"
+  },
+  {
+   "id": "SH02",
+   "seq": "Q1",
+   "beat": "B1",
+   "dramatic_intent": "小满的心意：最后一颗星星",
+   "audience_focus": "手把纸星星塞进发光的罐子",
+   "subject": "prop:jar",
+   "shot_size": "CU",
+   "angle": "high",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "缓推=我们靠近她的心事",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "塞入并拧紧",
+     "intent": "完成礼物",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "约 0.1 m/s",
+     "physical_reference": "像把信封投进邮筒",
+     "anticipation": "手指停顿一拍",
+     "impact": "盖子拧紧'咔'",
+     "follow_through": "手掌按住罐盖",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "主体大小原则：罐子此刻比整个房间重要",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH03",
+   "seq": "Q1",
+   "beat": "B2",
+   "dramatic_intent": "建立空间：两人被桌子隔开",
+   "audience_focus": "父女隔桌对坐；全家福在老周身后",
+   "subject": "dad.head",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "爸，妈妈的车是十点四十。",
+     "offscreen": false
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "地理先行：一次交代桌、门、全家福三件后面要用的东西",
+   "health_flags": [],
+   "continuity": "小满画左 老周画右",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH04",
+   "seq": "Q1",
+   "beat": "B2",
+   "dramatic_intent": "老周的回避",
+   "audience_focus": "倒拿的报纸（观众先发现，小满没说破）",
+   "subject": "dad.head",
+   "shot_size": "MCU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "面凉了，先吃。",
+     "offscreen": false
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "过肩让小满'压'在画面里，报纸倒着是潜台词",
+   "health_flags": [],
+   "continuity": "过小满右肩",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH05",
+   "seq": "Q1",
+   "beat": "B2",
+   "dramatic_intent": "她追问",
+   "audience_focus": "小满不肯放过",
+   "subject": "xiaoman.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "她的坚持让镜头逼近",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "你送不送她？",
+     "offscreen": false
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "反打：小满在画左看向画右",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH06",
+   "seq": "Q1",
+   "beat": "B2",
+   "dramatic_intent": "这句话落在小满脸上",
+   "audience_focus": "小满听到'她自己要走的'时的表情",
+   "subject": "xiaoman.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "……她自己要走的。",
+     "offscreen": true,
+     "at": 0.9
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "台词意义发生在听者脸上——老周的台词画外",
+   "health_flags": [
+    {
+     "flag": "speaker_gets_shot",
+     "justification": "本镜刻意拍听者"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH07",
+   "seq": "Q1",
+   "beat": "B3",
+   "dramatic_intent": "激将",
+   "audience_focus": "小满盯着父亲说出狠话；老周的手在报纸上停住",
+   "subject": "dad.head",
+   "shot_size": "CU",
+   "angle": "low",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "你就是不敢。",
+     "offscreen": true
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 激将落在老周脸上——观众必须看到他被刺中",
+   "health_flags": [],
+   "continuity": "老周看画左",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH08",
+   "seq": "Q1",
+   "beat": "B3",
+   "dramatic_intent": "爆发前的最后一刀",
+   "audience_focus": "小满猛地站起，居高临下",
+   "subject": "xiaoman.head",
+   "shot_size": "MS",
+   "angle": "low",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "tilt",
+    "motivation": "跟随她站起，仰角越来越强",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "猛站",
+     "intent": "挑衅",
+     "intensity": 4,
+     "speed_feel": "快",
+     "ref_speed": "0.4 秒完成",
+     "physical_reference": "像被弹簧弹起",
+     "anticipation": "膝盖一沉",
+     "impact": "椅子后滑",
+     "follow_through": "身体前倾",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "你怕她看见你哭！",
+     "offscreen": false,
+     "at": 0.45
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "低角度广角让小个子第一次显得高大",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH09",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "父亲失控",
+   "audience_focus": "老周猛地起身、举起钥匙——在最高点切",
+   "subject": "dad.head",
+   "shot_size": "MS",
+   "angle": "low",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "摔（钥匙）",
+     "intent": "发泄、终止对话",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "约 8 m/s 向下",
+     "physical_reference": "像把扑克牌狠拍在桌上",
+     "anticipation": "手臂高举 0.3 秒",
+     "impact": "钥匙撞桌弹起、碗被撞翻",
+     "follow_through": "手僵在半空",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "反应上切；本镜在手臂最高点结束（预备），冲击交给 SH10",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "静止低机位让动作本身显得快；不给落点，把冲击留给下一镜",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "钥匙撞桌+碗翻",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH10",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "冲击",
+   "audience_focus": "钥匙砸桌、弹起、碗被撞翻",
+   "subject": "prop:keys",
+   "shot_size": "INSERT",
+   "angle": "high",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "keys",
+     "verb": "砸落",
+     "intent": "—",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "约 8 m/s 向下",
+     "physical_reference": "像扑克牌拍在桌上",
+     "anticipation": "—（预备在上一镜）",
+     "impact": "金属撞木的脆响，弹起 12 cm",
+     "follow_through": "碗被撞翻，面汤洒出；钥匙滑停",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "动作中切（承接 SH09 的挥臂）",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "插入镜头=冲击放大；俯拍让桌面成为舞台",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "insert"
+  },
+  {
+   "id": "SH11",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "命令",
+   "audience_focus": "老周站着吼",
+   "subject": "dad.head",
+   "shot_size": "MCU",
+   "angle": "low",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "回你房间去！",
+     "offscreen": false
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "仰拍：父权最强的一刻，也是他最脆弱的一刻",
+   "health_flags": [
+    {
+     "flag": "no_reaction_close",
+     "justification": "命令之后观众应看到的是她的行动（抓罐冲走、摔门）而不是脸：反应即动作"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH12",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "她逃走",
+   "audience_focus": "小满抓起罐子冲向卧室",
+   "subject": "xiaoman.head",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "pan",
+    "motivation": "跟随她奔跑",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "冲",
+     "intent": "逃离",
+     "intensity": 4,
+     "speed_feel": "快",
+     "ref_speed": "约 4 m/s",
+     "physical_reference": "像孩子冲向下课铃",
+     "anticipation": "抓罐子时身体先转",
+     "impact": "脚步重重踏地",
+     "follow_through": "冲进门的惯性带着她转身抓门把",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "横摇跟随，罐子的光划过画面",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH13",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "摔门：峰值",
+   "audience_focus": "门以 0.14 秒拍上，门框震动",
+   "subject": "door:door_bed",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "摔门",
+     "intent": "愤怒、受伤",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "90° 约 0.14 秒",
+     "physical_reference": "像风把门猛地吹上",
+     "anticipation": "手臂全力一甩",
+     "impact": "巨响、门反弹 6°",
+     "follow_through": "门框、墙面震动",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "从客厅看：门是一堵墙关上了，老周被关在外面",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "摔门巨响",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH14",
+   "seq": "Q1",
+   "beat": "B4",
+   "dramatic_intent": "延续：全家福坠落",
+   "audience_focus": "相框颤动、坠地，玻璃裂开",
+   "subject": "prop:photo",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "tilt",
+    "motivation": "跟随相框落下",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "photo",
+     "verb": "坠落",
+     "intent": "余震",
+     "intensity": 3,
+     "speed_feel": "快",
+     "ref_speed": "自由落体 g",
+     "physical_reference": "像真实的物体坠落",
+     "anticipation": "颤动两下",
+     "impact": "撞地裂开",
+     "follow_through": "弹一下后静止",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "物件的余震=情绪的余震",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "玻璃裂",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH15",
+   "seq": "Q2",
+   "beat": "B5",
+   "dramatic_intent": "寂静",
+   "audience_focus": "老周一个人站在空荡的客厅",
+   "subject": "dad.head",
+   "shot_size": "LS",
+   "angle": "high",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "高角度大远景：他第一次显得渺小；呼吸点",
+   "health_flags": [
+    {
+     "flag": "long_static_empty",
+     "justification": "摔门后的呼吸点"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "雨+钟",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH16",
+   "seq": "Q2",
+   "beat": "B5",
+   "dramatic_intent": "悔",
+   "audience_focus": "他捡起相框，裂缝从他和阿琳之间穿过",
+   "subject": "dad.head",
+   "shot_size": "CU",
+   "angle": "high",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "缓推=他意识到",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "弯腰拾起",
+     "intent": "愧疚",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "约 1 秒",
+     "physical_reference": "像捡起易碎品",
+     "anticipation": "迟疑",
+     "impact": "—",
+     "follow_through": "捧住看",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "高角度推近：他被自己的愤怒压低",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH17",
+   "seq": "Q2",
+   "beat": "B5",
+   "dramatic_intent": "时间",
+   "audience_focus": "挂钟 22:29",
+   "subject": "point:clock",
+   "shot_size": "INSERT",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": false,
+   "proxy_level": "box",
+   "why_this_shot": "倒计时母题回归",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "insert"
+  },
+  {
+   "id": "SH18",
+   "seq": "Q2",
+   "beat": "B6",
+   "dramatic_intent": "犹豫",
+   "audience_focus": "手抬起—停住—放下—再敲",
+   "subject": "dad.head",
+   "shot_size": "MCU",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "拖长到不适",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "轻敲",
+     "intent": "试探",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "每次 0.25 秒",
+     "physical_reference": "像敲医院病房门",
+     "anticipation": "抬手停住 1 秒",
+     "impact": "两声闷响",
+     "follow_through": "手停在门上",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "v4: 抬手-停住-放下 是这场的全部潜台词，需要看见手",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "敲门两下",
+   "subjective": "experience"
+  },
+  {
+   "id": "SH19",
+   "seq": "Q2",
+   "beat": "B6",
+   "dramatic_intent": "门缝后的女儿",
+   "audience_focus": "门慢慢推开，小满背对着，肩膀在抖",
+   "subject": "xiaoman.head",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "随门缝打开向里推",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "推开（门）",
+     "intent": "小心",
+     "intensity": 1,
+     "speed_feel": "极慢",
+     "ref_speed": "约 25°/s",
+     "physical_reference": "像推开婴儿房的门",
+     "anticipation": "手先贴门",
+     "impact": "门轴吱呀",
+     "follow_through": "门停在半开",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 借老周的眼睛从门缝看女儿——观众和他一起不敢进去",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "门吱呀",
+   "subjective": "pov"
+  },
+  {
+   "id": "SH20",
+   "seq": "Q2",
+   "beat": "B7",
+   "dramatic_intent": "和解的方式",
+   "audience_focus": "钥匙轻轻抛到她身边",
+   "subject": "xiaoman.head",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "轻抛（钥匙）",
+     "intent": "示好、认输",
+     "intensity": 1,
+     "speed_feel": "慢",
+     "ref_speed": "约 2.5 m/s，高弧",
+     "physical_reference": "像把糖抛给小孩",
+     "anticipation": "手腕轻抖",
+     "impact": "钥匙落在床上轻弹",
+     "follow_through": "钥匙滑一下停住",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "……走。还来得及。",
+     "offscreen": true,
+     "at": 1.4
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "从小满前方拍：老周在门口背景，钥匙飞入画面——他不会说软话，只会递钥匙",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH21",
+   "seq": "Q2",
+   "beat": "B7",
+   "dramatic_intent": "她回头",
+   "audience_focus": "小满转头，眼里有光",
+   "subject": "xiaoman.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "回头",
+     "intent": "惊讶",
+     "intensity": 2,
+     "speed_feel": "正常",
+     "ref_speed": "0.3 秒",
+     "physical_reference": "—",
+     "anticipation": "—",
+     "impact": "—",
+     "follow_through": "—",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "反应：答案在她脸上",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH22",
+   "seq": "Q3",
+   "beat": "C1",
+   "dramatic_intent": "出发",
+   "audience_focus": "摩托冲出铁门",
+   "subject": "veh:scooter",
+   "shot_size": "LS",
+   "angle": "low",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "pan",
+    "motivation": "跟随冲出的摩托",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "scooter",
+     "verb": "冲出",
+     "intent": "追赶",
+     "intensity": 4,
+     "speed_feel": "爆发",
+     "ref_speed": "起步 a=3 m/s²，0→50 km/h",
+     "physical_reference": "像电摩满油门",
+     "anticipation": "车头一抬",
+     "impact": "后轮甩出水花",
+     "follow_through": "车身压弯拐上大街",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "低角度广角让 50km/h 的启动有冲击",
+   "health_flags": [
+    {
+     "flag": "no_insert",
+     "justification": "追逐段落刻意不切细节：罐子在 SH28 后座近景中可见，插入会打断速度（导演决定）"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_out+0.3",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH23",
+   "seq": "Q3",
+   "beat": "C1",
+   "dramatic_intent": "目标",
+   "audience_focus": "远处公交尾灯正在离开",
+   "subject": "veh:bus",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "车载跟随",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "bus",
+     "verb": "起步",
+     "intent": "离开",
+     "intensity": 3,
+     "speed_feel": "正常",
+     "ref_speed": "40 km/h",
+     "physical_reference": "公交起步",
+     "anticipation": "车身轻微后坐",
+     "impact": "—（无冲击）",
+     "follow_through": "尾灯渐远",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 老周眼中的公交尾灯——追逐的目标必须从骑手视角出现",
+   "health_flags": [
+    {
+     "flag": "action_not_staged",
+     "justification": "公交起步是持续动作，起步本身发生在 SH22 画外；本镜只看它远去"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s1+0.0",
+   "subjective": "pov"
+  },
+  {
+   "id": "SH24",
+   "seq": "Q3",
+   "beat": "C2",
+   "dramatic_intent": "决心",
+   "audience_focus": "老周拧满油门，小满抱紧",
+   "subject": "dad.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "车载跟拍",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "正面车载：雨打在脸上",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s2+0.0",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH25",
+   "seq": "Q3",
+   "beat": "C2",
+   "dramatic_intent": "速度",
+   "audience_focus": "车轮擦过水面",
+   "subject": "veh:scooter",
+   "shot_size": "MS",
+   "angle": "ground",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "贴地侧跟",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "瞬间",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "贴地广角=速度",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s3-0.0",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH26",
+   "seq": "Q3",
+   "beat": "C2",
+   "dramatic_intent": "危险",
+   "audience_focus": "三轮车横出，摩托急闪",
+   "subject": "veh:scooter",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "tricycle",
+     "verb": "横出",
+     "intent": "送货",
+     "intensity": 3,
+     "speed_feel": "正常",
+     "ref_speed": "15 km/h",
+     "physical_reference": "三轮车",
+     "anticipation": "车铃先响",
+     "impact": "擦身而过",
+     "follow_through": "车上货物晃动",
+     "weight": "中"
+    },
+    {
+     "actor": "scooter",
+     "verb": "急闪",
+     "intent": "避让",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "50 km/h 横移 1.5 m",
+     "physical_reference": "摩托急打方向",
+     "anticipation": "车头一抖",
+     "impact": "擦身而过的风压",
+     "follow_through": "车身晃两下回正",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "静止广角：让危险从画面一侧闯入",
+   "health_flags": [
+    {
+     "flag": "dp_same_lens_height",
+     "justification": "追逐段车载广角统一是刻意的速度语言"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s4",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH27",
+   "seq": "Q3",
+   "beat": "C2",
+   "dramatic_intent": "公交拐上大桥",
+   "audience_focus": "尾灯消失在右转处",
+   "subject": "veh:bus",
+   "shot_size": "LS",
+   "angle": "high",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "pan",
+    "motivation": "跟随公交转弯",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "它要上桥了！",
+     "offscreen": true
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 小满看见公交拐上大桥——喊声来自她看见的东西",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s5",
+   "subjective": "pov"
+  },
+  {
+   "id": "SH28",
+   "seq": "Q3",
+   "beat": "C3",
+   "dramatic_intent": "抉择",
+   "audience_focus": "老周看向左边的黑巷",
+   "subject": "dad.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "抱紧！",
+     "offscreen": false
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "车载近景：决定在他脸上",
+   "health_flags": [
+    {
+     "flag": "no_reaction_close",
+     "justification": "'抱紧！'之后立即切车把 POV 冲进窄巷，反应以主观速度呈现"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_s6",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH29",
+   "seq": "Q3",
+   "beat": "C3",
+   "dramatic_intent": "钻巷",
+   "audience_focus": "墙壁擦着把手飞掠",
+   "subject": "veh:scooter",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "follow",
+    "motivation": "车载跟随",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "scooter",
+     "verb": "钻进（窄巷）",
+     "intent": "抄近道",
+     "intensity": 5,
+     "speed_feel": "快",
+     "ref_speed": "约 32 km/h",
+     "physical_reference": "摩托钻巷",
+     "anticipation": "压车减速",
+     "impact": "把手几乎擦墙",
+     "follow_through": "墙上灯影飞掠",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 车把视角冲进窄巷——观众感受墙擦过把手",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@scoot_end",
+   "subjective": "experience"
+  },
+  {
+   "id": "SH30",
+   "seq": "Q4",
+   "beat": "D1",
+   "dramatic_intent": "赶到",
+   "audience_focus": "摩托从巷口冲出，急刹横滑",
+   "subject": "veh:scooter",
+   "shot_size": "LS",
+   "angle": "low",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "pan",
+    "motivation": "跟随横滑",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [
+    {
+     "actor": "scooter",
+     "verb": "急刹横滑",
+     "intent": "赶上",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "9 m/s→0，7 m/s²",
+     "physical_reference": "摩托急刹",
+     "anticipation": "捏死刹车",
+     "impact": "轮胎尖叫",
+     "follow_through": "车尾甩出、人前冲",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "低角度广角：横滑的冲击",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "end_at": "@skid_stop+0.6",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH31",
+   "seq": "Q4",
+   "beat": "D1",
+   "dramatic_intent": "拦车",
+   "audience_focus": "公交大灯从桥上逼近，老周走到站牌下张开双臂",
+   "subject": "dad.head",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "张开双臂",
+     "intent": "拦车",
+     "intensity": 4,
+     "speed_feel": "快",
+     "ref_speed": "快步 1.9 m/s",
+     "physical_reference": "像交警拦车",
+     "anticipation": "深吸一口气",
+     "impact": "双臂猛地张开",
+     "follow_through": "定住不动",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "长焦压缩：车灯和人贴在一起，危险",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "also": [
+    "veh:bus"
+   ],
+   "subjective": "objective"
+  },
+  {
+   "id": "SH32",
+   "seq": "Q4",
+   "beat": "D1",
+   "dramatic_intent": "压迫",
+   "audience_focus": "车灯越来越亮",
+   "subject": "dad.head",
+   "shot_size": "CU",
+   "angle": "low",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "车越来越近=推",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "低角度广角+推：车灯压迫",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH33",
+   "seq": "Q4",
+   "beat": "D1",
+   "dramatic_intent": "急刹",
+   "audience_focus": "公交从 30km/h 急刹，车头下沉，停在他面前一米",
+   "subject": "veh:bus",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "bus",
+     "verb": "急刹",
+     "intent": "避免撞人",
+     "intensity": 5,
+     "speed_feel": "爆发",
+     "ref_speed": "30 km/h→0，约 4.5 m/s²",
+     "physical_reference": "公交急刹",
+     "anticipation": "刹车灯先亮",
+     "impact": "车头下沉，停在他面前 1 米",
+     "follow_through": "车身回弹，气刹嗤声",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 老周看见大灯逼近——高潮的威胁从他的视角压过来",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "刹车+气刹嗤声",
+   "end_at": "@bus_stop+0.8",
+   "subjective": "pov"
+  },
+  {
+   "id": "SH34",
+   "seq": "Q4",
+   "beat": "D2",
+   "dramatic_intent": "揭示",
+   "audience_focus": "车门打开，阿琳站在门口",
+   "subject": "alin.head",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "v4: 车门打开，小满看见妈妈",
+   "health_flags": [
+    {
+     "flag": "long_static_empty",
+     "justification": "揭示后的静止"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "pov"
+  },
+  {
+   "id": "SH35",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "给",
+   "audience_focus": "小满把罐子塞进妈妈手里",
+   "subject": "xiaoman.head",
+   "shot_size": "MS",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "xiaoman",
+     "verb": "跑过去塞给",
+     "intent": "把心意交出去",
+     "intensity": 3,
+     "speed_feel": "快",
+     "ref_speed": "约 3 m/s",
+     "physical_reference": "像递出一件宝贝",
+     "anticipation": "双手捧罐",
+     "impact": "罐子塞进妈妈手里",
+     "follow_through": "手不肯松开",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "xiaoman",
+     "line": "一天一颗。吃完……你就回来了。",
+     "offscreen": false,
+     "at": 1.6
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "中景容纳两人：给的动作要完整",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH35A",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "罐子落进妈妈手里",
+   "audience_focus": "罐子上'给妈妈'三个字",
+   "subject": "prop:jar",
+   "shot_size": "INSERT",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "v4: 情感峰值的'名词'——罐子",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "insert"
+  },
+  {
+   "id": "SH36",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "她说不出话",
+   "audience_focus": "阿琳低头看罐子",
+   "subject": "alin.head",
+   "shot_size": "CU",
+   "angle": "high",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "俯拍：她在罐子前变小",
+   "health_flags": [
+    {
+     "flag": "long_static_empty",
+     "justification": "沉默是本拍内容"
+    }
+   ],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH37",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "她抬头看他",
+   "audience_focus": "阿琳的目光",
+   "subject": "alin.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "短促",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "长焦特写：她看向他的目光",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "reaction"
+  },
+  {
+   "id": "SH38",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "他唯一会说的情话",
+   "audience_focus": "老周走一步、停住、递外套",
+   "subject": "dad.head",
+   "shot_size": "MCU",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [
+    {
+     "actor": "dad",
+     "verb": "递出（外套）",
+     "intent": "隐藏的爱",
+     "intensity": 2,
+     "speed_feel": "慢",
+     "ref_speed": "约 0.5 m/s",
+     "physical_reference": "—",
+     "anticipation": "迟疑一步",
+     "impact": "—",
+     "follow_through": "手悬着",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [
+    {
+     "char": "dad",
+     "line": "……路上冷。",
+     "offscreen": false,
+     "at": 1.8
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "中景：一步与停顿都要看得见",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "experience"
+  },
+  {
+   "id": "SH39",
+   "seq": "Q4",
+   "beat": "D3",
+   "dramatic_intent": "她的回答",
+   "audience_focus": "阿琳接过外套，落泪",
+   "subject": "alin.head",
+   "shot_size": "CU",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "push_in",
+    "motivation": "推近她的眼泪",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [],
+   "dialogue": [
+    {
+     "char": "alin",
+     "line": "过年，我就回来。",
+     "offscreen": false,
+     "at": 1.8
+    }
+   ],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "长焦推近：眼泪",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH40",
+   "seq": "Q4",
+   "beat": "D4",
+   "dramatic_intent": "离开",
+   "audience_focus": "公交开上大桥，尾灯越来越小",
+   "subject": "veh:bus",
+   "shot_size": "LS",
+   "angle": "eye",
+   "lens_feel": "long_compressed",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "延留",
+   "actions": [
+    {
+     "actor": "bus",
+     "verb": "驶离",
+     "intent": "—",
+     "intensity": 2,
+     "speed_feel": "正常",
+     "ref_speed": "40 km/h",
+     "physical_reference": "公交起步",
+     "anticipation": "—",
+     "impact": "—",
+     "follow_through": "—",
+     "weight": "中"
+    }
+   ],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "长焦：尾灯远去",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  },
+  {
+   "id": "SH41",
+   "seq": "Q4",
+   "beat": "D4",
+   "dramatic_intent": "牵手",
+   "audience_focus": "小满把手塞进父亲手里",
+   "subject": "xiaoman.hand_R",
+   "shot_size": "INSERT",
+   "angle": "eye",
+   "lens_feel": "normal",
+   "camera_motion": {
+    "type": "static",
+    "motivation": "",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "正常",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box_hands",
+   "why_this_shot": "插入：牵手是全片的答案",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subject_size": 0.3,
+   "subjective": "insert"
+  },
+  {
+   "id": "SH42",
+   "seq": "Q4",
+   "beat": "D4",
+   "dramatic_intent": "释放",
+   "audience_focus": "两个小人与一条桥的灯",
+   "subject": "dad.head",
+   "shot_size": "ELS",
+   "angle": "high",
+   "lens_feel": "wide_distorted",
+   "camera_motion": {
+    "type": "crane",
+    "motivation": "升起=释放",
+    "speed_feel": "慢"
+   },
+   "duration_feel": "拖长到不适",
+   "actions": [],
+   "dialogue": [],
+   "cut_in": "硬切",
+   "greybox_needed": true,
+   "proxy_level": "box",
+   "why_this_shot": "大远景升起：释放",
+   "health_flags": [],
+   "continuity": "",
+   "sound_cue": "",
+   "subjective": "objective"
+  }
+ ]
+}

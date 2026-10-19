@@ -1,0 +1,1285 @@
+{
+ "fps": 24,
+ "sequences": [
+  {
+   "id": "Q1",
+   "location": "L1",
+   "tracks": [
+    {
+     "actor": "xiaoman",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        -0.45,
+        0
+       ],
+       "yaw": 0,
+       "pose": "sit_table"
+      },
+      {
+       "t": "SH02+0.2",
+       "op": "osc",
+       "joint": "elR",
+       "amp": 12,
+       "freq": 1.2,
+       "dur": 1.6
+      },
+      {
+       "t": "SH08+0.25",
+       "op": "pose",
+       "pose": "stand",
+       "verb": "stand_angry",
+       "dur": 0.4,
+       "ease": "out",
+       "show_in": "SH08"
+      },
+      {
+       "t": "SH08+0.7",
+       "op": "pose",
+       "pose": "shout",
+       "dur": 0.3
+      },
+      {
+       "t": "SH12+0.05",
+       "op": "pose",
+       "pose": "bend_pick",
+       "dur": 0.25
+      },
+      {
+       "t": "SH12+0.35",
+       "op": "pose",
+       "pose": "hug_obj",
+       "dur": 0.2
+      },
+      {
+       "t": "SH12+0.4",
+       "op": "move",
+       "path": [
+        [
+         1.2,
+         0.0
+        ],
+        [
+         2.4,
+         1.05
+        ],
+        [
+         3.7,
+         1.05
+        ]
+       ],
+       "verb": "run",
+       "yaw_end": -90,
+       "mark": "xm_in"
+      }
+     ]
+    },
+    {
+     "actor": "dad",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        1.0,
+        0
+       ],
+       "yaw": 180,
+       "pose": "sit_read"
+      },
+      {
+       "t": "SH09+0.0",
+       "op": "pose",
+       "pose": "stand",
+       "verb": "stand_angry",
+       "dur": 0.4,
+       "ease": "out"
+      },
+      {
+       "t": "SH09+0.4",
+       "op": "pose",
+       "pose": "raise_R",
+       "dur": 0.3,
+       "show_in": "SH09"
+      },
+      {
+       "t": "SH09+0.93",
+       "op": "pose",
+       "pose": "throw_R_release",
+       "dur": 0.1,
+       "ease": "in"
+      },
+      {
+       "t": "SH11+0.1",
+       "op": "pose",
+       "pose": "shout+point_R",
+       "dur": 0.3
+      },
+      {
+       "t": "SH12+0.6",
+       "op": "turn",
+       "yaw": -120,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "prop": "paper",
+     "events": [
+      {
+       "t": 0,
+       "op": "attach",
+       "actor": "dad",
+       "part": "hand_R",
+       "offset": [
+        -0.2,
+        -0.05,
+        0.12
+       ]
+      },
+      {
+       "t": "SH09+0.0",
+       "op": "throw",
+       "verb": "toss",
+       "to": [
+        0.3,
+        0.75,
+        0.76
+       ],
+       "spin": 90,
+       "sfx": "paper"
+      }
+     ]
+    },
+    {
+     "prop": "jar",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        -0.15,
+        0.05,
+        0.825
+       ]
+      },
+      {
+       "t": "SH12+0.3",
+       "op": "attach",
+       "actor": "xiaoman",
+       "part": "hand_R"
+      }
+     ]
+    },
+    {
+     "prop": "bowl",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.22,
+        0.45,
+        0.79
+       ]
+      },
+      {
+       "t": "@keys.impact+0.03",
+       "op": "topple",
+       "rot": [
+        85,
+        0,
+        0
+       ],
+       "to": [
+        0.32,
+        0.32,
+        0.8
+       ],
+       "dur": 0.3,
+       "sfx": "bowl_clatter",
+       "show_in": "SH10"
+      }
+     ]
+    },
+    {
+     "prop": "bowl2",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        -0.25,
+        0.15,
+        0.79
+       ]
+      }
+     ]
+    },
+    {
+     "prop": "keys",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.35,
+        0.62,
+        0.76
+       ]
+      },
+      {
+       "t": "SH09+0.3",
+       "op": "attach",
+       "actor": "dad",
+       "part": "hand_R"
+      },
+      {
+       "t": "SH09+1.0",
+       "op": "throw",
+       "verb": "slam_throw",
+       "to": [
+        0.18,
+        0.4,
+        0.765
+       ],
+       "bounce": 0.12,
+       "spin": 200,
+       "rest_rot": [
+        0,
+        0,
+        0.4
+       ],
+       "sfx": "keys_slam",
+       "intensity": 5,
+       "show_in": "SH10"
+      }
+     ]
+    },
+    {
+     "door": "door_bed",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "angle": 85
+      },
+      {
+       "t": "@xm_in+0.12",
+       "op": "door",
+       "to": 0,
+       "verb": "door_slam",
+       "intensity": 5,
+       "show_in": "SH13"
+      }
+     ]
+    },
+    {
+     "prop": "photo",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.3,
+        2.48,
+        1.6
+       ]
+      },
+      {
+       "t": "@door_bed.end+0.02",
+       "op": "shake",
+       "amp": 7,
+       "freq": 7,
+       "dur": 1.0,
+       "axis": 1
+      },
+      {
+       "t": "@door_bed.end+1.15",
+       "op": "fall",
+       "floor_z": 0.02,
+       "rot": [
+        90,
+        0,
+        15
+       ],
+       "drift": [
+        0,
+        -0.25
+       ],
+       "show_in": "SH14"
+      }
+     ]
+    },
+    {
+     "prop": "jacket",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        0,
+        -50
+       ]
+      }
+     ]
+    },
+    {
+     "prop": "bag",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        0,
+        -50
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "location": "L1",
+   "tracks": [
+    {
+     "actor": "dad",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.2,
+        1.25,
+        0
+       ],
+       "yaw": -120,
+       "pose": "stand"
+      },
+      {
+       "t": "SH16+0.3",
+       "op": "move",
+       "to": [
+        0.4,
+        1.95
+       ],
+       "verb": "walk_slow",
+       "yaw_end": 0,
+       "mark": "d_at_photo"
+      },
+      {
+       "t": "@d_at_photo+0.2",
+       "op": "pose",
+       "pose": "bend_pick",
+       "dur": 1.0,
+       "show_in": "SH16"
+      },
+      {
+       "t": "@d_at_photo+1.6",
+       "op": "pose",
+       "pose": "hold_frame",
+       "dur": 0.9
+      },
+      {
+       "t": "SH17+0.0",
+       "op": "move",
+       "path": [
+        [
+         1.6,
+         1.4
+        ],
+        [
+         2.45,
+         1.05
+        ]
+       ],
+       "verb": "walk_slow",
+       "yaw_end": -90,
+       "mark": "d_at_door"
+      },
+      {
+       "t": "SH18+0.8",
+       "op": "pose",
+       "pose": "knock",
+       "dur": 0.5
+      },
+      {
+       "t": "SH18+2.0",
+       "op": "pose",
+       "pose": "stand",
+       "dur": 0.6
+      },
+      {
+       "t": "SH18+3.2",
+       "op": "pose",
+       "pose": "knock",
+       "dur": 0.35
+      },
+      {
+       "t": "SH18+3.6",
+       "op": "osc",
+       "joint": "elR",
+       "amp": 18,
+       "freq": 3,
+       "dur": 0.67,
+       "sfx": "knock",
+       "intensity": 1,
+       "show_in": "SH18"
+      },
+      {
+       "t": "SH19+0.2",
+       "op": "pose",
+       "pose": "reach_R",
+       "dur": 0.4
+      },
+      {
+       "t": "SH20+0.2",
+       "op": "pose",
+       "pose": "offer_R",
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "actor": "xiaoman",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        4.55,
+        0.75,
+        0.08
+       ],
+       "yaw": -90,
+       "pose": "sit+hug_obj"
+      },
+      {
+       "t": "SH19+0.0",
+       "op": "osc",
+       "joint": "spine",
+       "amp": 5,
+       "freq": 2.2,
+       "dur": 4.5
+      },
+      {
+       "t": "SH21+0.15",
+       "op": "turn",
+       "yaw": -170,
+       "dur": 0.35,
+       "show_in": "SH21"
+      }
+     ]
+    },
+    {
+     "prop": "jar",
+     "events": [
+      {
+       "t": 0,
+       "op": "attach",
+       "actor": "xiaoman",
+       "part": "hand_R",
+       "offset": [
+        -0.08,
+        0.02,
+        0.05
+       ]
+      }
+     ]
+    },
+    {
+     "prop": "photo",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.4,
+        2.23,
+        0.02
+       ],
+       "rot": [
+        90,
+        0,
+        15
+       ]
+      },
+      {
+       "t": "@d_at_photo+1.0",
+       "op": "attach",
+       "actor": "dad",
+       "part": "hand_L"
+      }
+     ]
+    },
+    {
+     "prop": "keys",
+     "events": [
+      {
+       "t": 0,
+       "op": "attach",
+       "actor": "dad",
+       "part": "hand_R"
+      },
+      {
+       "t": "SH20+0.6",
+       "op": "throw",
+       "verb": "toss_gentle",
+       "to": [
+        4.75,
+        1.05,
+        0.52
+       ],
+       "bounce": 0.04,
+       "spin": 360,
+       "sfx": "keys_soft",
+       "intensity": 1,
+       "show_in": "SH20"
+      }
+     ]
+    },
+    {
+     "prop": "bowl",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.32,
+        0.32,
+        0.8
+       ],
+       "rot": [
+        85,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "prop": "bowl2",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        -0.25,
+        0.15,
+        0.79
+       ]
+      }
+     ]
+    },
+    {
+     "prop": "paper",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0.3,
+        0.75,
+        0.76
+       ],
+       "rot": [
+        90,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "door": "door_bed",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "angle": 0
+      },
+      {
+       "t": "SH19+0.4",
+       "op": "door",
+       "to": 18,
+       "verb": "door_crack",
+       "show_in": "SH19"
+      },
+      {
+       "t": "SH19+1.0",
+       "op": "door",
+       "to": 90,
+       "verb": "door_crack",
+       "dur": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "location": "L2",
+   "tracks": [
+    {
+     "vehicle": "scooter",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        189,
+        4,
+        0
+       ],
+       "yaw": -90
+      },
+      {
+       "t": 1.2,
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         197.5,
+         6.5
+        ]
+       ],
+       "v0": 0,
+       "v": 8,
+       "v_end": 7,
+       "mark": "scoot_out",
+       "sfx": "scooter_rev",
+       "show_in": "SH22"
+      },
+      {
+       "t": "@scoot_out",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         198.6,
+         22
+        ],
+        [
+         199,
+         40
+        ]
+       ],
+       "v0": 7,
+       "v_end": 14,
+       "mark": "scoot_s1"
+      },
+      {
+       "t": "@scoot_s1",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         199,
+         70
+        ]
+       ],
+       "v0": 14,
+       "v_end": 14,
+       "mark": "scoot_s2"
+      },
+      {
+       "t": "@scoot_s2",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         199,
+         92
+        ]
+       ],
+       "v0": 14,
+       "v_end": 8.0,
+       "mark": "scoot_s3"
+      },
+      {
+       "t": "@scoot_s3",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         197.4,
+         98
+        ],
+        [
+         197.8,
+         103
+        ],
+        [
+         199,
+         110
+        ]
+       ],
+       "v0": 8.0,
+       "v_end": 8.0,
+       "mark": "scoot_s4",
+       "show_in": "SH26",
+       "v": 8.0
+      },
+      {
+       "t": "@scoot_s4",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         199,
+         138
+        ]
+       ],
+       "v0": 8.0,
+       "v_end": 8.0,
+       "mark": "scoot_s5",
+       "v": 8.0
+      },
+      {
+       "t": "@scoot_s5",
+       "op": "drive",
+       "verb": "scooter_full",
+       "path": [
+        [
+         198.4,
+         145
+        ],
+        [
+         196.5,
+         149.5
+        ]
+       ],
+       "v0": 8.0,
+       "v_end": 4.5,
+       "decel": 6,
+       "mark": "scoot_s6",
+       "v": 8.0
+      },
+      {
+       "t": "@scoot_s6",
+       "op": "drive",
+       "verb": "scooter_alley",
+       "path": [
+        [
+         180,
+         149.5
+        ],
+        [
+         165,
+         149.5
+        ]
+       ],
+       "v0": 4.5,
+       "v_end": 9,
+       "mark": "scoot_end",
+       "show_in": "SH29"
+      }
+     ]
+    },
+    {
+     "actor": "dad",
+     "events": [
+      {
+       "t": 0,
+       "op": "ride",
+       "vehicle": "scooter",
+       "offset": [
+        0,
+        0.0,
+        0.04
+       ],
+       "pose": "ride"
+      }
+     ]
+    },
+    {
+     "actor": "xiaoman",
+     "events": [
+      {
+       "t": 0,
+       "op": "ride",
+       "vehicle": "scooter",
+       "offset": [
+        0,
+        -0.42,
+        0.12
+       ],
+       "pose": "ride_back"
+      }
+     ]
+    },
+    {
+     "prop": "jar",
+     "events": [
+      {
+       "t": 0,
+       "op": "attach",
+       "actor": "xiaoman",
+       "part": "hand_L"
+      }
+     ]
+    },
+    {
+     "vehicle": "bus",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        201.6,
+        58,
+        0
+       ],
+       "yaw": 0
+      },
+      {
+       "t": 0.3,
+       "op": "drive",
+       "verb": "bus_depart",
+       "path": [
+        [
+         201.6,
+         164
+        ],
+        [
+         203.5,
+         169.5
+        ],
+        [
+         208,
+         171.5
+        ],
+        [
+         280,
+         171.5
+        ]
+       ],
+       "v_end": 2.7,
+       "sfx": "bus_engine",
+       "v": 2.7
+      }
+     ]
+    },
+    {
+     "vehicle": "tricycle",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        212,
+        100,
+        0
+       ],
+       "yaw": 90
+      },
+      {
+       "t": "@scoot_s3-0.9",
+       "op": "drive",
+       "verb": "tricycle",
+       "path": [
+        [
+         196.2,
+         100
+        ],
+        [
+         195.8,
+         104
+        ]
+       ],
+       "v0": 2.5,
+       "v_end": 0,
+       "sfx": "bell",
+       "v": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "location": "L3",
+   "tracks": [
+    {
+     "vehicle": "scooter",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        382,
+        -1.5,
+        0
+       ],
+       "yaw": -90
+      },
+      {
+       "t": 0.2,
+       "op": "drive",
+       "verb": "scooter_skid",
+       "path": [
+        [
+         397.6,
+         -1.5
+        ]
+       ],
+       "v0": 9,
+       "v": 9,
+       "v_end": 0,
+       "mark": "skid_stop",
+       "sfx": "skid",
+       "show_in": "SH30"
+      }
+     ]
+    },
+    {
+     "vehicle": "bus",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        402,
+        95,
+        0
+       ],
+       "yaw": 180
+      },
+      {
+       "t": "SH31+0.0",
+       "op": "drive",
+       "verb": "bus_cruise",
+       "path": [
+        [
+         402,
+         30
+        ]
+       ],
+       "v0": 11.1,
+       "v_end": 8.3,
+       "decel": 1.5,
+       "mark": "bus_near",
+       "sfx": "bus_engine"
+      },
+      {
+       "t": "@bus_near",
+       "op": "drive",
+       "verb": "bus_brake_hard",
+       "path": [
+        [
+         402,
+         0.25
+        ]
+       ],
+       "v0": 8.3,
+       "v_end": 0,
+       "mark": "bus_stop",
+       "sfx": "bus_brake",
+       "show_in": "SH33"
+      },
+      {
+       "t": "SH40+1.8",
+       "op": "drive",
+       "verb": "bus_depart",
+       "path": [
+        [
+         402,
+         -120
+        ]
+       ],
+       "v_end": 11.1,
+       "sfx": "bus_engine"
+      }
+     ]
+    },
+    {
+     "actor": "dad",
+     "events": [
+      {
+       "t": 0,
+       "op": "ride",
+       "vehicle": "scooter",
+       "offset": [
+        0,
+        0.0,
+        0.04
+       ],
+       "pose": "ride"
+      },
+      {
+       "t": "@skid_stop+0.35",
+       "op": "place",
+       "pos": [
+        398.3,
+        -2.3,
+        0
+       ],
+       "yaw": 180,
+       "pose": "stand"
+      },
+      {
+       "t": "SH31+0.3",
+       "op": "move",
+       "to": [
+        401.4,
+        -6.5
+       ],
+       "verb": "walk_fast",
+       "yaw_end": 0,
+       "mark": "d_inlane",
+       "show_in": "SH31"
+      },
+      {
+       "t": "@d_inlane+0.1",
+       "op": "pose",
+       "pose": "arms_open",
+       "dur": 0.5
+      },
+      {
+       "t": "SH34+0.4",
+       "op": "pose",
+       "pose": "stand",
+       "dur": 0.8
+      },
+      {
+       "t": "SH36+0.0",
+       "op": "turn",
+       "yaw": 28,
+       "dur": 0.6
+      },
+      {
+       "t": "SH38+0.2",
+       "op": "move",
+       "to": [
+        401.0,
+        -5.7
+       ],
+       "verb": "step",
+       "yaw_end": 40,
+       "mark": "d_step",
+       "show_in": "SH38"
+      },
+      {
+       "t": "SH38+1.0",
+       "op": "pose",
+       "pose": "offer_R",
+       "dur": 0.6
+      },
+      {
+       "t": "SH39+1.2",
+       "op": "pose",
+       "pose": "stand",
+       "dur": 0.6
+      },
+      {
+       "t": "SH40+0.0",
+       "op": "move",
+       "to": [
+        398.7,
+        -5.0
+       ],
+       "verb": "walk",
+       "yaw_end": 180,
+       "show_in": "SH40"
+      },
+      {
+       "t": "SH41+0.3",
+       "op": "pose",
+       "pose": "hand_hold_L",
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "actor": "xiaoman",
+     "events": [
+      {
+       "t": 0,
+       "op": "ride",
+       "vehicle": "scooter",
+       "offset": [
+        0,
+        -0.42,
+        0.12
+       ],
+       "pose": "ride_back"
+      },
+      {
+       "t": "@skid_stop+0.35",
+       "op": "place",
+       "pos": [
+        398.0,
+        -1.0,
+        0
+       ],
+       "yaw": 180,
+       "pose": "hug_obj"
+      },
+      {
+       "t": "SH35+0.2",
+       "op": "move",
+       "to": [
+        399.6,
+        -4.1
+       ],
+       "verb": "jog",
+       "yaw_end": -90,
+       "mark": "xm_give",
+       "show_in": "SH35"
+      },
+      {
+       "t": "@xm_give+0.05",
+       "op": "pose",
+       "pose": "offer_both",
+       "dur": 0.4
+      },
+      {
+       "t": "SH38+0.0",
+       "op": "pose",
+       "pose": "stand",
+       "dur": 0.6
+      },
+      {
+       "t": "SH40+0.3",
+       "op": "move",
+       "to": [
+        399.6,
+        -5.85
+       ],
+       "verb": "walk",
+       "yaw_end": 180
+      },
+      {
+       "t": "SH41+0.3",
+       "op": "pose",
+       "pose": "hand_hold_R",
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "actor": "alin",
+     "events": [
+      {
+       "t": 0,
+       "op": "ride",
+       "vehicle": "bus",
+       "offset": [
+        1.45,
+        4.0,
+        0.3
+       ],
+       "yaw_off": -90,
+       "pose": "stand"
+      },
+      {
+       "t": "SH34+0.8",
+       "op": "place",
+       "pos": [
+        400.3,
+        -4.1,
+        0
+       ],
+       "yaw": 90,
+       "pose": "stand"
+      },
+      {
+       "t": "@xm_give+0.6",
+       "op": "pose",
+       "pose": "hug_obj",
+       "dur": 0.5
+      },
+      {
+       "t": "SH37+0.1",
+       "op": "pose",
+       "pose": "hug_obj",
+       "dur": 0.1
+      },
+      {
+       "t": "SH39+1.0",
+       "op": "pose",
+       "pose": "hold_frame",
+       "dur": 0.6
+      },
+      {
+       "t": "SH40+0.0",
+       "op": "ride",
+       "vehicle": "bus",
+       "offset": [
+        0.75,
+        4.0,
+        0.4
+       ],
+       "yaw_off": -90,
+       "pose": "hug_obj"
+      }
+     ]
+    },
+    {
+     "prop": "jar",
+     "events": [
+      {
+       "t": 0,
+       "op": "attach",
+       "actor": "xiaoman",
+       "part": "hand_L"
+      },
+      {
+       "t": "@xm_give+0.55",
+       "op": "attach",
+       "actor": "alin",
+       "part": "hand_R"
+      }
+     ]
+    },
+    {
+     "prop": "jacket",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        0,
+        -50
+       ]
+      },
+      {
+       "t": "SH38+1.0",
+       "op": "attach",
+       "actor": "dad",
+       "part": "hand_R"
+      },
+      {
+       "t": "SH39+1.0",
+       "op": "attach",
+       "actor": "alin",
+       "part": "hand_L"
+      }
+     ]
+    },
+    {
+     "prop": "bag",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        0,
+        -50
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

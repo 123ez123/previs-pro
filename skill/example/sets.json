@@ -1,0 +1,1438 @@
+{
+ "world_color": "#141b2b",
+ "world_strength": 0.5,
+ "locations": {
+  "L1": {
+   "spec": "老公寓客厅 6x5m，层高2.7。+Y=后墙(全家福、挂钟)。左墙x=-3 窗(冷蓝光)；右墙x=3 卧室门(y0.6-1.5)。饭桌中心(0,0.3) 1.0x0.8x0.75。小满坐南侧面向+Y，老周坐北侧面向-Y背对全家福。卧室 x3-6, y-0.5..2.5，床靠里墙。前墙(-Y)为拍摄侧，不建。 v2: 补建前墙(wild)，左墙 wild；钟加指针。 v3: 全部墙体 wild。",
+   "prims": [
+    {
+     "name": "floor",
+     "type": "box",
+     "center": [
+      1.5,
+      0.5,
+      -0.05
+     ],
+     "size": [
+      9,
+      6,
+      0.1
+     ],
+     "color": "#6e6458"
+    },
+    {
+     "name": "wall_back",
+     "type": "box",
+     "center": [
+      1.5,
+      2.55,
+      1.35
+     ],
+     "size": [
+      9,
+      0.1,
+      2.7
+     ],
+     "color": "#b9ab92",
+     "wild": true
+    },
+    {
+     "name": "wall_left",
+     "type": "box",
+     "center": [
+      -3.05,
+      0,
+      1.35
+     ],
+     "size": [
+      0.1,
+      5,
+      2.7
+     ],
+     "color": "#ab9d86",
+     "wild": true
+    },
+    {
+     "name": "window",
+     "type": "box",
+     "center": [
+      -2.99,
+      0.2,
+      1.55
+     ],
+     "size": [
+      0.02,
+      1.6,
+      1.2
+     ],
+     "color": "#3a5a9a",
+     "emit": 1.2
+    },
+    {
+     "name": "wall_mid_a",
+     "type": "box",
+     "center": [
+      3.0,
+      -1.55,
+      1.35
+     ],
+     "size": [
+      0.12,
+      2.1,
+      2.7
+     ],
+     "color": "#a89a84",
+     "wild": true
+    },
+    {
+     "name": "wall_mid_b",
+     "type": "box",
+     "center": [
+      3.0,
+      2.05,
+      1.35
+     ],
+     "size": [
+      0.12,
+      1.1,
+      2.7
+     ],
+     "color": "#a89a84",
+     "wild": true
+    },
+    {
+     "name": "wall_mid_top",
+     "type": "box",
+     "center": [
+      3.0,
+      1.05,
+      2.4
+     ],
+     "size": [
+      0.12,
+      0.9,
+      0.6
+     ],
+     "color": "#a89a84",
+     "wild": true
+    },
+    {
+     "name": "door_frame",
+     "type": "box",
+     "center": [
+      2.98,
+      1.05,
+      2.08
+     ],
+     "size": [
+      0.16,
+      1.0,
+      0.06
+     ],
+     "color": "#5a4028"
+    },
+    {
+     "name": "bed_wall",
+     "type": "box",
+     "center": [
+      6.05,
+      1.0,
+      1.35
+     ],
+     "size": [
+      0.1,
+      3.2,
+      2.7
+     ],
+     "color": "#8f93a8",
+     "wild": true
+    },
+    {
+     "name": "bed_wall_s",
+     "type": "box",
+     "center": [
+      4.5,
+      -0.55,
+      1.35
+     ],
+     "size": [
+      3.1,
+      0.1,
+      2.7
+     ],
+     "color": "#8f93a8",
+     "wild": true
+    },
+    {
+     "name": "bed",
+     "type": "box",
+     "center": [
+      5.0,
+      1.6,
+      0.25
+     ],
+     "size": [
+      1.9,
+      1.4,
+      0.5
+     ],
+     "color": "#5f7aa6"
+    },
+    {
+     "name": "bed_window",
+     "type": "box",
+     "center": [
+      6.0,
+      0.6,
+      1.6
+     ],
+     "size": [
+      0.02,
+      1.0,
+      0.9
+     ],
+     "color": "#2d4a8a",
+     "emit": 1.0
+    },
+    {
+     "name": "table",
+     "type": "box",
+     "center": [
+      0,
+      0.3,
+      0.72
+     ],
+     "size": [
+      1.0,
+      0.8,
+      0.06
+     ],
+     "color": "#8a5a32"
+    },
+    {
+     "name": "table_leg",
+     "type": "box",
+     "center": [
+      0,
+      0.3,
+      0.35
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.7
+     ],
+     "color": "#5c3c22"
+    },
+    {
+     "name": "chair_s",
+     "type": "box",
+     "center": [
+      0,
+      -0.4,
+      0.23
+     ],
+     "size": [
+      0.42,
+      0.42,
+      0.46
+     ],
+     "color": "#7a5030"
+    },
+    {
+     "name": "chair_n",
+     "type": "box",
+     "center": [
+      0,
+      1.0,
+      0.23
+     ],
+     "size": [
+      0.42,
+      0.42,
+      0.46
+     ],
+     "color": "#7a5030"
+    },
+    {
+     "name": "chair_n_back",
+     "type": "box",
+     "center": [
+      0,
+      1.2,
+      0.75
+     ],
+     "size": [
+      0.42,
+      0.05,
+      0.6
+     ],
+     "color": "#7a5030"
+    },
+    {
+     "name": "sofa",
+     "type": "box",
+     "center": [
+      -2.2,
+      -1.6,
+      0.4
+     ],
+     "size": [
+      1.4,
+      0.8,
+      0.8
+     ],
+     "color": "#4d6b6b"
+    },
+    {
+     "name": "cabinet",
+     "type": "box",
+     "center": [
+      -2.6,
+      1.9,
+      0.45
+     ],
+     "size": [
+      0.8,
+      1.0,
+      0.9
+     ],
+     "color": "#6a4a2e"
+    },
+    {
+     "name": "clock",
+     "type": "cyl",
+     "center": [
+      -1.0,
+      2.48,
+      2.05
+     ],
+     "r": 0.17,
+     "h": 0.04,
+     "axis": "y",
+     "color": "#f1ead8",
+     "emit": 0.3
+    },
+    {
+     "name": "lamp",
+     "type": "cyl",
+     "center": [
+      0,
+      0.3,
+      1.95
+     ],
+     "r": 0.22,
+     "h": 0.15,
+     "color": "#f0c070",
+     "emit": 3.0
+    },
+    {
+     "name": "wall_front",
+     "type": "box",
+     "center": [
+      1.5,
+      -2.55,
+      1.35
+     ],
+     "size": [
+      9,
+      0.1,
+      2.7
+     ],
+     "color": "#b2a48c",
+     "wild": true
+    },
+    {
+     "name": "clock_h",
+     "type": "box",
+     "center": [
+      -1.0,
+      2.455,
+      2.09
+     ],
+     "size": [
+      0.025,
+      0.01,
+      0.09
+     ],
+     "color": "#202020"
+    },
+    {
+     "name": "clock_m",
+     "type": "box",
+     "center": [
+      -0.94,
+      2.455,
+      2.05
+     ],
+     "size": [
+      0.13,
+      0.01,
+      0.02
+     ],
+     "color": "#202020",
+     "rot": [
+      0,
+      -20,
+      0
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      0,
+      0.3,
+      1.8
+     ],
+     "energy": 160,
+     "color": "#ffc27a"
+    },
+    {
+     "type": "area",
+     "pos": [
+      -2.6,
+      0.2,
+      1.6
+     ],
+     "energy": 120,
+     "color": "#6f8fff",
+     "size": 1.5,
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "type": "point",
+     "pos": [
+      5.2,
+      0.4,
+      2.2
+     ],
+     "energy": 40,
+     "color": "#7f9fff"
+    },
+    {
+     "type": "point",
+     "pos": [
+      1.0,
+      -2.0,
+      2.2
+     ],
+     "energy": 35,
+     "color": "#ffd2a0"
+    }
+   ],
+   "ambience": {
+    "rain": 0.05,
+    "clock": 0.08
+   }
+  },
+  "L2": {
+   "spec": "雨夜老街，路面沿+Y，宽8m(x196-204)。左侧小区铁门 x195,y2-6；y56-64 十字路口(公交站)；y98-102 右侧小巷(三轮车冲出)；y148-151 左侧漆黑窄巷(宽2.4m通往-X)；y165-175 右转上桥方向。两侧楼高8-15m，霓虹招牌色块。",
+   "prims": [
+    {
+     "name": "road",
+     "type": "box",
+     "center": [
+      200,
+      100,
+      -0.05
+     ],
+     "size": [
+      8,
+      240,
+      0.1
+     ],
+     "color": "#2c2f36"
+    },
+    {
+     "name": "walk_l",
+     "type": "box",
+     "center": [
+      194,
+      100,
+      0.05
+     ],
+     "size": [
+      4,
+      240,
+      0.2
+     ],
+     "color": "#4a4a50"
+    },
+    {
+     "name": "walk_r",
+     "type": "box",
+     "center": [
+      206,
+      100,
+      0.05
+     ],
+     "size": [
+      4,
+      240,
+      0.2
+     ],
+     "color": "#4a4a50"
+    },
+    {
+     "name": "bl1",
+     "type": "box",
+     "center": [
+      188,
+      -10,
+      6
+     ],
+     "size": [
+      8,
+      24,
+      12
+     ],
+     "color": "#3e3a40"
+    },
+    {
+     "name": "bl2",
+     "type": "box",
+     "center": [
+      188,
+      31.25,
+      5
+     ],
+     "size": [
+      8,
+      49.5,
+      10
+     ],
+     "color": "#463f3c"
+    },
+    {
+     "name": "bl3",
+     "type": "box",
+     "center": [
+      188,
+      105,
+      7
+     ],
+     "size": [
+      8,
+      82,
+      14
+     ],
+     "color": "#3c3e46"
+    },
+    {
+     "name": "bl4",
+     "type": "box",
+     "center": [
+      188,
+      180,
+      6
+     ],
+     "size": [
+      8,
+      58,
+      12
+     ],
+     "color": "#423c40"
+    },
+    {
+     "name": "gate_l",
+     "type": "box",
+     "center": [
+      192.2,
+      1.7,
+      1.2
+     ],
+     "size": [
+      0.15,
+      0.15,
+      2.4
+     ],
+     "color": "#20252a"
+    },
+    {
+     "name": "gate_r",
+     "type": "box",
+     "center": [
+      192.2,
+      6.3,
+      1.2
+     ],
+     "size": [
+      0.15,
+      0.15,
+      2.4
+     ],
+     "color": "#20252a"
+    },
+    {
+     "name": "gate_top",
+     "type": "box",
+     "center": [
+      192.2,
+      4,
+      2.5
+     ],
+     "size": [
+      0.2,
+      4.8,
+      0.25
+     ],
+     "color": "#20252a"
+    },
+    {
+     "name": "yard",
+     "type": "box",
+     "center": [
+      185,
+      4,
+      0.0
+     ],
+     "size": [
+      14,
+      4.6,
+      0.1
+     ],
+     "color": "#3a3a3e"
+    },
+    {
+     "name": "br1",
+     "type": "box",
+     "center": [
+      212,
+      25,
+      6
+     ],
+     "size": [
+      8,
+      62,
+      12
+     ],
+     "color": "#41403f"
+    },
+    {
+     "name": "br2",
+     "type": "box",
+     "center": [
+      212,
+      80,
+      8
+     ],
+     "size": [
+      8,
+      36,
+      16
+     ],
+     "color": "#3b3e45"
+    },
+    {
+     "name": "br3",
+     "type": "box",
+     "center": [
+      212,
+      133,
+      6
+     ],
+     "size": [
+      8,
+      62,
+      12
+     ],
+     "color": "#45403d"
+    },
+    {
+     "name": "br4",
+     "type": "box",
+     "center": [
+      212,
+      200,
+      6
+     ],
+     "size": [
+      8,
+      46,
+      12
+     ],
+     "color": "#3d3f44"
+    },
+    {
+     "name": "alley_l_a",
+     "type": "box",
+     "center": [
+      175,
+      147.3,
+      5
+     ],
+     "size": [
+      30,
+      0.4,
+      10
+     ],
+     "color": "#2f2d30"
+    },
+    {
+     "name": "alley_l_b",
+     "type": "box",
+     "center": [
+      175,
+      151.7,
+      5
+     ],
+     "size": [
+      30,
+      0.4,
+      10
+     ],
+     "color": "#2f2d30"
+    },
+    {
+     "name": "alley_floor",
+     "type": "box",
+     "center": [
+      175,
+      149.5,
+      -0.04
+     ],
+     "size": [
+      30,
+      4.4,
+      0.1
+     ],
+     "color": "#29292c"
+    },
+    {
+     "name": "neon1",
+     "type": "box",
+     "center": [
+      207.9,
+      40,
+      4
+     ],
+     "size": [
+      0.1,
+      1.2,
+      3
+     ],
+     "color": "#ff3a6a",
+     "emit": 6
+    },
+    {
+     "name": "neon2",
+     "type": "box",
+     "center": [
+      192.1,
+      70,
+      5
+     ],
+     "size": [
+      0.1,
+      1.0,
+      2.5
+     ],
+     "color": "#2ad0ff",
+     "emit": 6
+    },
+    {
+     "name": "neon3",
+     "type": "box",
+     "center": [
+      207.9,
+      120,
+      3.5
+     ],
+     "size": [
+      0.1,
+      1.4,
+      2
+     ],
+     "color": "#ffb020",
+     "emit": 6
+    },
+    {
+     "name": "neon4",
+     "type": "box",
+     "center": [
+      192.1,
+      20,
+      3.5
+     ],
+     "size": [
+      0.1,
+      1.4,
+      2
+     ],
+     "color": "#ff4030",
+     "emit": 5
+    },
+    {
+     "name": "stopsign",
+     "type": "box",
+     "center": [
+      204.4,
+      60,
+      1.4
+     ],
+     "size": [
+      0.1,
+      0.6,
+      2.8
+     ],
+     "color": "#3070d0",
+     "emit": 1
+    },
+    {
+     "name": "lamp1",
+     "type": "box",
+     "center": [
+      204.5,
+      30,
+      3
+     ],
+     "size": [
+      0.15,
+      0.15,
+      6
+     ],
+     "color": "#555555"
+    },
+    {
+     "name": "lamp2",
+     "type": "box",
+     "center": [
+      195.5,
+      90,
+      3
+     ],
+     "size": [
+      0.15,
+      0.15,
+      6
+     ],
+     "color": "#555555"
+    },
+    {
+     "name": "lamp3",
+     "type": "box",
+     "center": [
+      204.5,
+      140,
+      3
+     ],
+     "size": [
+      0.15,
+      0.15,
+      6
+     ],
+     "color": "#555555"
+    }
+   ],
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      203.5,
+      30,
+      5.8
+     ],
+     "energy": 900,
+     "color": "#ffb070"
+    },
+    {
+     "type": "point",
+     "pos": [
+      196.5,
+      90,
+      5.8
+     ],
+     "energy": 900,
+     "color": "#ffb070"
+    },
+    {
+     "type": "point",
+     "pos": [
+      203.5,
+      140,
+      5.8
+     ],
+     "energy": 900,
+     "color": "#ffb070"
+    },
+    {
+     "type": "point",
+     "pos": [
+      196,
+      8,
+      4
+     ],
+     "energy": 400,
+     "color": "#ffd090"
+    },
+    {
+     "type": "point",
+     "pos": [
+      200,
+      60,
+      6
+     ],
+     "energy": 700,
+     "color": "#90b0ff"
+    },
+    {
+     "type": "point",
+     "pos": [
+      180,
+      149.5,
+      4
+     ],
+     "energy": 120,
+     "color": "#5070c0"
+    },
+    {
+     "type": "sun",
+     "pos": [
+      200,
+      100,
+      50
+     ],
+     "energy": 0.25,
+     "color": "#8090c0",
+     "rot": [
+      40,
+      0,
+      30
+     ]
+    }
+   ],
+   "ambience": {
+    "rain": 0.08
+   },
+   "exposure": 0.95
+  },
+  "L3": {
+   "spec": "江边桥头站。道路沿Y，路宽7m(x399-406)，公交从+Y桥上驶来向-Y行驶，靠-X侧停靠。人行道x394-399。站牌 (398.7,-6.5)，候车棚 (396.5,-1)。窄巷出口 y-3..0 在x<394 的楼之间(从-X冲出)。桥 y>20，桥栏与路灯一路延伸。x>407 为江面。",
+   "prims": [
+    {
+     "name": "road",
+     "type": "box",
+     "center": [
+      402.5,
+      60,
+      -0.05
+     ],
+     "size": [
+      7,
+      180,
+      0.1
+     ],
+     "color": "#2b2e35"
+    },
+    {
+     "name": "walk",
+     "type": "box",
+     "center": [
+      396.5,
+      0,
+      0.06
+     ],
+     "size": [
+      5,
+      60,
+      0.2
+     ],
+     "color": "#4b4b52"
+    },
+    {
+     "name": "river",
+     "type": "box",
+     "center": [
+      440,
+      60,
+      -1.5
+     ],
+     "size": [
+      60,
+      240,
+      0.1
+     ],
+     "color": "#162a44",
+     "emit": 0.3
+    },
+    {
+     "name": "bld_a",
+     "type": "box",
+     "center": [
+      388,
+      -17,
+      6
+     ],
+     "size": [
+      12,
+      28,
+      12
+     ],
+     "color": "#3e3b40"
+    },
+    {
+     "name": "bld_b",
+     "type": "box",
+     "center": [
+      388,
+      15,
+      5
+     ],
+     "size": [
+      12,
+      30,
+      10
+     ],
+     "color": "#433e3c"
+    },
+    {
+     "name": "shelter_roof",
+     "type": "box",
+     "center": [
+      396.3,
+      3.5,
+      2.6
+     ],
+     "size": [
+      1.6,
+      4,
+      0.1
+     ],
+     "color": "#606a78"
+    },
+    {
+     "name": "shelter_back",
+     "type": "box",
+     "center": [
+      395.6,
+      3.5,
+      1.3
+     ],
+     "size": [
+      0.08,
+      4,
+      2.4
+     ],
+     "color": "#3c4c66",
+     "emit": 0.4
+    },
+    {
+     "name": "stop_pole",
+     "type": "box",
+     "center": [
+      398.7,
+      -6.5,
+      1.3
+     ],
+     "size": [
+      0.08,
+      0.08,
+      2.6
+     ],
+     "color": "#999999"
+    },
+    {
+     "name": "stop_sign",
+     "type": "box",
+     "center": [
+      398.7,
+      -6.5,
+      2.5
+     ],
+     "size": [
+      0.05,
+      0.6,
+      0.45
+     ],
+     "color": "#3070d0",
+     "emit": 1.5
+    },
+    {
+     "name": "rail_e",
+     "type": "box",
+     "center": [
+      406.3,
+      80,
+      0.6
+     ],
+     "size": [
+      0.15,
+      140,
+      1.2
+     ],
+     "color": "#707680"
+    },
+    {
+     "name": "rail_w",
+     "type": "box",
+     "center": [
+      398.7,
+      90,
+      0.6
+     ],
+     "size": [
+      0.15,
+      120,
+      1.2
+     ],
+     "color": "#707680"
+    },
+    {
+     "name": "lampA",
+     "type": "box",
+     "center": [
+      406.3,
+      30,
+      3.5
+     ],
+     "size": [
+      0.2,
+      0.2,
+      7
+     ],
+     "color": "#f8e0a0",
+     "emit": 0.5
+    },
+    {
+     "name": "lampB",
+     "type": "box",
+     "center": [
+      406.3,
+      60,
+      3.5
+     ],
+     "size": [
+      0.2,
+      0.2,
+      7
+     ],
+     "color": "#f8e0a0",
+     "emit": 0.5
+    },
+    {
+     "name": "lampC",
+     "type": "box",
+     "center": [
+      406.3,
+      90,
+      3.5
+     ],
+     "size": [
+      0.2,
+      0.2,
+      7
+     ],
+     "color": "#f8e0a0",
+     "emit": 0.5
+    },
+    {
+     "name": "lampD",
+     "type": "box",
+     "center": [
+      406.3,
+      120,
+      3.5
+     ],
+     "size": [
+      0.2,
+      0.2,
+      7
+     ],
+     "color": "#f8e0a0",
+     "emit": 0.5
+    },
+    {
+     "name": "bulbA",
+     "type": "box",
+     "center": [
+      405.8,
+      30,
+      7
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.2
+     ],
+     "color": "#ffe0a0",
+     "emit": 10
+    },
+    {
+     "name": "bulbB",
+     "type": "box",
+     "center": [
+      405.8,
+      60,
+      7
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.2
+     ],
+     "color": "#ffe0a0",
+     "emit": 10
+    },
+    {
+     "name": "bulbC",
+     "type": "box",
+     "center": [
+      405.8,
+      90,
+      7
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.2
+     ],
+     "color": "#ffe0a0",
+     "emit": 10
+    },
+    {
+     "name": "bulbD",
+     "type": "box",
+     "center": [
+      405.8,
+      120,
+      7
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.2
+     ],
+     "color": "#ffe0a0",
+     "emit": 10
+    }
+   ],
+   "lights": [
+    {
+     "type": "point",
+     "pos": [
+      397,
+      -1,
+      2.4
+     ],
+     "energy": 250,
+     "color": "#bcd0ff"
+    },
+    {
+     "type": "point",
+     "pos": [
+      400,
+      -6,
+      5
+     ],
+     "energy": 500,
+     "color": "#ffcf90"
+    },
+    {
+     "type": "point",
+     "pos": [
+      405,
+      30,
+      6.5
+     ],
+     "energy": 800,
+     "color": "#ffd590"
+    },
+    {
+     "type": "point",
+     "pos": [
+      405,
+      60,
+      6.5
+     ],
+     "energy": 800,
+     "color": "#ffd590"
+    },
+    {
+     "type": "sun",
+     "pos": [
+      400,
+      0,
+      50
+     ],
+     "energy": 0.3,
+     "color": "#8090c0",
+     "rot": [
+      50,
+      0,
+      -40
+     ]
+    }
+   ],
+   "ambience": {
+    "rain": 0.025
+   },
+   "exposure": 0.95
+  }
+ },
+ "props": {
+  "jar": {
+   "size": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "shape": "cyl",
+   "color": "#ffe9a0",
+   "emit": 2.5
+  },
+  "keys": {
+   "size": [
+    0.07,
+    0.03,
+    0.02
+   ],
+   "color": "#e0e0e0",
+   "emit": 0.5
+  },
+  "bowl": {
+   "size": [
+    0.18,
+    0.18,
+    0.08
+   ],
+   "shape": "cyl",
+   "color": "#e8e2d0"
+  },
+  "bowl2": {
+   "size": [
+    0.18,
+    0.18,
+    0.08
+   ],
+   "shape": "cyl",
+   "color": "#e8e2d0"
+  },
+  "paper": {
+   "size": [
+    0.55,
+    0.04,
+    0.38
+   ],
+   "color": "#d8d4c8"
+  },
+  "photo": {
+   "size": [
+    0.42,
+    0.03,
+    0.32
+   ],
+   "color": "#c89a5a",
+   "emit": 0.2
+  },
+  "jacket": {
+   "size": [
+    0.45,
+    0.12,
+    0.6
+   ],
+   "color": "#56708a"
+  },
+  "bag": {
+   "size": [
+    0.4,
+    0.2,
+    0.3
+   ],
+   "color": "#3a2a2a"
+  }
+ },
+ "doors": {
+  "door_bed": {
+   "hinge": [
+    3.0,
+    0.6,
+    0
+   ],
+   "width": 0.9,
+   "height": 2.05,
+   "closed_yaw": 90,
+   "dir": -1,
+   "color": "#7a5a3a"
+  }
+ },
+ "vehicles": {
+  "bus": {
+   "type": "bus",
+   "size": [
+    11.5,
+    2.5,
+    3.1
+   ],
+   "color": "#2f8f6f",
+   "light_cone": 3000
+  },
+  "scooter": {
+   "type": "scooter",
+   "size": [
+    1.6,
+    0.6,
+    1.1
+   ],
+   "color": "#c03030",
+   "light_cone": 800,
+   "engine": {
+    "kind": "scooter",
+    "gain": 0.05
+   }
+  },
+  "tricycle": {
+   "type": "box",
+   "size": [
+    2.4,
+    1.2,
+    1.0
+   ],
+   "color": "#a08040"
+  }
+ },
+ "actors": {
+  "xiaoman": {
+   "height": 1.45,
+   "color": "#e8873a",
+   "color3": "#38506e",
+   "hair": "#1a1410",
+   "voice": {
+    "voice": "zh-CN-XiaoyiNeural",
+    "rate": "+0%",
+    "pitch": "+12Hz"
+   },
+   "desc": "小满（12岁女孩，橙色连帽衫）"
+  },
+  "dad": {
+   "height": 1.78,
+   "color": "#56708a",
+   "color3": "#3a3a40",
+   "hair": "#1a1a1a",
+   "voice": {
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "-12%",
+    "pitch": "-8Hz"
+   },
+   "desc": "老周（45岁父亲，蓝灰工装夹克）"
+  },
+  "alin": {
+   "height": 1.65,
+   "color": "#8a2a3a",
+   "color3": "#2a2a30",
+   "hair": "#140c0c",
+   "voice": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-10%",
+    "pitch": "-2Hz"
+   },
+   "desc": "阿琳（40岁母亲，酒红长大衣）"
+  }
+ },
+ "camera_fill": 30
+}

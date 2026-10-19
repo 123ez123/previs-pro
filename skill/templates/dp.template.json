@@ -1,0 +1,1 @@
+{"shots":[{"id":"SH01","subject":"actor.head","framing":"MS","lens_mm":35,"placement":"front","azimuth":30,"height":"eye","screen_x":0.5,"moves":[{"type":"push_in","amount":0.2,"range":[0,1],"ease":"inout"}],"motivation":"","rig":"dolly","occlusion":"","also_in_frame":[],"shake_on":[],"fill":25}]}

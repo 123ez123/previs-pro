@@ -1,0 +1,64 @@
+{
+ "fps": 24,
+ "sequences": [
+  {
+   "id": "Q1",
+   "location": "L1",
+   "tracks": [
+    {
+     "actor": "xiaoyu",
+     "events": [
+      {
+       "t": 0,
+       "op": "place",
+       "pos": [
+        0,
+        -10,
+        0
+       ],
+       "yaw": 0
+      },
+      {
+       "t": 0.3,
+       "op": "move",
+       "path": [
+        [
+         0,
+         -3.0
+        ]
+       ],
+       "verb": "walk",
+       "show_in": "SH01",
+       "mark": "x_mid"
+      },
+      {
+       "t": "@x_mid+0.3",
+       "op": "move",
+       "path": [
+        [
+         0,
+         4.5
+        ]
+       ],
+       "verb": "walk",
+       "show_in": "SH02",
+       "mark": "x_stop"
+      },
+      {
+       "t": "@x_stop",
+       "op": "move",
+       "path": [
+        [
+         0.3,
+         7.0
+        ]
+       ],
+       "verb": "creep",
+       "mark": "x_look"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
