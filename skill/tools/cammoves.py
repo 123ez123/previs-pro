@@ -31,7 +31,17 @@ def look_rot(pos, tgt, roll=0.0):
     dx, dy, dz = [tgt[i]-pos[i] for i in range(3)]
     yaw = math.atan2(dy, dx) - math.pi/2
     pitch = math.atan2(dz, math.hypot(dx, dy)) + math.pi/2
-    return [pitch, roll, yaw]
+    if not roll:
+        return [pitch, 0.0, yaw]  # preserve the established zero-roll convention
+    # Optical roll is a LOCAL Z rotation after the look orientation, not a
+    # world Euler-Y component. R = Rz(yaw) Rx(pitch) Rz(roll).
+    cy, sy, cp, sp, cr, sr = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch), math.cos(roll), math.sin(roll)
+    r00, r10, r20 = cy*cr-sy*cp*sr, sy*cr+cy*cp*sr, sp*sr
+    r11, r12, r21, r22 = -sy*sr+cy*cp*cr, -cy*sp, sp*cr, cp
+    ry = math.asin(max(-1.0, min(1.0, -r20)))
+    if abs(math.cos(ry)) > 1e-8:
+        return [math.atan2(r21, r22), ry, math.atan2(r10, r00)]
+    return [math.atan2(-r12, r11), ry, 0.0]
 
 def _ease(u, k="inout"):
     """v4: default is smootherstep (C2: velocity AND acceleration start/end at zero -> no jolt).
@@ -97,13 +107,15 @@ def solve_frame(scene, qid, dp, t, u, cache):
         elif typ == "crane_up": dh += m.get("dz", 1.5)*(e-0.5)
         elif typ == "crane_down": dh -= m.get("dz", 1.5)*(e-0.5)
         elif typ == "truck": lat += m.get("dist", 1.0)*(e-0.5)
-        elif typ == "dolly_zoom": dmul *= (1+amt*(e-0.5)*2); dlens += lens*amt*(e-0.5)*2
+        elif typ == "dolly_zoom": dlens += lens*amt*(e-0.5)*2
         elif typ == "roll": roll += math.radians(m.get("deg", 5))*e
         elif typ == "handheld": shake = max(shake, amt)
         elif typ in ("follow", "pan", "tilt", "static", "lock_off"): pass
         elif typ == "whip": pass
         else: raise ValueError("unknown move " + typ)
     lens_now = lens + dlens
+    if not math.isfinite(lens_now) or lens_now <= 0:
+        raise ValueError("camera focal length must stay finite and positive")
     d = dist_for(V, lens_now) * dmul * dp.get("distance_mul", 1.0)
     # ---- placement
     if place == "pov":
@@ -195,7 +207,7 @@ def solve_frame(scene, qid, dp, t, u, cache):
     # `static_reason` creeps in by `drift` (default 4%) of its distance over the whole shot (linear: constant slow speed,
     # no ease creep). Combined with the actor life layer no frame is ever an exact repeat. Not for POV / vehicle mounts.
     real = [m for m in dp.get("moves", []) if m["type"] not in ("static", "lock_off", "pan", "tilt", "handheld")]
-    if not real and not dp.get("static_reason") and place not in ("pov", "vehicle_mount"):
+    if not real and not dp.get("static_reason") and place not in ("pov", "vehicle_mount") and dp.get("camera_contract", {}).get("adjustment", {}).get("allow_auto_drift", "camera_contract" not in dp):
         dr = dp.get("drift", 0.04)
         pos = [pos[i] + (aim[i]-pos[i])*dr*u for i in range(3)]          # starts at the designed framing, ends dr closer
     # v6.1 CREEP (set by the rendered near-duplicate check, any placement incl. pov / vehicle_mount, on top of every
@@ -290,7 +302,13 @@ def smooth_path(res, sigma, relative=False):
             P = [c["base_pos"] for c in res]; A = [c["base_aim"] for c in res]
     else:
         P, A = sm("base_pos"), sm("base_aim")
-    L = [sum(res[min(n-1, max(0, i+k))]["lens"]*wk for k, wk in zip(range(-R, R+1), w))/ws for i in range(n)]
+    # Use the SAME edge continuation for focal length and spatial distance.
+    # Clamping only focal length breaks constant framing at zoom shot edges.
+    def lens_at(j):
+        if 0 <= j < n: return res[j]["lens"]
+        if j < 0: return 2*res[0]["lens"]-res[min(n-1, -j)]["lens"]
+        return 2*res[-1]["lens"]-res[max(0, 2*(n-1)-j)]["lens"]
+    L = [sum(lens_at(i+k)*wk for k, wk in zip(range(-R, R+1), w))/ws for i in range(n)]
     for i, c in enumerate(res):
         r0 = look_rot(P[i], A[i], c["roll"])
         c["base_pos"], c["base_aim"] = P[i], A[i]

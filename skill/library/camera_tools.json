@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "tool.optical_roll",
+      "kind": "camera_tool",
+      "title": "保持瞄准的光轴滚转",
+      "retrieval_terms": [
+        "roll",
+        "滚转",
+        "旋转",
+        "光轴",
+        "失衡"
+      ],
+      "purposes": [
+        "在叙事需要时改变画面方向"
+      ],
+      "applicable_conditions": [
+        "placement为支持的机位；声明roll.deg"
+      ],
+      "limitations": "只验证相机光轴与传感器轴；不保证主体/道具留在旋转后的画框内",
+      "sources": [
+        {
+          "type": "math",
+          "statement": "Rz(yaw)Rx(pitch)Rz(local_roll)；任意roll不改变forward向量"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "evidence": [
+          "tools/tests/test_camera_execution.py"
+        ],
+        "dependencies": {
+          "tools/cammoves.py": "9a4ffa58d0ae5bf4e334b881234a55f0edc1f19f2d2743833b68e9dc7ebcab93",
+          "tools/camera_contract.py": "e88418dc413352b55dbd14cac26e6f25a8294de14b09fe8b4581b8fe503c30e7"
+        }
+      },
+      "call": {
+        "move": {
+          "type": "roll",
+          "deg": "scene-specific"
+        },
+        "implementation": "tools/cammoves.py:look_rot"
+      }
+    },
+    {
+      "id": "tool.dolly_zoom",
+      "kind": "camera_tool",
+      "title": "恒定目标平面的推轨变焦",
+      "retrieval_terms": [
+        "dolly_zoom",
+        "推轨变焦",
+        "希区柯克",
+        "恒定画幅",
+        "变焦"
+      ],
+      "purposes": [
+        "在需要时改变透视，同时保持目标平面大小"
+      ],
+      "applicable_conditions": [
+        "非fixed/OTS/POV/挂载；正焦距；没有叠加独立推拉；以目标平面为准"
+      ],
+      "limitations": "偏心、改变俯仰、物体深度、角色姿势、碰撞和焦点另验；不保证每个头部投影恒定",
+      "sources": [
+        {
+          "type": "math",
+          "statement": "针孔投影固定传感器时保持f/d恒定；焦距与距离线性变化"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "evidence": [
+          "tools/tests/test_camera_execution.py"
+        ],
+        "dependencies": {
+          "tools/cammoves.py": "9a4ffa58d0ae5bf4e334b881234a55f0edc1f19f2d2743833b68e9dc7ebcab93",
+          "tools/camera_contract.py": "e88418dc413352b55dbd14cac26e6f25a8294de14b09fe8b4581b8fe503c30e7"
+        }
+      },
+      "call": {
+        "move": {
+          "type": "dolly_zoom",
+          "amount": "abs(amount)<1"
+        },
+        "implementation": "tools/cammoves.py:solve_frame"
+      }
+    }
+  ]
+}

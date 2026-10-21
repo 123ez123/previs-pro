@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "default_mode": "realistic",
+  "sources": {},
+  "cases": [
+    {
+      "event_id": "EVENT_ID",
+      "mode": "realistic",
+      "source": "SOURCE_ID",
+      "context": "待填写适用对象和条件",
+      "quantity": "peak_speed_mps_or_ballistic_or_free_fall",
+      "allowed_range": null,
+      "model_limitations": [],
+      "exception": null
+    }
+  ],
+  "initial_support": []
+}

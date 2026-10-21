@@ -31,6 +31,12 @@ def _addp(*xs):
     for x in xs: o[:len(x)] += x
     return o
 SFX = {
+ "growl":lambda: (tone(82,.7,'saw')*.2+lp(noise(.7),60)*.7)*env(N(.7),.08,.5),
+ "chirp":lambda: tone(np.linspace(1500,3000,N(.4)),.4)*env(N(.4),.02,.16)*.12,
+ "wing":lambda: lp(noise(.35),35)*env(N(.35),.04,.12)*.45,
+ "bite":lambda: hp(noise(.15),12)*env(N(.15),.002,.04)*.15,
+ "sigh":lambda: lp(noise(.9),40)*env(N(.9),.1,.4)*.18,
+ "leaf":lambda: hp(noise(.4),8)*env(N(.4),.03,.15)*.09,
  # --- v5 interior / street kit (unchanged)
  "door_slam":   lambda: lp(noise(0.6), 30)*env(N(0.6), 0.001, 0.12)*3 + tone(55, 0.6)*env(N(0.6), 0.001, 0.15)*0.8,
  "keys_slam":   lambda: noise(0.25)*env(N(0.25), 0.0005, 0.03)*0.7 + tone(3200, 0.25)*env(N(0.25), 0.0005, 0.06)*0.25,

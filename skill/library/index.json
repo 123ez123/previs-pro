@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "retrieval": "filtered_lexical_tags",
+  "files": [
+    "cases.json",
+    "camera_tools.json",
+    "capabilities.json",
+    "failures.json"
+  ],
+  "project_facts": "tools/resource_library.py facts --project PROJECT"
+}

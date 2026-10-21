@@ -11,19 +11,36 @@ description: Blender 三维灰盒预演流水线。根据剧本和角色/场景�
 
 ## 顺序与职责
 
-主会话负责连续性、问题定位、结果复核和用户交付。按以下顺序建立数据；可在明确输入后将场景设计与动作方案分工，最终集成仍依序检查。每阶段实际读取对应角色规则，不能只扮演角色名称。
+主会话负责连续性、问题定位、结果复核和用户交付。导演之前先按 `roles/INTAKE.md` 理解剧本与实际资产，交付项目内 `asset_director_handoff.json` 和 `.md`，包含数量、轮廓、状态及证据；导演先读交接再分镜。按以下顺序建立数据；可在明确输入后将场景设计与动作方案分工，最终集成仍依序检查。每阶段实际读取对应角色规则，不能只扮演角色名称。
 
 | 阶段 | 先读 | 产物/检查 |
 |---|---|---|
-| 导演 | `roles/DIRECTOR.md` | `director.json`；`tools/lint_shotlist.py` |
-| 摄影指导 | `roles/DP.md` | `dp.json`；`tools/cammoves.py` |
+| 统筹／输入理解 | `roles/INTAKE.md`、剧本、实际参考图、用户约束 | `asset_director_handoff.json` / `.md`；数量、轮廓、状态、未知与证据 |
+| 导演 | `roles/DIRECTOR.md`、项目资产交接材料 | `director.json`、`director_design.md`（节奏/景别走向）；`tools/review_director.py --stage plan`、`tools/lint_shotlist.py` |
+| 摄影指导 | `roles/DP.md`、`references/CINEMATOGRAPHY_STORY.md`、导演及资产交接 | `dp.json`、`cinematography_design.md`；`review_cinematography.py`；连续画面后`cinematography_review.json` |
 | 场景设计 | `roles/SCENE_DESIGN.md`、概念图 | `sets.json.locations.*.spec` |
-| 搭景 | `roles/SET_BUILD.md` | `sets.json` |
-| 动作物理 | `roles/MOTION_PHYSICS.md` | `blocking.json`；physics/motion/timing |
+| 搭景 | `roles/SET_BUILD.md` | `sets.json`、`set_contract.json`；`review_set.py`与实际审景 |
+| 动作物理 | `roles/MOTION_PHYSICS.md`、`references/REAL_WORLD_MOTION.md` | `blocking.json`、`motion_contract.json`；严格模式与实际轨迹审计 |
 | QA | `roles/QA.md` | 预检、接触表、实际动作核对、qa_review.md、JSON 修正 |
 | 导出 | 下方交付流程 | 视频、分镜片段/首帧、声音、三层提示词、验收报告 |
 
 多人修改时按 `roles/QA.md` 的文件所有权和问题表分派。主会话找问题，子 agent 可实际修改各自负责的 JSON；禁止多人同时写同一文件。共享地点或 seq 的修改必须回查所有受影响镜头。没有可用子 agent 时顺序执行同一职责，不虚构独立审核。
+
+导演在timing求解后运行 `tools/review_director.py PROJECT --stage measured --output REPORT`，结合连续样片复核并写 `director_review.json`；导演对最终景别叙事和节奏继续负责。旧项目仍可独立调用；新项目按下述v2合同由pipeline自动接入。
+
+## 新项目v2执行合同
+
+新项目另启用physical_scale_required，按[现实尺寸与非人形代理](references/REAL_SIZE_AND_CREATURES.md)提供scale_contract.json。无资产也须先确定现实量级、数量、轮廓和状态；不以景别为由放大道具。已知类别及来源审核与实际Blender组件尺寸分开，未适配的几何类型必须报告不支持。动物三维路径只是空间运动学，不自动证明生物步态或飞行动力学。
+
+新模板启用[story_first_v1审核政策](references/SHOT_REVIEW_POLICY.md)：拍法与密度统计作为复核提示，G7检查导演叙事设计记录，G11阻断结构/执行问题。无强制POV/特写配额；非近景手部代理须有proxy_reason。旧项目未启用时保持旧规则，明确项目spec数量要求仍执行，技术阈值与视觉审核不豁免。
+
+故事信息落点的跨角色交接另见[剧情事件要求](references/STORY_EVENTS.md)。新项目由导演填写story_events.json并与DP镜头引用同一事件；pipeline在timing后检查接触/换手/放手状态，Blender在实际网格上检查明确声明窗口的道具可见性，accept保留独立S STORY结果。旧项目不自动套用；画外音、有意遮挡合法，功能检查不证明观众理解或电影美感。
+
+新建项目启用模板中的camera_contract_required/resource_library_required。需要选择拍法或查执行边界时，先看[按需资源与摄影合同](references/RESOURCE_LIBRARY.md)，通过tools/resource_library.py检索、读取入选资源；不整库加载、不按情绪套手法。项目事实仍以资产交接与项目JSON为准。每镜附camera_contract保护硬约束，resource_selection.json记录采用/无匹配/无需资源及理由。pipeline在渲染前验证来源版本和相机轨迹，QA越界候选会拒绝并记录；未采用新字段的旧项目保持旧策略。数学修复不等于所有组合或审美质量通过。
+
+新建制作项目从`templates/agent_contract.template.json`填写`agent_contract.json`，保留version=2、现实运动默认、五项门禁和视觉复核。模板字段按项目填写，不能把占位符当证据。pipeline检测该文件：TTS/渲染前检查资产交接、导演、摄影及基础布景；timing后审核运动来源与编译轨迹；渲染后核对导演/摄影视觉复审记录。正式`--deliver`在记录未完成时停止，保留工程/帧，可先分步导出样片实际审看，再填写记录重跑。更改输入/工具后必须换输出目录。
+
+未带合同的旧项目保持原入口兼容，不自动改写或重渲染，也不能声称已通过v2。`production_gate.py`只核对合同与记录，不机器证明观影或电影质量。新物理审计只量化已支持的轨迹，接触、姿态、加速度来源和未实现能力必须单列，不能让字段齐全掩盖缺口。
 
 ## 先交付什么
 
@@ -87,6 +104,6 @@ python3 "$T/accept.py" "$PROJ" "$PROJ/final_r1" --stage final --video "$PROJ/fin
 
 - Z 向上、米制，人物参考身高 1.75 m；yaw 0 面向 +Y。
 - 连续动作共享 seq 时间线；事件支持镜头/物理锚点。被讲述动作写 show_in；时长由台词实测及动作窗口并集求解，不按场景类型套固定秒数。
-- 实体/摄影机零穿模、全程缓动运动、身份色代理规则保持。G13 阈值保持：framediff <0.15 连续≥8帧、mpdecimate 丢帧>3%失败；静止声明按原规则逐条列理由。
+- 实体/摄影机零穿模、缓动运动、身份色代理规则保持。G13 对非声明停顿保持framediff <0.15 连续≥8帧、mpdecimate >3%失败；v2代理/JPEG/MP4使用同一声明范围，逐条列理由及整片raw，不因指标强加运镜。全部原始帧照常核对，声明不能代替视觉审核。
 - 写水/船/姿态/布景套件/群演数据，或诊断 G13/身份几何时，读 [实现约定](references/ENGINE_RULES.md) 对应段落及角色规则。旧单代理架构和旧命令以本入口更新后的职责/交付流程为准。
 - `roles/` 是角色规则，`tools/` 是执行工具，`templates/` 是 JSON 起点；`example/` 和 `example_v7_market/` 是示例原件，验证时复制到独立目录，不覆盖示例。技能逻辑升级须有用户授权、备份、回归测试，并记录到 LOCAL_CHANGES.md；项目 QA 不得擅改技能来过验收。

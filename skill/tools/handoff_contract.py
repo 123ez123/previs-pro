@@ -247,6 +247,52 @@ def _color(actor: Any) -> str:
     return str(value).strip() if isinstance(value, str) else ""
 
 
+def _cinematography_text(camera: dict) -> str:
+    """Add photographic instructions only when the new optional design block exists.
+    Legacy prompt output remains unchanged. This does not implement optical effects.
+    """
+    design = camera.get("cinematography")
+    if not isinstance(design, dict):
+        return ""
+    notes = []
+    def add(label, value):
+        value = _clean(value)
+        if not value:
+            return
+        if _META.search(value):
+            raise ValueError("cinematography contains workflow instructions")
+        notes.append(label + value)
+    story = design.get("story", {})
+    if isinstance(story, dict):
+        add("摄影意图：", story.get("reason"))
+    composition = design.get("composition", {})
+    if isinstance(composition, dict):
+        for layer, label in (("foreground", "前景："), ("midground", "中景："), ("background", "后景：")):
+            for item in composition.get(layer, []):
+                if isinstance(item, dict):
+                    add(label, item.get("role"))
+        add("构图与留白：", composition.get("screen_strategy"))
+        add("画面分离：", composition.get("separation"))
+        add("运动极值留白：", composition.get("action_margin"))
+    choreography = design.get("choreography", {})
+    if isinstance(choreography, dict):
+        for field, label in (("camera_start", "起幅："), ("camera_end", "落幅："), ("actor_change", "人物调度："), ("trigger", "摄影触发："), ("visible_change", "信息变化或保持："), ("hold_or_cut", "停留与切点：")):
+            add(label, choreography.get(field))
+    optics = design.get("optics", {})
+    if isinstance(optics, dict):
+        if optics.get("focus_mode") in ("shallow", "rack_focus") and optics.get("execution") == "native":
+            raise ValueError("native focus/DOF is not connected to current builder")
+        add("焦段依据：", optics.get("lens_reason"))
+        label = "预演未模拟、最终生成需实现的光学效果：" if optics.get("execution") in ("spatial_only", "extension_required", "handoff_only") else "焦点要求："
+        add(label, optics.get("final_instruction"))
+    for technique in design.get("techniques", []):
+        if isinstance(technique, dict):
+            label = "预演未完整模拟、最终生成需实现：" if technique.get("execution") in ("spatial_only", "extension_required", "handoff_only") else "摄影实现："
+            add(label, technique.get("final_instruction"))
+    add("最终摄影要求：", design.get("final_instruction"))
+    return "；".join(notes)
+
+
 def render_prompt(contract: dict, segment: dict, director: dict, dp: dict, sets: dict, timing: dict) -> str:
     """Render one concise, data-grounded generation prompt from validated inputs."""
     generation = contract.get("generation", {})
@@ -327,6 +373,9 @@ def render_prompt(contract: dict, segment: dict, director: dict, dp: dict, sets:
             drow = dir_rows.get(sid, {})
             description = _clean(drow.get("dramatic_intent", ""))
         camera = dp_rows.get(sid, {})
+        photography = _cinematography_text(camera)
+        if photography:
+            description = (description + "；" if description else "") + photography
         camera_bits = []
         shot_size = _clean(camera.get("framing", camera.get("shot_size", camera.get("size", ""))))
         angle = _clean(camera.get("angle", ""))

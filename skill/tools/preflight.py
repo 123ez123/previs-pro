@@ -19,7 +19,7 @@ KINDS = {"actor": "actors", "vehicle": "vehicles", "prop": "props", "door": "doo
 OPS = {
     "place", "pose", "osc", "turn", "move", "jump", "ride", "attach", "throw",
     "drop", "topple", "fall", "shake", "door", "drive", "get_up", "lie_down",
-    "board", "alight", "swash", "crest", "burst", "sfx", "mark",
+    "board", "alight", "swash", "crest", "burst", "sfx", "mark", "path3d",
 }
 PARTS = set(motion.fk(1.75, [0, 0, 0], 0, motion.pose_vals("stand"))) - {"_R"}
 VEHICLE_PARTS = {"front", "rear", "door", "bow", "stern", "center"}
@@ -117,7 +117,8 @@ class Checker:
             self.error("UNKNOWN_REFERENCE", path, "引用未在 sets.json 中定义。", kind=kind, entity=name)
         elif kind != "door" and self.active.get(qid, {}).get(name) != kind:
             self.error("INACTIVE_REFERENCE", path, "该实体在对应连续段没有轨道。", seq=qid, entity=name)
-        if part and part not in (PARTS if kind == "actor" else VEHICLE_PARTS):
+        custom_parts=set(self.catalogs[KINDS[kind]].get(name,{}).get('proxy_geometry',{}).get('anchors',{})) if kind in ['actor','vehicle'] else set()
+        if part and part not in ((PARTS if kind == "actor" else VEHICLE_PARTS)|custom_parts):
             self.error("UNKNOWN_PART", path, "当前 motion.point 不支持这个部位名。", part=part)
 
     def structure(self):
@@ -232,6 +233,9 @@ class Checker:
                 self.error("EVENT_REQUIRED", path, "事件缺少必需字段。", op=op, field=key)
         if op == "move" and not ("path" in ev or "to" in ev):
             self.error("EVENT_REQUIRED", path, "move 必须有 path 或 to。")
+        if op=='path3d':
+            try:__import__('spatial_paths').Path3D(ev)
+            except (ValueError,TypeError,KeyError) as exc:self.error('PATH3D',path,str(exc))
         if op == "attach" and not ("actor" in ev or "vehicle" in ev):
             self.error("EVENT_REQUIRED", path, "attach 必须指定 actor 或 vehicle。")
         for key in ("actor", "vehicle"):

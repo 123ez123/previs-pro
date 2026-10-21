@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "cap.native_camera",
+      "kind": "capability",
+      "title": "现有相机原语及组合边界",
+      "retrieval_terms": [
+        "运镜",
+        "相机",
+        "camera",
+        "fixed",
+        "环绕",
+        "跟拍",
+        "甩镜"
+      ],
+      "purposes": [
+        "出方案前核对可执行性"
+      ],
+      "applicable_conditions": [
+        "使用原生字段与米制路径复核"
+      ],
+      "limitations": "fixed忽略推拉环绕横移升降跟拍等空间修饰；组合经过单项测试仍需实测；相对amount不是米制距离",
+      "sources": [
+        {
+          "type": "local_code",
+          "path": "tools/cammoves.py"
+        }
+      ],
+      "verification": {
+        "status": "implementation_inspected"
+      },
+      "supported": [
+        "static",
+        "lock_off",
+        "pan",
+        "tilt",
+        "follow",
+        "push_in",
+        "pull_out",
+        "orbit",
+        "crane_up",
+        "crane_down",
+        "truck",
+        "dolly_zoom",
+        "roll",
+        "handheld",
+        "whip"
+      ]
+    },
+    {
+      "id": "cap.focus",
+      "kind": "capability",
+      "title": "景深与移焦尚未接入原生执行",
+      "retrieval_terms": [
+        "虚化",
+        "景深",
+        "移焦",
+        "dof",
+        "focus",
+        "rack_focus"
+      ],
+      "purposes": [
+        "避免把未执行的光学描述当成预演事实"
+      ],
+      "applicable_conditions": [],
+      "limitations": [
+        "当前builder未连接景深/焦点动画；只可标extension_required或handoff_only"
+      ],
+      "sources": [
+        {
+          "type": "local_code",
+          "path": "tools/previs_blender.py"
+        }
+      ],
+      "verification": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "cap.reflection",
+      "kind": "capability",
+      "title": "镜面与水面反射无专用执行器",
+      "retrieval_terms": [
+        "倒影",
+        "镜子",
+        "反射",
+        "reflection",
+        "水面"
+      ],
+      "purposes": [
+        "识别需要扩展的画面信息"
+      ],
+      "applicable_conditions": [],
+      "limitations": [
+        "现有场景水面不等于已验证的叙事倒影；Workbench无真实反射保证"
+      ],
+      "sources": [
+        {
+          "type": "local_code",
+          "path": "tools/previs_blender.py"
+        }
+      ],
+      "verification": {
+        "status": "unsupported"
+      }
+    }
+  ]
+}

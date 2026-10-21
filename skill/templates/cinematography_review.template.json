@@ -1,0 +1,44 @@
+{
+  "status": "draft",
+  "source_sha256": {
+    "director": null,
+    "dp": null,
+    "sets": null,
+    "blocking": null,
+    "timing": null
+  },
+  "shot_reviews": [
+    {
+      "shot": "SHOT_ID",
+      "motion_observation": "",
+      "composition_observation": "",
+      "information_observation": "",
+      "decision": "pending",
+      "reason": "",
+      "issues": [],
+      "states": [
+        {
+          "phase": "start",
+          "observation": ""
+        },
+        {
+          "phase": "middle",
+          "observation": ""
+        },
+        {
+          "phase": "end_or_extreme",
+          "observation": ""
+        }
+      ],
+      "evidence": [
+        {
+          "path": "work/待填写.mp4",
+          "sha256": null,
+          "frame_range": null,
+          "viewed": false,
+          "observation": ""
+        }
+      ]
+    }
+  ]
+}

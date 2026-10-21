@@ -125,11 +125,25 @@ def gait_speed(name, height=1.75, intensity=None):
 
 # ---------------------------------------------------------------- ballistic
 BALLISTIC_NOTES = []
-def ballistic(p0, p1, speed, arc_deg):
+def ballistic(p0, p1, speed, arc_deg, strict=False):
     """v3: solve flight time T so the RELEASE SPEED equals `speed` and the object lands exactly on p1.
     |v(T)|^2 = (h/T)^2 + ((dz + g T^2/2)/T)^2 has two solutions (flat & lob); arc_deg >= 25 picks the lob.
     If speed is below the physical minimum for that distance, the minimum-energy throw is used and noted
     (round-2 finding: 'toss_gentle 2.5 m/s' cannot reach a bed 2.3 m away)."""
+    if strict:
+        if not math.isfinite(speed) or speed <= 0:
+            raise ValueError("strict ballistic release speed must be finite and positive")
+        dx, dy, dz = (p1[i]-p0[i] for i in range(3))
+        r2 = dx*dx+dy*dy
+        minimum2 = G*(dz+math.sqrt(r2+dz*dz))
+        if speed*speed < minimum2-1e-10:
+            raise ValueError(f"strict ballistic unreachable: release {speed:.6g} m/s < minimum {math.sqrt(max(0,minimum2)):.6g} m/s; change blocking or documented input, not speed silently")
+        a=.25*G*G; b=G*dz-speed*speed; c=r2+dz*dz
+        disc=max(0.0,b*b-4*a*c); big=(-b+math.sqrt(disc))/(2*a)
+        roots=[y for y in [big,c/(a*big) if big>1e-14 else 0] if y>1e-12]
+        if not roots: raise ValueError("strict ballistic has no positive flight time")
+        T=math.sqrt(max(roots) if arc_deg>=25 else min(roots))
+        return T,(dx/T,dy/T,(dz+.5*G*T*T)/T)
     dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
     horiz = math.hypot(dx, dy)
     def vmag(T): vz = (dz + 0.5*G*T*T)/T; return math.sqrt((horiz/T)**2 + vz*vz)

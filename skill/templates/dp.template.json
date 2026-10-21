@@ -1,1 +1,69 @@
-{"shots":[{"id":"SH01","subject":"actor.head","framing":"MS","lens_mm":35,"placement":"front","azimuth":30,"height":"eye","screen_x":0.5,"moves":[{"type":"push_in","amount":0.2,"range":[0,1],"ease":"inout"}],"motivation":"","rig":"dolly","occlusion":"","also_in_frame":[],"shake_on":[],"fill":25}]}
+{
+  "shots": [
+    {
+      "id": "SH01",
+      "story_events": [],
+      "subject": "actor.head",
+      "framing": null,
+      "lens_mm": null,
+      "placement": null,
+      "azimuth": null,
+      "height": null,
+      "screen_x": null,
+      "moves": [],
+      "motivation": "",
+      "rig": "dolly",
+      "occlusion": "",
+      "also_in_frame": [],
+      "shake_on": [],
+      "fill": 25,
+      "cinematography": {
+        "story": {
+          "beat": "",
+          "viewer_position": "",
+          "emotion_before": "",
+          "emotion_after": "",
+          "information_before": "",
+          "information_after": "",
+          "reason": ""
+        },
+        "composition": {
+          "foreground": [],
+          "midground": [],
+          "background": [],
+          "empty_layer_reason": {
+            "foreground": "",
+            "midground": "",
+            "background": ""
+          },
+          "screen_strategy": "",
+          "separation": "",
+          "negative_space": "",
+          "action_margin": ""
+        },
+        "choreography": {
+          "camera_start": "",
+          "camera_end": "",
+          "actor_change": "",
+          "trigger": "",
+          "hold_or_cut": "",
+          "visible_change": "",
+          "blocking_requests": []
+        },
+        "optics": {
+          "lens_reason": "",
+          "focus_mode": "deep_or_shallow_or_rack_focus",
+          "focus_from": "",
+          "focus_to": "",
+          "focus_trigger": "",
+          "execution": "native_or_spatial_only_or_extension_required_or_handoff_only",
+          "final_instruction": ""
+        },
+        "techniques": [],
+        "final_instruction": "",
+        "director_variation_reason": ""
+      },
+      "static_reason": ""
+    }
+  ]
+}

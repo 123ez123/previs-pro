@@ -39,18 +39,20 @@ def output_lock(out):
 def fingerprint(project, settings, blender_version):
     # 按内容而非修改时间判断；保守包含全部工具，尚未实现逐镜依赖缓存。
     files = [project / name for name in ('script.md', 'director.json', 'dp.json',
-             'sets.json', 'blocking.json', 'spec.json', 'timing.json')]
+             'sets.json', 'blocking.json', 'spec.json', 'timing.json', 'agent_contract.json', 'asset_manifest.json', 'asset_director_handoff.json', 'motion_contract.json', 'set_contract.json', 'resource_selection.json', 'story_events.json','scale_contract.json','original_script.md')]
     # contact 会生成曝光缓存；final 只读取它，曝光变更也必须使旧正式帧失效。
     if settings.get('mode') == 'final':
         files.append(project/'exposure_auto.json')
     files += sorted((project / 'audio').glob('*.wav'))
     files += [project / 'audio' / 'manifest.json']
     files += sorted(TOOLS.glob('*.py')) + sorted(TOOLS.glob('*.sh'))
+    files += sorted((TOOLS.parent/'library').rglob('*.json'))
+    files += [TOOLS.parent/'references/REAL_SCALE_PROFILES.json']
     hashes = {}
     for file in files:
         if file.is_file():
-            group = 'tools' if file.parent == TOOLS else 'project'
-            rel = file.name if group == 'tools' else str(file.relative_to(project))
+            group = 'tools' if file.parent == TOOLS else 'library' if file.is_relative_to(TOOLS.parent/'library') else 'reference' if file.is_relative_to(TOOLS.parent/'references') else 'project'
+            rel = file.name if group in ('tools', 'library','reference') else str(file.relative_to(project))
             hashes[group + '/' + rel] = hashlib.sha256(file.read_bytes()).hexdigest()
     payload = dict(schema=1, files=hashes, settings=settings, blender=blender_version)
     payload['signature'] = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -169,8 +171,22 @@ def main(argv=None):
                     raise RuntimeError('--shots 包含空值、未知或重复镜头；未开始TTS/Blender')
                 state['scope'] = dict(partial=set(selected) != set(all_shots), selected_shots=selected,
                                       project_shots=len(all_shots))
+                agent_v2 = (project/'agent_contract.json').is_file()
+                if agent_v2:
+                    run('production_plan', [py, TOOLS/'production_gate.py', project, '--stage', 'plan', '--output', out/'production_plan.json'], out/'production_plan.log')
+                    if json.loads((project/'agent_contract.json').read_text(encoding='utf-8-sig')).get('resource_library_required'):
+                        run('resource_selection', [py, TOOLS/'resource_library.py', 'validate', '--project', project, '--output', out/'resource_selection_check.json'], out/'resource_selection.log')
                 run('tts', [py, TOOLS/'tts.py', project], out/'tts.log')
                 run('timing', [py, TOOLS/'timing.py', project], project/'timing.txt')
+                import story_events
+                if story_events.enabled(project):
+                    run('story_events_plan', [py,TOOLS/'review_story_events.py',project,'--stage','plan','--output',out/'story_events_plan.json'],out/'story_events_plan.log')
+                camera_required = agent_v2 and json.loads((project/'agent_contract.json').read_text(encoding='utf-8-sig')).get('camera_contract_required', False)
+                dp_input = json.loads((project/'dp.json').read_text(encoding='utf-8-sig'))
+                if camera_required or any('camera_contract' in d for d in dp_input['shots']):
+                    run('camera_execution_plan', [py, TOOLS/'review_camera_execution.py', project, '--output', out/'camera_execution_plan.json'] + (['--require'] if camera_required else []), out/'camera_execution_plan.log')
+                if agent_v2:
+                    run('motion_physics', [py, TOOLS/'review_motion_physics.py', project, '--output', out/'motion_physics.json'], out/'motion_physics.log')
                 run('lint', [py, TOOLS/'lint_shotlist.py', project], project/'lint.txt')
                 version = subprocess.check_output([blender, '--version'], text=True).splitlines()[0]
                 manifest = fingerprint(project, dict(mode=args.mode, profile=profile, args=render_args,
@@ -181,9 +197,16 @@ def main(argv=None):
                     out/'blender.log')
                 if not (out/'qa_report.json').is_file():
                     raise RuntimeError('Blender 未生成 qa_report.json，不能将进程退出视为完成')
+                if story_events.enabled(project):
+                    run('story_events_measured', [py,TOOLS/'review_story_events.py',project,'--stage','measured','--geometry',out/'story_event_geometry.json','--output',out/'story_events_measured.json'],out/'story_events_measured.log')
                 if args.mode == 'contact':
                     run('contact_sheet', [py, TOOLS/'contact_sheet.py', project, out, out/'contact.png'], out/'contact_sheet.log')
                 run('qa_summary', [py, TOOLS/'qa_review.py', project, out], out/'qa_summary.log')
+                if agent_v2:
+                    review_rc = run('production_visual_record', [py, TOOLS/'production_gate.py', project, '--stage', 'measured', '--output', out/'production_visual_record.json'], out/'production_visual_record.log', allowed=(0, 2))
+                    state['production_review'] = 'record_complete' if review_rc == 0 else 'visual_review_pending'
+                    if args.deliver and profile != 'preview' and review_rc != 0:
+                        raise RuntimeError('导演/摄影视觉复审未完成，工程与渲染已保留；不得称为正式完成')
                 if args.deliver:
                     mix, video = out/'mix.wav', out/'previs.mp4'
                     run('audio_mix', [py, TOOLS/'audio_mix.py', project, out, mix], out/'audio_mix.log')

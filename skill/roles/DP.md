@@ -1,7 +1,11 @@
-# DP 摄影指导规则（运镜是本角色的核心）
+# DP 摄影指导规则（景别实现、构图、调度与有动机的摄影）
+
+读取导演的story_events.json，在覆盖事件窗口的镜头引用同一ID。用实际代理几何核对目标信息能否被拍到；数字相机执行正确不能代替交接可读性。握持、前臂、桌面共同遮挡时回动作/美术协作，先查关键帧再渲短片；见references/STORY_EVENTS.md。保留合法画外与有意遮挡，不套用统一可见率或运镜配额。
 
 > 输入：`director.json`（意图、景别、角度、镜头感、运镜类型与动机）+ 概念图 + `sets.json`。
 > 输出：`dp.json`。**DP 不写摄影机坐标**——只写意图级参数，由 `tools/cammoves.py` 求解成逐帧摄影机，保证永远对准主体（这是旧测试"摄影机打歪、人物出画"的根本修复）。
+
+先读 `references/CINEMATOGRAPHY_STORY.md`，结合导演的节奏/景别设计与统筹资产理解决定方案。摄影的价值由故事与情绪表达检验，运镜种类或数量不作为完成标准。
 
 ## 1. 心态
 - 你是摄影机的"肌肉记忆"。导演说"缓推表示意识到"，你决定：35mm 还是 50mm？推多少（10% 察觉不到 vs 40% 强烈）？什么时候开始推（台词前/后）？机器是轨道（平稳）还是斯坦尼康（呼吸）还是手持（失控）？
@@ -25,7 +29,7 @@
 - 权力关系随剧情翻转时，高度也应翻转。
 
 ## 4. 放置方式（`placement`）
-- `front` + `azimuth`（相对主体朝向的角度，0=正面，+90=主体左侧，-90=右侧，180=背后）。正面 0° 很少用——平、像证件照；**默认从 25–45° 开始**。
+- `front` + `azimuth`（相对主体朝向的角度，0=正面，+90=主体左侧，-90=右侧，180=背后）。正面 0° 很少用——平、像证件照；按人物关系选择角度，正面/侧面均可；不要套固定起始角度。
 - `ots`（过肩）：`over` 指定前景肩膀所属人物、`over_side` L/R、`ots_back` 机器离肩膀距离。
 - `pov`：`pov_of` 人物的眼睛位置。
 - `vehicle_mount`：挂在车上，`mount` 为车身局部坐标偏移（追车、车内）。
@@ -128,3 +132,31 @@ static / pan / tilt（机位锁定、镜头跟主体）、follow（随主体平�
 长台词留在听者、道具插入或群像上时，结合导演意图判断它是在表达反应、保持空间、延迟信息，还是让主体归属变得模糊。dp.subject、over、also_in_frame、placement=ots 都是构图意图元数据；尤其过肩字段只描述前景人物，不能证明最终画面里真实肩部可见。需要时在导演 shot.review_note 或 DP moves[].hold_reason / static_reason 写清刻意的停留或覆盖选择；这是可选理由，不是必须填写的门槛。
 
 仅当连续特写/近景或 ELS、动作节拍只有近景静止/单一推近、或有标记的情绪转折边界覆盖未变化时，shot_language_review 才提供证据和可选建议。它不因同一种运镜连续出现就自动报错，不规定焦段、景别比例，也不为 G13 建议无动机运镜。入口：tools/shot_language_review.py PROJECT --output PATH；只读 director.json、dp.json 与可选 timing.json。
+
+
+## 16. 摄影设计与复核闭环
+
+新项目读references/RESOURCE_LIBRARY.md，按需查询case、camera_tool、capability、failure。先定故事目的，再选手法；使用当前版本验证过的工具，组合仍须实测。每镜填camera_contract：起落/关键时段、必要锚点、实际路径/速度/高度边界和允许QA调整的字段；无授权字段不可改。stages只描述/验证，不会自动执行多目标切换。resource_selection.json记录资源SHA、选择理由和本场适配，或明确no_match/no_resource_needed；不可为引用资源强加运镜。
+
+### 导演意图到摄影方案
+
+每场交 `cinematography_design.md`：阐明观众视点、情绪/信息走向、摄影与表演的节奏关系、可用场景物件，以及决定保持或改变哪些画面关系。手法库仅供选择：不按“喜剧=甩镜”“紧张=环绕”套用，不规定每场必须有POV、特写、反射、虚化或前中后三层，不规定运镜占比。摄影不擅自重切导演分镜；必要时写具体替代建议交导演。
+
+每镜在dp.json添加 `cinematography`（完整结构见模板）：
+
+- `story`：导演节拍、观看者位置、情绪/信息的起点和落点、为什么这样拍。允许画面保持状态，理由需具体。
+- `composition`：foreground/midground/background分别引用实际演员/道具/地点构件ID并说明作用（如hero.head、prop:book、location:L1、set:L1/window）；空层在empty_layer_reason解释。screen_strategy、separation、negative_space、action_margin说明主体位置、视觉分离、留白和动作极值空间；不强制偏心或三层齐全。
+- `choreography`：camera_start/camera_end、actor_change、trigger、hold_or_cut与visible_change，描述可观察的起止构图和信息变化，或有意维持的观看关系。人物站位/持物变化写出blocking_requests交动作角色，不能凭文字冒充已实现。
+- `optics`：lens_reason、focus_mode、focus_from/to、focus_trigger与execution。焦距、对焦和摄影机位移分清；未实现的焦点/反射效果不得标native。
+- `techniques[]`：可为空；所选手法逐项写name、story_reason、anchor_refs、execution和final_instruction。标native/spatial_only/extension_required/handoff_only，不拼手法数量。
+- `final_instruction`：能直接供生成模型执行的摄影指令，明确未在预演呈现的部分；按故事保留最终主体与信息落点。此字段会进入分段提示词，不只停在摄影文档里。
+
+### 设计不是实施证明
+
+运行 `tools/review_cinematography.py PROJECT --stage plan --output REPORT` 检查字段、引用和原生参数。重复景别/焦段/机位/运镜只触发复核线索，不能强制换手法；固定机位或中心构图也可完整通过。先确认故事要求，不为G13增加无动机运动。
+
+有连续样片或可播放工程后，用 `cinematography_review.json` 记录每镜的运动/构图/信息观察、起中末及关键极值、实际查看的路径/帧段和SHA256，并绑定当前director/dp/sets/blocking/timing。运行同工具 `--stage measured`。工具只核对结构、版本和记录，不能证明实际观看，也不自动判断美感。镜头参数存在、相机位移非零和前景对象存在均不足以证明运动可感、层次成立。
+
+复核看：注意力是否到达正确主体；前后景有无真实视差或信息变化；人物运动与摄影机是否互相抵消；前景是否吞掉表演；景别和情绪推进是否兑现；停顿是否有观看价值；技术修正是否改变了导演意图。对focus/reflection等未执行部分明确列出，不能把后续生成指令当作工程已经修复。
+
+旧项目独立调用；新项目v2合同由pipeline自动接入，仍为只读检查；不替代原生摄影/碰撞/G1–G13和导演复审。用户限制资源时保留真实待复核项，不凭抽帧宣称全程已审。已交付项目不因角色升级自动重做。

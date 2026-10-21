@@ -4,6 +4,7 @@ usage: python qa_review.py PROJECT RUN"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from physics import parse_speed
+import shot_review_policy
 P, R = sys.argv[1:3]
 rep = json.load(open(os.path.join(R, "qa_report.json"))); D = json.load(open(os.path.join(P, "director.json")))
 lint = json.load(open(os.path.join(P, "lint_report.json"))) if os.path.exists(os.path.join(P, "lint_report.json")) else {"flags": []}
@@ -33,7 +34,14 @@ out.append(f"- 运镜平滑原始标记（平滑前已被自动修正的不计�
 out.append(f"- 路径规划: {len(rr)} 条"); out += [f"  - {x}" for x in rr]
 cnt = lint.get("counts", {})
 out.append(""); out.append(f"## 主观性统计: {cnt}")
-A_sub = [f for f in lint["flags"] if f["code"] in ("emotional_beat_no_cu_pov", "scene_no_pov") and not f["justified"]]
-out.append(f"- A 级主观性标记（未说明）: {len(A_sub)}"); out += [f"  - {f['shot']} {f['code']}: {f['msg']}" for f in A_sub]
-out.append(""); out.append(f"## Lint 未说明的健康标记: {len([f for f in lint['flags'] if not f['justified']])}")
+if shot_review_policy.story_first(P):
+    advice=[f for f in lint['flags'] if f['code'] in shot_review_policy.CRAFT_SUGGESTIONS]
+    out.append(f"## 拍法统计提示（非必修）: {len(advice)}")
+    out += [f"- {f['shot']} {f['code']}: {f['msg']}；依据故事和实际画面复核，不强制补拍法。" for f in advice]
+    out.append('设计结构与实际情绪/美感分别审核；无POV或近景不自动等于观众缺乏体验。')
+    out.append(f"## Lint 结构/执行待处理: {len(shot_review_policy.blocking_flags(P,lint['flags']))}")
+else:
+    A_sub = [f for f in lint["flags"] if f["code"] in ("emotional_beat_no_cu_pov", "scene_no_pov") and not f["justified"]]
+    out.append(f"- A 级主观性标记（未说明）: {len(A_sub)}"); out += [f"  - {f['shot']} {f['code']}: {f['msg']}" for f in A_sub]
+    out.append(""); out.append(f"## Lint 未说明的健康标记: {len([f for f in lint['flags'] if not f['justified']])}")
 open(os.path.join(R, "qa_summary.md"), "w").write("\n".join(out)); print("\n".join(out[:80]))

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "failure.double_zoom",
+      "kind": "failure",
+      "title": "推轨变焦重复倍率",
+      "retrieval_terms": [
+        "推轨变焦",
+        "dolly_zoom",
+        "画幅"
+      ],
+      "purposes": [
+        "防止相同失效重现"
+      ],
+      "applicable_conditions": [
+        "焦距按新值算距离后又乘同一倍率"
+      ],
+      "limitations": [
+        "已修：去掉第二次距离倍率；平滑焦距与距离使用一致的边界延拓"
+      ],
+      "sources": [
+        {
+          "type": "local_test",
+          "project": "projects/extreme_camera_triptych",
+          "report": "work/三版对比报告.md"
+        }
+      ],
+      "verification": {
+        "status": "regression_case"
+      },
+      "regression": "CameraMathTests.test_dolly_zoom_preserves_projected_target_scale"
+    },
+    {
+      "id": "failure.euler_roll",
+      "kind": "failure",
+      "title": "俯仰叠加滚转失去主体",
+      "retrieval_terms": [
+        "滚转",
+        "roll",
+        "俯仰",
+        "主体出画"
+      ],
+      "purposes": [
+        "防止相同失效重现"
+      ],
+      "applicable_conditions": [
+        "将roll放在Euler Y"
+      ],
+      "limitations": [
+        "已修：在look朝向之后施加局部光轴旋转"
+      ],
+      "sources": [
+        {
+          "type": "local_test",
+          "project": "projects/extreme_camera_triptych",
+          "report": "work/三版对比报告.md"
+        }
+      ],
+      "verification": {
+        "status": "regression_case"
+      },
+      "regression": "CameraMathTests.test_roll_preserves_optical_axis_at_all_elevations"
+    },
+    {
+      "id": "failure.virtual_center",
+      "kind": "failure",
+      "title": "虚拟构图中心触发机位改写",
+      "retrieval_terms": [
+        "fixed",
+        "群像",
+        "遮挡",
+        "机位",
+        "窥视"
+      ],
+      "purposes": [
+        "防止相同失效重现"
+      ],
+      "applicable_conditions": [
+        "将空中构图中心当物理主体测遮挡"
+      ],
+      "limitations": [
+        "已修：虚拟中心不做物理主体遮挡；合同拒绝未授权摄影字段修改"
+      ],
+      "sources": [
+        {
+          "type": "local_test",
+          "project": "projects/extreme_camera_triptych",
+          "report": "work/三版对比报告.md"
+        }
+      ],
+      "verification": {
+        "status": "regression_case"
+      },
+      "regression": "ContractTests"
+    },
+    {
+      "id": "failure.relative_distance",
+      "kind": "failure",
+      "title": "相对拉远变成几十米运动",
+      "retrieval_terms": [
+        "长焦",
+        "拉远",
+        "pull_out",
+        "路径",
+        "速度"
+      ],
+      "purposes": [
+        "防止相同失效重现"
+      ],
+      "applicable_conditions": [
+        "高焦距、远机位下使用相对amount"
+      ],
+      "limitations": [
+        "未修输入：需摄影选择绝对路径/速度上限；合同可提前阻断"
+      ],
+      "sources": [
+        {
+          "type": "local_test",
+          "project": "projects/extreme_camera_triptych",
+          "report": "work/三版对比报告.md"
+        }
+      ],
+      "verification": {
+        "status": "regression_case"
+      },
+      "regression": "ContractTests.test_bounds_detect_excessive_speed"
+    },
+    {
+      "id": "failure.shot_rounding",
+      "kind": "failure",
+      "title": "分镜时长逐镜四舍五入累计一帧",
+      "retrieval_terms": [
+        "时长",
+        "帧",
+        "rounding",
+        "时间"
+      ],
+      "purposes": [
+        "防止相同失效重现"
+      ],
+      "applicable_conditions": [
+        "A版20秒实测481帧"
+      ],
+      "limitations": [
+        "未修：作为时间求解独立问题保留；本轮不调整源时长"
+      ],
+      "sources": [
+        {
+          "type": "local_test",
+          "project": "projects/extreme_camera_triptych",
+          "report": "work/三版对比报告.md"
+        }
+      ],
+      "verification": {
+        "status": "regression_case"
+      },
+      "regression": "original extreme A 481 frames"
+    }
+  ]
+}

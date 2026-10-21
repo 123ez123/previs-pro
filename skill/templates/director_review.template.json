@@ -1,0 +1,29 @@
+{
+  "status": "draft",
+  "source_sha256": {
+    "director": null,
+    "timing": null,
+    "dp": null,
+    "sets": null,
+    "blocking": null
+  },
+  "scene_reviews": [
+    {
+      "scene": "SCENE_ID",
+      "rhythm_observation": "",
+      "scale_observation": "",
+      "decision": "pending",
+      "reason": "",
+      "evidence": [
+        {
+          "path": "work/待填写样片.mp4",
+          "frame_range": null,
+          "viewed": false,
+          "observation": "",
+          "sha256": null
+        }
+      ],
+      "issues": []
+    }
+  ]
+}

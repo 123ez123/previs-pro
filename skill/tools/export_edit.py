@@ -8,7 +8,7 @@ Exit: 0 success; 2 video exists but G13 quality failed; 3 technical/evidence fai
 import json, os, sys, subprocess, shutil, glob
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from accept import EvidenceError, validate_frames, probe_video, measure_video_mpdecimate, read_json, write_json
+from accept import EvidenceError, validate_frames, probe_video, measure_video_mpdecimate, measure_video_motion_scope, read_json, write_json
 
 def main():
     P, R, OUT = sys.argv[1:4]; AUD = sys.argv[4] if len(sys.argv) > 4 else None
@@ -149,12 +149,14 @@ def main():
         raise EvidenceError(f"导出帧数/恒定24fps核对失败: expected={want}, actual={probe}")
     print(OUT, len(clips), "clips")
     # v6.1 stutter check on the DELIVERED file: ffmpeg mpdecimate (defaults) must keep >= 97 % of the frames
-    measurement = measure_video_mpdecimate(OUT, nf)
+    holds={sid:d['static_reason'] for sid,d in DP.items() if d.get('static_reason')}
+    holds.update({sh['id']:sh['g13_render']['declared_still'] for sh in QA.get('shots',[]) if (sh.get('g13_render') or {}).get('declared_still')})
+    measurement = (measure_video_motion_scope(OUT, TM['shots'], holds) if os.path.isfile(os.path.join(P,'agent_contract.json')) and read_json(os.path.join(P,'agent_contract.json')).get('version')==2 else measure_video_mpdecimate(OUT, nf))
     measurement["video_path"] = os.path.abspath(OUT)
     measurement["video_probe"] = probe
     write_json(os.path.join(E, "mpdecimate.json"), measurement, ensure_ascii=False, indent=1)
-    _kept, _rat = measurement["kept"], 1-measurement["kept"]/nf
-    print("mpdecimate:", _kept, "kept /", nf, f"({_rat*100:.1f}% dropped)", "OK" if measurement["pass_"] else "FAIL (> 3 %: near-duplicate frames, fix the shot motion, never pad)")
+    _kept, _rat = measurement["kept"], measurement["drop_ratio"]
+    print("mpdecimate:", _kept, "kept /", measurement["frames"], f"({_rat*100:.1f}% dropped)", "OK" if measurement["pass_"] else "FAIL (> 3 %: near-duplicate frames, fix the shot motion, never pad)")
     return 0 if measurement["pass_"] else 2
 
 if __name__ == "__main__":

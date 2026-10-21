@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "status": "draft",
+  "sources": {
+    "script": "script.md",
+    "asset_manifest": "asset_manifest.json",
+    "user_constraints": []
+  },
+  "inventory": {
+    "total_files": null,
+    "by_category": {},
+    "archived_files": null,
+    "duplicate_files": null,
+    "unreadable_files": null,
+    "selected_files": null
+  },
+  "entities": [
+    {
+      "id": "ENTITY_ID",
+      "type": "character_or_location_or_prop_or_effect",
+      "script_name": "待填写",
+      "asset_aliases": [],
+      "identity_id": "IDENTITY_ID",
+      "references": [
+        {
+          "path": "references/待填写.png",
+          "viewed": false,
+          "observations": [],
+          "selected": false
+        }
+      ],
+      "quantity": {
+        "identity_count": null,
+        "forms": [],
+        "instance_count": null,
+        "max_simultaneous": null,
+        "unknown_reason": "待核对"
+      },
+      "silhouette": {
+        "final_form": "unknown",
+        "features": [],
+        "height_m": null,
+        "size_m": null,
+        "relative_scale": "unknown",
+        "proxy_form": "unknown",
+        "proxy_identity_color": null
+      },
+      "states": [
+        {
+          "id": "STATE_ID",
+          "form": "unknown",
+          "costume": "unknown",
+          "grounding": "unknown",
+          "hover": {
+            "baseline_m": null,
+            "reference_point": "unknown",
+            "continuous_bob": null,
+            "amplitude_m": null,
+            "period_s": null
+          },
+          "formation": "unknown",
+          "held_items": [],
+          "persistent_rules": [],
+          "observable_acceptance": [],
+          "evidence": []
+        }
+      ],
+      "transitions": [
+        {
+          "from_state": "STATE_ID",
+          "trigger": "unknown",
+          "ordered_steps": [],
+          "to_state": "STATE_ID",
+          "evidence": []
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "scene_requirements": [],
+  "unknowns": [
+    {
+      "id": "UNKNOWN_ID",
+      "question": "待填写",
+      "blocking": true,
+      "affected_scenes": [],
+      "evidence_needed": "待填写"
+    }
+  ],
+  "conflicts": [],
+  "review": {
+    "inventory_reconciled": false,
+    "references_viewed": false,
+    "quantity_silhouette_states_checked": false,
+    "reviewed_by": null
+  }
+}

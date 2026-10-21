@@ -58,8 +58,8 @@ def probe_video(path):
     cfr = cfr and all(abs(b-a-1/24) <= 0.00001 for a,b in zip(timestamps,timestamps[1:]))
     return dict(frames=count, cfr24=cfr, r_frame_rate=stream["r_frame_rate"], avg_frame_rate=stream["avg_frame_rate"], width=stream["width"], height=stream["height"])
 
-def _mpdecimate(command, frames):
-    proc = subprocess.run(command + ["-vf", "mpdecimate", "-an", "-fps_mode", "vfr", "-f", "null", "-"], capture_output=True, text=True)
+def _mpdecimate(command, frames, filters="mpdecimate"):
+    proc = subprocess.run(command + ["-vf", filters, "-an", "-fps_mode", "vfr", "-f", "null", "-"], capture_output=True, text=True)
     counts = re.findall(r"frame=\s*(\d+)", proc.stderr)
     if proc.returncode or not counts: raise EvidenceError("ffmpeg mpdecimate失败: " + proc.stderr[-1000:])
     kept = int(counts[-1]); ratio = 1-kept/frames
@@ -81,6 +81,26 @@ def measure_frames_mpdecimate(paths, fps):
 
 def measure_video_mpdecimate(path, frames):
     return _mpdecimate(["ffmpeg", "-hide_banner", "-i", str(path)], frames)
+
+def measure_video_motion_scope(path, shots, declared):
+    """v2 uses the SAME declared-hold scope as proxy/frame checks; retain full raw measurement."""
+    total = sum(s['frames'] for s in shots)
+    raw = measure_video_mpdecimate(path, total)
+    spans=[];offset=0;holds={}
+    for s in shots:
+        reason=declared.get(s['id'])
+        if reason:
+            spans.append((offset,offset+s['frames']-1));holds[s['id']]=dict(reason=reason,frames=s['frames'])
+        offset+=s['frames']
+    if not spans:return raw
+    active=total-sum(h['frames'] for h in holds.values())
+    if active:
+        expr='+'.join(f'between(n,{a},{b})' for a,b in spans)
+        result=_mpdecimate(['ffmpeg','-hide_banner','-i',str(path)],active,"select='not("+expr+")',mpdecimate")
+    else:result=dict(frames=0,kept=0,drop_ratio=0,pass_=True)
+    result.update(scope='non_declared_motion_shots',raw=raw,declared_holds=holds,
+                  note='Declared holds require visual review; all original frames remain in the video.')
+    return result
 
 def main(args):
     P, R = os.path.abspath(args.project), os.path.abspath(args.run)
@@ -145,8 +165,15 @@ def main(args):
     put("G6 代理精度", not pf and ha is not None and not hf and all(s.get("proxy_level", "box") in ("box", "box_hands") for s in D["shots"]),
         dict(box_hands=hands, flags=len(pf), head_attach={a: dict(max_sep=h["max_sep"], min_sink=h["min_sink"], frames=h["frames"]) for a, h in (ha or {}).items()}, head_fails=hf),
         "" if ha is not None else "qa_report has no head_attach (pre-v7.1 run)")
-    ef = [f["shot"] + ":" + f["code"] for f in lint["flags"] if f["code"] in ("emotional_beat_no_cu_pov", "scene_no_pov") and not f["justified"]]
-    put("G7 情绪节拍 CU/POV", not ef, ef)
+    import shot_review_policy
+    if shot_review_policy.story_first(P):
+        import review_director
+        design,design_code=review_director.review(P,'plan')
+        put('G7 叙事设计记录（不设拍法配额）',design_code==0,design,
+            'Plan structure only; actual emotion, readability and pacing require visual review.')
+    else:
+        ef = [f["shot"] + ":" + f["code"] for f in lint["flags"] if f["code"] in ("emotional_beat_no_cu_pov", "scene_no_pov") and not f["justified"]]
+        put("G7 情绪节拍 CU/POV", not ef, ef)
     bad = []
     for sp in rep["speed"]:
         m, e, nom = sp.get("measured_peak"), sp.get("expected"), sp.get("table_nominal")
@@ -164,7 +191,13 @@ def main(args):
         pos = sum(1 for s in xs if s["axis_side"] > 0); side = 1 if pos >= len(xs)-pos else -1
         viol += [s["id"] for s in xs if s["axis_side"] != side and not dmap[s["id"]].get("axis_cross")]
     put("G10 轴线", not viol, viol)
-    put("G11 Lint 未说明", not lint["unjustified"], [f["shot"] + ":" + f["code"] for f in lint["unjustified"]])
+    if shot_review_policy.story_first(P):
+        # Reclassify by a code whitelist, never trust a supplied blocking:false flag.
+        unresolved=shot_review_policy.blocking_flags(P,lint['flags']+lint['unjustified'])
+        pending={f['shot']+':'+f['code'] for f in unresolved}
+        put('G11 结构与执行Lint',not pending,sorted(pending),'Craft observations remain in lint_report.advisories; no aesthetic certification.')
+    else:
+        put("G11 Lint 未说明", not lint["unjustified"], [f["shot"] + ":" + f["code"] for f in lint["unjustified"]])
     # G12必须逐镜拿到可解码的真实图像；缺图/坏图属于技术证据不足，不能默认为亮度通过。
     from PIL import Image
     lum = []; lum_errors = []
@@ -278,7 +311,7 @@ def main(args):
             if probe["frames"] != expected or not probe["cfr24"]:
                 technical_errors.append(f"成片帧数/帧率不符: expected={expected}, actual={probe}")
                 img["_video_integrity"] = probe
-            _m = measure_video_mpdecimate(video_path, probe["frames"])
+            _m = (measure_video_motion_scope(video_path, [s for s in TM['shots'] if s['id'] in selected], {k:v['reason'] for k,v in declared.items()}) if os.path.isfile(os.path.join(P,'agent_contract.json')) and read_json(os.path.join(P,'agent_contract.json')).get('version')==2 else measure_video_mpdecimate(video_path, probe['frames']))
             _m["video_path"] = os.path.abspath(video_path)
             res["_mpdec_mp4"] = _m
             if not _m["pass_"]: img["_mpdecimate_mp4"] = _m
@@ -290,6 +323,14 @@ def main(args):
         technical_errors.append("已有mpdecimate清单但未找到对应视频；请传--video")
         img["_video_error"] = "video missing"
     put("G13 逐帧运动连续（含近重复/mpdecimate）", not mo and not img, dict(sampled=mo, rendered=img, mpdecimate=res.pop("_mpdec", None), mpdecimate_mp4=res.pop("_mpdec_mp4", None), proxy_film=gf, declared_still=declared))
+    import story_events
+    import review_scale
+    if review_scale.enabled(P):
+        scale_result,scale_code=review_scale.review(P,'measured',os.path.join(R,'scale_geometry.json'))
+        put('S SCALE 现实尺寸与实际代理',scale_code==0,scale_result,'Source-bound project sizes; not biological or force certification.')
+    if story_events.enabled(P):
+        event_result,event_code=story_events.review(P,'measured',os.path.join(R,'story_event_geometry.json'))
+        put('S STORY 剧情事件条件',event_code==0,event_result,'Explicit event scope only; not a certificate of story comprehension or artistic quality.')
     # special per-test criteria
     cnt = lint.get("counts", {})
     for k, key in (("min_pov", "pov"), ("min_insert", "insert"), ("min_reaction", "reaction"), ("min_close", "close")):

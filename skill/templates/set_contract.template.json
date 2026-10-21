@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "locations": [
+    {
+      "id": "LOCATION_ID",
+      "scale_basis": {
+        "type": "reference_or_user_or_explicit_design",
+        "source": "",
+        "statement": ""
+      },
+      "anchors": [],
+      "openings": [
+        {
+          "id": "OPENING_ID",
+          "door": "DOOR_ID",
+          "center": null,
+          "width_m": null,
+          "height_m": null,
+          "wall_axis": "x_or_y",
+          "actors": [],
+          "evidence": ""
+        }
+      ],
+      "routes": [],
+      "limitations": []
+    }
+  ]
+}

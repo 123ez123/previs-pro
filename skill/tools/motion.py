@@ -8,6 +8,7 @@ Event time "t" is seconds inside the sequence, or a string "SHOTID+0.4" (shot-re
 """
 import math, re
 import collide
+import spatial_paths,proxy_geometry
 from physics import VERBS, verb, Profile, ballistic, ballistic_pos, fall_time, door_duration, ease, G, gait_speed
 
 # ---------------------------------------------------------------- rig
@@ -98,11 +99,13 @@ def fk(H, root, yaw_deg, pv):
     head = add(neck, mv(Rnk, [0, 0, d["neck"] + d["head_r"]]))
     out = dict(root=list(root), pelvis=pel, chest=add(pel, mv(Rsp, [0,0,d["torso"]*0.7])), neck=neck, head=head,
                head_top=add(head, mv(Rnk, [0,0,d["head_r"]])), eye=add(head, mv(Rnk, [0, d["head_r"]*0.8, 0.01])))
+    arm_rotations = {}
     for side, sx in (("L", -1), ("R", 1)):
         sho = add(neck, mv(Rsp, [sx*d["sh_w"], 0, -d["sh_drop"]]))
         Rsh = mm(Rsp, mm(roty(-sx*math.radians(pv["sho"+side])), rotx(math.radians(pv["sh"+side]))))
         elb = add(sho, mv(Rsh, [0, 0, -d["ua"]]))
         Rel = mm(Rsh, rotx(math.radians(pv["el"+side])))
+        arm_rotations.update({"shoulder_"+side:Rsh,"elbow_"+side:Rel,"hand_"+side:Rel})
         hand = add(elb, mv(Rel, [0, 0, -d["fa"]]))
         hip = add(pel, mv(Rb, [sx*d["hip_w"], 0, 0]))
         Rh = mm(Rb, rotx(math.radians(pv["hip"+side])))
@@ -117,6 +120,7 @@ def fk(H, root, yaw_deg, pv):
         out["sole_"+side] = add(pel, mv(Rlow, [sx*0.08*s, 0, -d["hip"]]))
     out["_R"] = dict(root=R0, body=Rb, pelvis=Rb, spine=Rsp, chest=Rsp, neck=Rnk, head=Rnk, eye=Rnk, head_top=Rnk, lower=Rlow,
                      sole_L=Rlow, sole_R=Rlow, foot_L=Rlow, foot_R=Rlow, knee_L=Rlow, knee_R=Rlow)
+    out["_R"].update(arm_rotations)
     return out
 
 # ---------------------------------------------------------------- piecewise tracks
@@ -262,6 +266,11 @@ class Scene:
                 while evs:
                     try: t = self.T(q, evs[0].get("t", 0))
                     except KeyError: break
+                    # A jump captures its launch point eagerly. Compile the support
+                    # track first, unlike ride's lazy world-space evaluation.
+                    support = e["attach"].at(t) if evs[0].get("op") == "jump" and kind == "actor" else None
+                    if support and support[0] == "veh" and any(i is not item and i[0] == support[1] and i[3] for i in todo):
+                        break
                     ev = evs.pop(0); progress = True
                     before = {k: len(e[k].segs) for k in ("pos","yaw","pose","ang","rot")}
                     # v6: a user mark "beached" on entity boat is also reachable as "@boat.beached"
@@ -316,7 +325,7 @@ class Scene:
                     segs, L = polyline(path)
                     v, a = gait_speed(ev.get("verb", "walk"), e.get("H", 1.75))
                     v = ev.get("speed", v)
-                    pr = Profile(L, v, a, a)
+                    pr = Profile(L, v, ev.get("acceleration", a), ev.get("deceleration", ev.get("acceleration", a)))
                     z = cur_pos[2]
                     gz0 = self.water(qid).beach_z if (self.water(qid) and self.water(qid).shore and abs(z - self.water(qid).bed_z(cur_pos)) < 1e-6) else z
                     e["pos"].add(t, t+pr.T, lambda _t, segs=segs, L=L, pr=pr, t0=t, z=gz0: (lambda xy: xy + [self._gz(qid, xy, z)])(along(segs, L, pr.s(_t-t0))[0]))
@@ -331,14 +340,15 @@ class Scene:
                     self.speed_log.append(dict(seq=qid, ent=name, verb=ev.get("verb","walk"), t0=t, t1=t+pr.T, expected=v, kind="peak"))
                     if "mark" in ev: mark(ev["mark"], t+pr.T)
                 elif op == "jump":    # v4 box proxy: ballistic root (gravity), crouch before / after via lower-body fold
-                    p0 = list(cur_pos); p1 = list(ev["to"]) + [0]*(3-len(ev["to"])); hpk = ev.get("apex", 0.5)
+                    pre = ev.get("crouch", 0.25)
+                    p0 = self.where(qid,ents,name,t+pre) if kind=='actor' and e['attach'].at(t) else list(cur_pos); p1 = list(ev["to"]) + [0]*(3-len(ev["to"])); hpk = ev.get("apex", 0.5)
                     # apex height above the higher end point; flight time from g
                     zt = max(p0[2], p1[2]) + hpk; t_up = math.sqrt(2*(zt-p0[2])/G); t_dn = math.sqrt(2*(zt-p1[2])/G); T = t_up + t_dn
                     vz = G*t_up
-                    pre = ev.get("crouch", 0.25)
                     pc = pose_vals("crouch"); pst = e["pose"].at(t)
                     e["pose"].add(t, t+pre, lambda _t, a=pst, b=pc, t0=t, d=pre: {j: a[j]+(b[j]-a[j])*ease((_t-t0)/d) for j in JOINTS})
                     t1 = t + pre
+                    if kind=='actor' and e['attach'].at(t):e['attach'].add(t1,t1,lambda _t:None)
                     e["pose"].add(t1, t1+0.12, lambda _t, a=pc, b=pst, t0=t1: {j: a[j]+(b[j]-a[j])*ease((_t-t0)/0.12) for j in JOINTS})
                     e["pos"].add(t1, t1+T, lambda _t, p0=p0, p1=p1, t0=t1, T=T, vz=vz: [p0[0]+(p1[0]-p0[0])*(_t-t0)/T, p0[1]+(p1[1]-p0[1])*(_t-t0)/T, p0[2] + vz*(_t-t0) - 0.5*G*(_t-t0)**2])
                     land = ev.get("land_pose", "crouch"); pl = pose_vals(land)
@@ -350,6 +360,14 @@ class Scene:
                     self.speed_log.append(dict(seq=qid, ent=name, verb="jump", t0=t1, t1=t1+T, expected=math.hypot(math.dist(p0[:2], p1[:2])/T, vz), kind="release",
                                                apex=zt, flight=T, g_check=round(2*(zt-p0[2])/t_up**2, 2)))
                     self._end = t1 + T + 0.6
+                elif op == 'path3d':
+                    path=spatial_paths.Path3D(ev)
+                    if math.dist(path.position(0),cur_pos)>.005:raise ValueError('path3d starts away from prior root; explicit teleport is not supported')
+                    if kind=='actor':e['attach'].add(t,t,lambda _t:None)
+                    e['pos'].add(t,t+path.duration,lambda _t,p=path,t0=t:p.position(_t-t0))
+                    if ev.get('face',True):e['yaw'].add(t,t+path.duration,lambda _t,p=path,t0=t,y=cur_yaw:p.heading(_t-t0,y))
+                    if kind=='vehicle':e['pitch'].add(t,t+path.duration,lambda _t,p=path,t0=t:p.pitch(_t-t0))
+                    self._end=t+path.duration
                 elif op == "ride":    # actor sits on a vehicle: offset in vehicle local frame (v6: or a seat index of a boat)
                     veh = ev["vehicle"]; pv = pose_vals(ev.get("pose", "sit_boat" if self.sets["vehicles"][veh].get("type") == "boat" else "ride"))
                     off = self._seat_off(veh, ev["seat"]) if "seat" in ev else ev.get("offset", [0,0,0])
@@ -365,7 +383,7 @@ class Scene:
                     vb = verb(ev.get("verb", "toss"))
                     p0 = self.where(qid, ents, name, t)
                     p1 = list(ev["to"])
-                    T, vel = ballistic(p0, p1, ev.get("speed", vb["v"]), vb.get("arc", 30))
+                    T, vel = ballistic(p0, p1, ev.get("speed", vb["v"]), vb.get("arc", 30), strict=self.blk.get("physics_policy", {}).get("mode")=="realistic")
                     e["attach"].add(t, t, lambda _t: None)
                     e["pos"].add(t, t+T, lambda _t, p0=p0, vel=vel, t0=t: list(ballistic_pos(p0, vel, _t-t0)))
                     spin = ev.get("spin", 720)
@@ -858,9 +876,10 @@ class Scene:
         # ("一卡一卡" freezes, 末班车 v4: 1080/3029 duplicate frames). Every actor now breathes / sways / shifts weight
         # continuously (smooth incommensurate sines, per-actor phase), and a SPEAKING actor (timing lines) nods and leans
         # into the line. Amplitudes are small (sub-degree to a few degrees, mm root) so physics/collision are unaffected.
-        if self.life:
+        life_scale=self.sets['actors'][name].get('life_scale',1.0)
+        if self.life and life_scale:
             ph0 = (sum(map(ord, name)) % 97) * 0.37
-            def sw(f, a): return a*math.sin(2*math.pi*f*t + ph0*(1+f))
+            def sw(f, a): return life_scale*a*math.sin(2*math.pi*f*t + ph0*(1+f))
             ride = bool(att and att[0] == "veh")
             pv["spine"] = pv.get("spine", 0) + sw(0.27, 0.9) + sw(0.11, 0.6)
             pv["neck"] = pv.get("neck", 0) + sw(0.21, 1.4) + sw(0.53, 0.5)
@@ -871,7 +890,9 @@ class Scene:
                     w = min(1.0, (t - a_ + 0.15)/0.3, (b_ + 0.25 - t)/0.4)            # ease in/out of the line
                     pv["neck"] += w*(2.2*math.sin(2*math.pi*1.7*(t - a_)) + 1.2)
                     pv["spine"] += w*(1.0 + 0.8*math.sin(2*math.pi*0.6*(t - a_)))
-        return dict(root=root, yaw=yaw, pose=pv, pts=fk(H, root, yaw, pv), H=H)
+        spec=self.sets['actors'][name].get('proxy_geometry')
+        pts=proxy_geometry.points(spec,t,root,yaw,-pv.get('tilt',0),pv.get('roll',0)) if spec else fk(H, root, yaw, pv)
+        return dict(root=root, yaw=yaw, pose=pv, pts=pts, H=H, time_sec=t)
 
     def point(self, qid, ref, t):
         """'xiaoman.head' | 'prop:jar' | 'veh:bus' | 'door:door_bed' | [x,y,z]"""
@@ -879,6 +900,9 @@ class Scene:
         ents = self.seqs[qid]
         if ref.startswith("veh:"):
             vn = ref[4:].split(".")[0]; V = self.sets["vehicles"][vn]; sz = V["size"]
+            if V.get('proxy_geometry'):
+                p,y,pi,ro=self.vehicle_full(qid,vn,t);key=ref.split('.',1)[1] if '.' in ref else 'center'
+                return proxy_geometry.points(V['proxy_geometry'],t,p,y,pi,ro)[key]
             boat = V.get("type") == "boat"; dz = -V.get("draft", 0.2) if boat else 0.0
             off = [0, 0, 1.5] if not boat else [0, 0, sz[2]*0.5 + dz]
             if "." in ref:
@@ -896,7 +920,7 @@ class Scene:
             r = self.water_run(qid, t); p = [0.0, 0.0, W.beach_z + 0.05]; p[W.axis] = W.line + W.land*r
             p[1 - W.axis] = W.shore.get("focus", 0.0); return p
         if ref.startswith("door:"):
-            d = self.sets["doors"][ref[5:]]; return [d["hinge"][0], d["hinge"][1], d["height"]*0.6]
+            d = self.sets["doors"][ref[5:]]; return [d["hinge"][0], d["hinge"][1], d['hinge'][2]+d["height"]*0.6]
         a, part = ref.split(".") if "." in ref else (ref, "head")
         return self.actor_state(qid, a, t)["pts"][part]
 

@@ -5,7 +5,9 @@ usage: python lint_shotlist.py PROJECT_DIR"""
 import json, os, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from physics import VERBS, parse_speed
+import shot_review_policy
 P = sys.argv[1]
+STORY_FIRST=shot_review_policy.story_first(P)
 D = json.load(open(os.path.join(P, "director.json")))
 DPL = {d["id"]: d for d in json.load(open(os.path.join(P, "dp.json")))["shots"]} if os.path.exists(os.path.join(P, "dp.json")) else {}
 TM = {s["id"]: s for s in json.load(open(os.path.join(P, "timing.json")))["shots"]} if os.path.exists(os.path.join(P, "timing.json")) else {}
@@ -111,7 +113,9 @@ for x in shots:
             F(x["id"], "no_reaction_close", "高张力台词后 2 镜内没有听者的反应近景")
     pl = x.get("proxy_level", "box")
     if pl in ("mannequin", "full_limbs"): F(x["id"], "proxy_full_limbs", "v4 默认代理是 盒子身体+头；全肢体代理会被视频模型照抄僵硬动作", "A")
-    if pl == "box_hands" and not (x.get("shot_size") in ("ECU", "CU", "MCU", "INSERT") and (any(a.get("verb") for a in x.get("actions", [])) or x.get("shot_size") == "INSERT" or ".hand" in x.get("subject", ""))):
+    proxy_reason=x.get('proxy_reason')
+    content_proxy=STORY_FIRST and isinstance(proxy_reason,str) and bool(proxy_reason.strip())
+    if pl == "box_hands" and not content_proxy and not (x.get("shot_size") in ("ECU", "CU", "MCU", "INSERT") and (any(a.get("verb") for a in x.get("actions", [])) or x.get("shot_size") == "INSERT" or ".hand" in x.get("subject", ""))):
         F(x["id"], "hands_tier_unneeded", "box_hands 只用于需要看清手部动作的近景")
 for sid, d in DPL.items():
     for m in d.get("moves", []):
@@ -145,8 +149,16 @@ if rows:
         dr.text((40, 8), "节奏地图：柱宽=镜头时长，柱高=张力(1-5)", fill="black", font=fnt)
         im.save(os.path.join(P, "rhythm_map.png"))
     except Exception as e: print("rhythm map failed", e)
-rep = dict(flags=flags, rhythm=rh, counts=cnt, unjustified=[f for f in flags if not f["justified"]])
+if STORY_FIRST:
+    for flag in flags:
+        flag['blocking']=flag['code'] not in shot_review_policy.CRAFT_SUGGESTIONS
+        if not flag['blocking']:flag['review_note']='构图/密度统计提示：按故事意图与实际画面复核，不要求添加此拍法。'
+rep = dict(flags=flags, rhythm=rh, counts=cnt, unjustified=shot_review_policy.blocking_flags(P,flags))
+if STORY_FIRST:
+    rep.update(review_policy='story_first_v1',advisories=[f for f in flags if not f['blocking']],visual_review_required=True)
 json.dump(rep, open(os.path.join(P, "lint_report.json"), "w"), ensure_ascii=False, indent=1)
-for f in flags: print(("OK(理由) " if f["justified"] else "FLAG ") + f'[{f["level"]}] {f["shot"]} {f["code"]}: {f["msg"]}' + (f' -> {f["justification"]}' if f["justified"] else ""))
+for f in flags:
+    prefix='ADVICE（非必修） ' if STORY_FIRST and not f['blocking'] else 'OK(理由) ' if f['justified'] else 'FLAG '
+    print(prefix + f'[{f["level"]}] {f["shot"]} {f["code"]}: {f["msg"]}' + (f' -> {f["justification"]}' if f["justified"] else ""))
 print("counts", cnt)
 print("rhythm", rh, " unjustified:", len(rep["unjustified"]))

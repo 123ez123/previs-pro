@@ -1,0 +1,8 @@
+{
+ "version":1,
+ "units":"metres",
+ "profiles":{
+  "a5_thin_notebook":{"min_m":[0.14,0.20,0.001],"max_m":[0.16,0.22,0.010],"basis":"MUJI A5 21x14.8cm,32 sheets; thickness interval is a conservative project engineering bound, not a vendor measurement or all-book standard","url":"https://www.muji.us/products/plain-notebook-a5-ne25la5a"},
+  "crabapple":{"min_m":[0.01,0.01,0.01],"max_m":[0.0508,0.0508,0.0508],"basis":"University of Maine: crabapple fruit under two inches; lower bound is an explicit engineering category choice","url":"https://extension.umaine.edu/publications/2058e/"}
+ }
+}

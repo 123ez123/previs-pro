@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "reason": "按本镜故事目的填写为何保护机位、焦段与调度关系",
+  "adjustment": {
+    "allowed_fields": {},
+    "allow_collision_push": false,
+    "allow_auto_creep": false,
+    "allow_auto_drift": false,
+    "allow_hide_wild": false,
+    "allow_exposure_lift": false
+  },
+  "limits": {},
+  "stages": []
+}

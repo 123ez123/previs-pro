@@ -5,11 +5,11 @@ MODE: check   = build + bake + camera solve + frame-aim/occlusion/speed checks (
       final   = check + render every frame per shot -> OUT/frames/<SHOT>/####.png
 Everything (sets, actors, props, doors, vehicles, cameras) is generated from the project JSON; nothing is placed by hand.
 """
-import bpy, mathutils, sys, os, json, math, time
+import bpy, mathutils, sys, os, json, math, time, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector, Euler, Matrix
 from bpy_extras.object_utils import world_to_camera_view
-import motion, cammoves
+import motion, cammoves, camera_contract, proxy_hands, story_events, proxy_geometry
 from motion import rig_dims
 
 argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
@@ -77,6 +77,12 @@ progress("build", 0, 4, "groups", "load project and compile motion")
 J = lambda n: json.load(open(os.path.join(P, n)))
 sets, blk, director, dpl, timing = J("sets.json"), J("blocking.json"), J("director.json"), J("dp.json"), J("timing.json")
 DP = {d["id"]: d for d in dpl["shots"]}; DIR = {s["id"]: s for s in director["shots"]}
+_agent_path = os.path.join(P, "agent_contract.json")
+CAPTURE_CAMERA_TRACE = bool(json.load(open(_agent_path, encoding="utf-8-sig")).get("capture_camera_trace")) if os.path.isfile(_agent_path) else False
+CAM_RAW = {}
+for _d in DP.values():
+    _errors = camera_contract.validate(_d)
+    if _errors: raise ValueError(str(_d.get("id")) + ": " + "; ".join(_errors))
 import kits, crowd as crowdmod           # v7 (ideas from scenario-labs scenario-blender-blockout, MIT; see skill/NOTICE)
 KIT_SUMMARY = kits.expand(sets); LEGEND = kits.identity(sets, director)
 FPS = timing["fps"]
@@ -397,8 +403,12 @@ progress("build", 2, 4, "groups", "water geometry", force=True)
 #   "box_hands" : + arms and hands, visible ONLY in shots that declare it (close-up hand action: grip, knock, hold).
 # Stiff keyframed limbs are copied by the video model; performance detail is left to Seedance.
 import collide
-ACT = {}; ARM_OBJS = {}
+ACT = {}; ARM_OBJS = {}; CUSTOM_ACT={};CUSTOM_VEH={}
 for an, A in sets["actors"].items():
+    if A.get('proxy_geometry'):
+        nodes=proxy_geometry.build(an,A['proxy_geometry'],A['color'],mat);CUSTOM_ACT[an]=nodes
+        d=rig_dims(A['height']);d['head_r']=A['proxy_geometry']['head_diameter_m']/2
+        ACT[an]=({'root':nodes['root']},d);ARM_OBJS[an]=[];continue
     d = rig_dims(A["height"]); s = d["s"]; c = A["color"]; c2 = A.get("color2", "#d9c3a5")
     root = empty(f"{an}_root"); pel = empty(f"{an}_pelvis", (0, 0, d["hip"]), root)
     J_ = {"root": root, "pelvis": pel}
@@ -421,7 +431,12 @@ for an, A in sets["actors"].items():
         arms.append(cyl(f"{an}_ua{side}", (0, 0, -d["ua"]/2), 0.045*s, d["ua"], c, sh, verts=8))
         el = empty(f"{an}_el{side}", (0, 0, -d["ua"]), sh); J_["el"+side] = el
         arms.append(cyl(f"{an}_fa{side}", (0, 0, -d["fa"]/2), 0.04*s, d["fa"], c, el, verts=8))
-        arms.append(sph(f"{an}_hand{side}", (0, 0, -d["fa"]), 0.05*s, c2, el))
+        hp = proxy_hands.spec(A, side)
+        if hp:
+            off=hp['offset']
+            arms.append(box(f"{an}_hand{side}", (off[0],off[1],-d['fa']+off[2]), hp['size'], c2, el))
+        else:
+            arms.append(sph(f"{an}_hand{side}", (0, 0, -d["fa"]), 0.05*s, c2, el))
     ARM_OBJS[an] = arms
     ACT[an] = (J_, d)
 def proxy_of(sid, an):
@@ -432,7 +447,9 @@ progress("build", 3, 4, "groups", "actors", force=True)
 # props / doors / vehicles
 PROP = {}
 for pn, p in sets.get("props", {}).items():
-    if p.get("shape") == "cyl": o = cyl(pn, (0, 0, 0), p["size"][0]/2, p["size"][2], p["color"], emit=p.get("emit", 0))
+    if p.get('shape')=='ellipsoid':
+        o=sph(pn,(0,0,0),.5,p['color']);o.scale=p['size']
+    elif p.get("shape") == "cyl": o = cyl(pn, (0, 0, 0), p["size"][0]/2, p["size"][2], p["color"], emit=p.get("emit", 0))
     else: o = box(pn, (0, 0, 0), p["size"], p["color"], emit=p.get("emit", 0))
     o.rotation_mode = "XYZ"; PROP[pn] = o
     if p.get("vfx"):          # v6 spray / splash: see-through, never solid, never an occluder
@@ -449,11 +466,13 @@ PROP_BASE = {pn: tuple(o.scale) for pn, o in PROP.items()}
 DOOR = {}
 for dn, dd in sets.get("doors", {}).items():
     hg = empty(dn, dd["hinge"]); hg.rotation_euler = (0, 0, math.radians(dd.get("closed_yaw", 0)))
-    w = dd["width"]; box(dn + "_slab", (w/2, 0, dd["height"]/2), (w, 0.05, dd["height"]), dd.get("color", "#7a5a3a"), hg)
-    box(dn + "_knob", (w*0.88, 0.05, 1.0), (0.05, 0.06, 0.05), "#d0c070", hg)
+    w = dd["width"]; box(dn + "_slab", (w/2, 0, dd["height"]/2), (w, dd.get('thickness',.05), dd["height"]), dd.get("color", "#7a5a3a"), hg)
+    box(dn + "_knob", (w*0.88, dd.get('thickness',.05), dd.get('handle_height_m',min(1.0,dd['height']*.55))), dd.get('handle_size_m',[0.05, 0.06, 0.05]), "#d0c070", hg)
     DOOR[dn] = (hg, dd)
 VEH = {}
 for vn, v in sets.get("vehicles", {}).items():
+    if v.get('proxy_geometry'):
+        nodes=proxy_geometry.build(vn,v['proxy_geometry'],v['color'],mat);CUSTOM_VEH[vn]=nodes;VEH[vn]=(nodes['root'],nodes['root'],v);continue
     L_, W_, H_ = v["size"]; r = empty(vn)
     body = empty(vn + "_body", (0, 0, 0), r)
     if v.get("type") == "bus":
@@ -532,6 +551,8 @@ for vn, v in sets.get("vehicles", {}).items():
 progress("build", 4, 4, "groups", "props, doors, vehicles and wakes", force=True)
 # ------------------------------------------------------------------ bake every frame
 def key_actor(an, st, f):
+    if an in CUSTOM_ACT:
+        pv=st['pose'];proxy_geometry.key(CUSTOM_ACT[an],sets['actors'][an]['proxy_geometry'],st['root'],st['yaw'],-pv.get('tilt',0),pv.get('roll',0),st['time_sec'],f);return
     J_, d = ACT[an]; r = J_["root"]
     r.location = st["root"]; r.rotation_euler = (0, 0, math.radians(st["yaw"])); r.keyframe_insert("location", frame=f); r.keyframe_insert("rotation_euler", frame=f)
     pv = st["pose"]; s = d["s"]
@@ -621,6 +642,9 @@ for _bake_index, f in enumerate(FRAMES):
             else: o.location = PARK; o.scale = (1, 1, 1)
             o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("scale", frame=f)
     for vn, (r, body, v) in VEH.items():
+        if vn in CUSTOM_VEH:
+            p,y,pi,ro=SC.vehicle_full(q,vn,t) if vn in ents else (PARK,0,0,0)
+            proxy_geometry.key(CUSTOM_VEH[vn],v['proxy_geometry'],p,y,pi,ro,t,f);continue
         if vn in ents:
             p, y, pitch, roll = SC.vehicle_full(q, vn, t); r.location = p; r.rotation_euler = (0, 0, math.radians(y)); body.rotation_euler = (math.radians(pitch), math.radians(roll), 0)
         else: r.location = PARK
@@ -652,6 +676,7 @@ def solve_shot(sid, dp, write=True):
     for k in range(s["frames"]):
         t = s["start"] + k/FPS; u = k/max(1, s["frames"]-1)
         res.append(cammoves.solve_frame(SC, q, dp, t, u, cache))
+    if CAPTURE_CAMERA_TRACE and sid not in CAM_RAW: CAM_RAW[sid] = copy.deepcopy(res)
     rides = dp.get("placement") == "vehicle_mount" or (dp.get("placement") == "pov" and SC.seqs[q][dp["pov_of"]]["attach"].at(s["start"] + s["dur"]/2) is not None)
     follows = rides or any(m["type"] == "follow" for m in dp.get("moves", []))
     if rides:
@@ -660,7 +685,7 @@ def solve_shot(sid, dp, write=True):
     # v4 collision-aware camera: a frame whose lens is inside solid set geometry (wild walls already removed
     # for this shot excepted) is pulled toward the subject along the sight line until free ("boom-in"),
     # then the path is re-smoothed so the correction itself is continuous.
-    if not dp.get("no_cam_push"):
+    if not dp.get("no_cam_push") and camera_contract.allowed(dp, "allow_collision_push"):
         hid = HIDDEN.get(sid, set())
         solid = [o for o in collide.solid_prims(sets, SC.loc.get(q), zlo=-1e9, zhi=1e9) if o["name"] not in hid and not o["p"].get("wild")]
         def bad_(p): return any(collide.inside3d(o, p, -0.12) for o in solid)
@@ -818,7 +843,8 @@ def apply_hidden(sid):
     for an in ACT:                         # POV: the viewer's own head is not rendered (camera sits at its eyes)
         hide = pv_.get("placement") == "pov" and pv_.get("pov_of") == an
         for part in ("head", "nose", "hair", "neckc"):
-            o = bpy.data.objects[f"{an}_{part}"]; o.hide_render = hide; o.hide_viewport = hide
+            o = bpy.data.objects.get(f"{an}_{part}")
+            if o:o.hide_render = hide; o.hide_viewport = hide
     for n in WILD:
         o = bpy.data.objects[n]; o.hide_render = n in HIDDEN.get(sid, set()); o.hide_viewport = o.hide_render
 def check_shot(sid, cam):
@@ -830,6 +856,11 @@ def check_shot(sid, cam):
     apply_hidden(sid)
     for tag, k in (("first", 0), ("mid", s["frames"]//2), ("last", s["frames"]-1)):
         f = s["gstart"] + k; scn.frame_set(f); t = s["start"] + k/FPS
+        stage_ = camera_contract.stage_at(dp, k/max(1, s["frames"]-1))
+        subj = stage_.get("qa_subject", dp["subject"])
+        is_actor = not (isinstance(subj, list) or ":" in subj)
+        part = subj.split(".")[1] if is_actor and "." in subj else "head"
+        size = stage_.get("framing", dp.get("framing", "MS"))
         dg = bpy.context.evaluated_depsgraph_get(); camw = cam.matrix_world.translation.copy()
         info = {}
         SUBJ_EXTRA.clear()
@@ -841,7 +872,7 @@ def check_shot(sid, cam):
                     if _at and _at[0] == "actor" and (_pn == _sn or _at[1] == _sn): SUBJ_EXTRA.update({_at[1], _pn})
         def proj(p): v = world_to_camera_view(scn, cam, Vector(p)); return (v.x, v.y, v.z)
         if is_actor and part in ("head", "head_top", "eye"):
-            a = subj.split(".")[0]; st = SC.actor_state(q, a, t); pts = st["pts"]; d = rig_dims(st["H"])
+            a = subj.split(".")[0]; st = SC.actor_state(q, a, t); pts = st["pts"]; d = ACT[a][1]
             up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
             hcv = Vector(pts["head"]); hc = proj(hcv); top = proj(hcv + up*d["head_r"]); chin = proj(hcv - up*d["head_r"])
             feet = proj(pts["root"]); tgt = hcv
@@ -894,8 +925,10 @@ def check_shot(sid, cam):
             if pit < -40: rep["issues"].append(f"{tag}: pov looks down at the floor/own vehicle (pitch {pit:.0f}°)")
         # v3 multi-ray occlusion (centre counts double) + camera-inside-geometry
         right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); upv = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
-        rad = rig_dims(SC.actor_state(q, subj.split(".")[0], t)["H"])["head_r"] if is_actor else 0.4*dp.get("subject_size", 0.5)
-        samples = [(tgt, 2)] + [(tgt + right*rad*0.8*sx + upv*rad*0.8*sy, 1) for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        rad = ACT[subj.split('.')[0]][1]['head_r'] if is_actor else 0.4*dp.get("subject_size", 0.5)
+        # A virtual group-composition point has no physical surface to occlude.
+        # Named subjects, secondary projection and whole-path collision checks remain.
+        samples = [] if isinstance(subj, list) else [(tgt, 2)] + [(tgt + right*rad*0.8*sx + upv*rad*0.8*sy, 1) for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
         blocked, total, occn = 0, 0, set()
         for k_, (pt, w) in enumerate(samples):
             dirv = (pt - camw); dist = dirv.length; dirv.normalize(); total += w
@@ -1006,6 +1039,10 @@ def check_shot(sid, cam):
     fh = [i for i in rep["issues"] if "face hidden" in i]
     if len(fh) == 1:     # v4: one sampled frame (e.g. the start of a turn-to-camera reveal) is a warning, not a failure
         rep["issues"].remove(fh[0]); rep["warnings"].append(fh[0])
+    if "camera_contract" in dp:
+        cr_ = camera_contract.evaluate(dp, CAMRES[sid], FPS, SC, q, s["start"])
+        rep["camera_execution"] = cr_
+        rep["issues"].extend("camera contract: " + e for e in cr_["errors"])
     return rep
 
 def g13_series(sid, s, q):
@@ -1053,7 +1090,7 @@ def occluders(rep):
         m = re.search(r"occluded (?:\d+% )?by (.+)$", i) or re.search(r"camera inside (\S+)", i)
         if m: out.update(m.group(1).split())
     return out
-def autofix(sid, rep, dp):
+def _legacy_autofix(sid, rep, dp):
     """v2 skill-owned correction policy (no human tuning). Returns (new_dp, changes) or (None, [])."""
     nd = dict(dp); changed = []
     if any("camera under water" in i for i in rep["issues"]) and nd.get("_dry", 0) < 4:
@@ -1143,6 +1180,21 @@ def autofix(sid, rep, dp):
         nd["size_free"] = True
     return (nd, changed) if changed else (None, [])
 
+CONTRACT_REJECTIONS = {}
+
+def autofix(sid, rep, dp):
+    if "camera_contract" not in dp:
+        return _legacy_autofix(sid, rep, dp)
+    hidden_before = set(HIDDEN.get(sid, set()))
+    def restore(value): HIDDEN[sid] = set(value)
+    nd, changes, denied = camera_contract.propose(dp, lambda value: _legacy_autofix(sid, rep, value), hidden_before, restore)
+    if not camera_contract.allowed(dp, "allow_hide_wild") and set(HIDDEN.get(sid, set())) != hidden_before:
+        restore(hidden_before)
+        denied = dict(fields=["hidden_wild"], proposal=changes)
+        nd, changes = None, []
+    if denied: CONTRACT_REJECTIONS.setdefault(sid, []).append(denied)
+    return nd, changes
+
 def issue_score(rep):
     return sum(5 if i.startswith("sweep:") else 4 if i.startswith("motion:") else 3 if ("inside" in i or "occluded" in i or "out of frame" in i) and "secondary" not in i else 1 for i in rep["issues"])
 AXIS = {}
@@ -1220,6 +1272,21 @@ for s in timing["shots"]:
                 att = ents[an]["attach"].at(t)
                 if att and att[0] == "veh": continue
                 r = SC.actor_state(q, an, t)["root"]; dx, dy = r[0]-p0[0], r[1]-p0[1]
+                # The old ground-vehicle check compared XY only. Flying carriers need vertical separation
+                # and actual meshes near intentional boarding/catch contact.
+                if p0[2]+sets['vehicles'][vn]['size'][2] < r[2] or r[2]+sets['actors'][an]['height'] < p0[2]:continue
+                if vn in CUSTOM_VEH:
+                    scn.frame_set(s['gstart']+k);bpy.context.view_layer.update()
+                    from mathutils.bvhtree import BVHTree
+                    def _mesh_tree(objects):
+                        vv=[];pp=[]
+                        for ob in objects:
+                            if ob.type!='MESH':continue
+                            start=len(vv);vv.extend(ob.matrix_world@v.co for v in ob.data.vertices);pp.extend(tuple(start+i for i in f.vertices) for f in ob.data.polygons)
+                        return BVHTree.FromPolygons(vv,pp)
+                    carrier=_mesh_tree(CUSTOM_VEH[vn]['root'].children_recursive)
+                    actor=_mesh_tree(ACT[an][0]['root'].children_recursive)
+                    if not carrier.overlap(actor):continue
                 lx = dx*math.cos(-yaw) - dy*math.sin(-yaw); ly = dx*math.sin(-yaw) + dy*math.cos(-yaw)
                 if abs(lx) < W_/2 + 0.4 and abs(ly) < L_/2 + 0.4:
                     coll.append(f"{s['id']} t={t:.2f}: {vn} ({v:.1f} m/s) 碰到 {an}"); break
@@ -1372,6 +1439,16 @@ for s_ in timing["shots"]:
     for f in sorted(set(list(range(s_["gstart"], s_["gend"] + 1, 6)) + [s_["gend"]])):
         scn.frame_set(f)
         for an in acts_:
+            if an in CUSTOM_ACT:
+                from mathutils.bvhtree import BVHTree
+                bpy.context.view_layer.update();nodes=CUSTOM_ACT[an];distances=[]
+                for aa,bb in sets['actors'][an]['proxy_geometry'].get('attachment_links',[['torso','neckc'],['neckc','head']]):
+                    oa,ob=nodes[aa],nodes[bb];va=[oa.matrix_world@v.co for v in oa.data.vertices];vb=[ob.matrix_world@v.co for v in ob.data.vertices]
+                    ta=BVHTree.FromPolygons(va,[list(x.vertices) for x in oa.data.polygons]);tb=BVHTree.FromPolygons(vb,[list(x.vertices) for x in ob.data.polygons])
+                    distances.append(0 if ta.overlap(tb) else min([tb.find_nearest(v)[3] for v in va]+[ta.find_nearest(v)[3] for v in vb]))
+                sep=max(distances);h=HEAD_ATTACH.setdefault(an,dict(max_sep=0,min_sink=0,frames=0,fails=[],method='actual_mesh_component_links_not_human_neck_formula'));h['frames']+=1;h['max_sep']=max(h['max_sep'],sep)
+                if sep>.03:h['fails'].append(dict(shot=s_['id'],frame=f,sep=sep,sink=0))
+                continue
             ho = bpy.data.objects[f"{an}_head"]; M = _mw(ho); hv = [M @ v.co for v in ho.data.vertices]; hc = sum(hv, Vector())/len(hv); hr = max((v - hc).length for v in hv)
             tt, tup = _face(bpy.data.objects[f"{an}_torso"], 1); nt, nup = _face(bpy.data.objects[f"{an}_neckc"], 1); nb, _ = _face(bpy.data.objects[f"{an}_neckc"], -1)
             gap = ((hc - nup*hr) - nt).dot(nup)
@@ -1380,6 +1457,11 @@ for s_ in timing["shots"]:
             h["frames"] += 1; h["max_sep"] = round(max(h["max_sep"], sep), 4); h["min_sink"] = round(min(h["min_sink"], sink), 4)
             if (sep > 0.03 or sink < -0.03) and len(h["fails"]) < 10: h["fails"].append(dict(shot=s_["id"], frame=f, sep=round(sep, 3), sink=round(sink, 3)))
 report["head_attach"] = HEAD_ATTACH
+import review_scale
+if review_scale.enabled(P):
+    scale_geometry=review_scale.measure_blender(P,timing,set(shot_ids))
+    with open(os.path.join(OUT,'scale_geometry.json'),'w',encoding='utf-8') as scale_file:json.dump(scale_geometry,scale_file,ensure_ascii=False,indent=2)
+    report['physical_scale']=scale_geometry
 for an, h in HEAD_ATTACH.items():
     for fl in h["fails"]:
         r_ = next(x for x in report["shots"] if x["id"] == fl["shot"])
@@ -1479,7 +1561,7 @@ if MODE in ("contact", "final") and opt.get("motion_proxy", "1") != "0":
         hold = d0.get("static_reason") or (f"director: camera {_cm} + duration_feel {DIR[sid]['duration_feel']}"
                                            if _cm in ("static", "lock_off") and DIR.get(sid, {}).get("duration_feel") in HOLD_FEELS else None)
         cur = None; sgn = None; dur_ = next(x for x in timing["shots"] if x["id"] == sid)["dur"]
-        for lvl in range(4 if not declared else 0):
+        for lvl in range(4 if not declared and camera_contract.allowed(d0, "allow_auto_creep") else 0):
             if not _bad(good[2]): break
             nxt = creep_next(cur, good[2] if cur else pr, dur_, eye)
             if cur and all(abs(abs(nxt[k]) - abs(cur[k])) < 1e-6 for k in nxt): break      # at the cap
@@ -1507,7 +1589,7 @@ if MODE in ("contact", "final") and opt.get("motion_proxy", "1") != "0":
         if hist and DP_RUN[sid] is not nd: r2 = _apply(sid, nd, rep)        # re-key the best accepted variant
         # dark shot still failing: a greybox is about readability, so lift its exposure (+0.5 / +1.0 EV); image
         # differences scale with brightness. Never used on bright shots; recorded in g13_render.exposure_lift.
-        if _bad(pr) and pr["luma"] < 90 and "exposure" not in opt and "exposure" not in DP.get(sid, {}) and not declared:
+        if _bad(pr) and pr["luma"] < 90 and "exposure" not in opt and "exposure" not in DP.get(sid, {}) and not declared and camera_contract.allowed(d0, "allow_exposure_lift"):
             best_ev = 0.0
             for ev_ in (0.5, 1.0):
                 MEXP[sid] = ev_; p2 = proxy_measure(sid)
@@ -1561,7 +1643,18 @@ for r_ in report["shots"]:
     r_["motion_words"] = mw
 report["v7_warnings"] = [w for lid in sets["locations"] for w in kits.loose_prim_warnings(sets, lid, _pts.get(lid, []))]
 print("V7 crowd placed", sum(e["placed"] for e in EXTRAS), "/", len(EXTRAS), "traffic", [(t["name"], t["placed"], t["start"]) for t in TRAFFIC], "warnings", report["v7_warnings"], flush=True)
+for r_ in report["shots"]:
+    if "camera_contract" in DP[r_["id"]]:
+        r_["camera_contract_rejections"] = CONTRACT_REJECTIONS.get(r_["id"], [])
+if story_events.enabled(P):
+    import story_event_geometry
+    event_geometry=story_event_geometry.capture(P,scn,timing,CAMS,apply_hidden,shot_ids)
+    json.dump(event_geometry,open(os.path.join(OUT,'story_event_geometry.json'),'w'),ensure_ascii=False,indent=2)
+    event_report,_=story_events.review(P,'measured',event_geometry)
+    report['story_events']=event_report
 json.dump(report, open(os.path.join(OUT, "qa_report.json"), "w"), ensure_ascii=False, indent=1, default=str)
+if CAPTURE_CAMERA_TRACE:
+    json.dump(dict(scope="initial_solver_to_final_adapter_observation", requested_raw=CAM_RAW, final_adapter=CAMRES, final_dp=DP_RUN), open(os.path.join(OUT, "adapter_trace.json"), "w"), ensure_ascii=False)
 
 # ------------------------------------------------------------------ render
 AUTOEXP = json.load(open(os.path.join(P, "exposure_auto.json"))) if os.path.exists(os.path.join(P, "exposure_auto.json")) else {}

@@ -114,6 +114,7 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
             (project/'director.json').write_text('{"shots":[{"id":"SH01"},{"id":"SH02"}]}')
+            (project/'dp.json').write_text('{"shots":[{"id":"SH01"},{"id":"SH02"}]}')
             calls = []
 
             def mock_process(command, **kwargs):
@@ -144,6 +145,7 @@ class PipelineTests(unittest.TestCase):
             with self.subTest(profile=profile, accept_rc=accept_rc), tempfile.TemporaryDirectory() as tmp:
                 project = Path(tmp)
                 (project/'director.json').write_text('{"shots":[{"id":"SH01"}]}')
+                (project/'dp.json').write_text('{"shots":[{"id":"SH01"}]}')
 
                 def mock_process(command, **kwargs):
                     if str(TOOLS/'previs_blender.py') in command:

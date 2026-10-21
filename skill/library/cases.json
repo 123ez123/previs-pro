@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "case.cyrano_rhythm",
+      "kind": "case",
+      "title": "Cyrano：排练节奏与摄影协同",
+      "retrieval_terms": [
+        "节奏",
+        "rhythm",
+        "对话",
+        "观察",
+        "关系",
+        "文戏"
+      ],
+      "purposes": "从演员、对白、运动、剪辑共同判断场景节奏",
+      "applicable_conditions": [
+        "已读剧本节拍与演员调度"
+      ],
+      "limitations": "案例没有规定文戏慢、动作戏快；无固定焦段与镜头密度",
+      "sources": [
+        {
+          "type": "primary_interview",
+          "url": "https://theasc.com/article/collaborative-process-cyrano/",
+          "checked": "2026-10-20"
+        }
+      ],
+      "verification": {
+        "status": "source_checked"
+      },
+      "summary": "导演与摄影先结合排练讨论节奏；该片为缓和音乐剧的舞台性，选择更偏观察的较长焦和游移摄影。选择来自这部片的需求。",
+      "adaptation_questions": [
+        "当前节拍让观众等待什么？",
+        "演员动作、对白停顿、机位变化是否在争夺注意力？"
+      ]
+    },
+    {
+      "id": "case.1917_continuity",
+      "kind": "case",
+      "title": "1917：持续跟随与实时空间压力",
+      "retrieval_terms": [
+        "持续",
+        "空间连续",
+        "实时",
+        "沉浸",
+        "跟随",
+        "长镜",
+        "continuity"
+      ],
+      "purposes": "让观众持续与人物处在同一行动时间",
+      "applicable_conditions": [
+        "故事需要保留行动过程、空间连续与持续压力"
+      ],
+      "limitations": "不要求长镜、环绕或任何极端运动；需要路径、布景覆盖与动作承接",
+      "sources": [
+        {
+          "type": "primary_interview",
+          "url": "https://www.arri.com/news-en/the-immersive-camera-movement-of-1917-/193410-193410",
+          "checked": "2026-10-20"
+        }
+      ],
+      "verification": {
+        "status": "source_checked"
+      },
+      "summary": "Mendes与Deakins用仿连续镜头保持观众跟随移动中的主角，延续实时任务的压力。可借鉴的是连续体验的目的。",
+      "adaptation_questions": [
+        "切镜会丢失哪项关键体验？",
+        "不切镜时关键动作能否保持可读？"
+      ]
+    }
+  ]
+}

@@ -228,6 +228,20 @@ class GateFixture(unittest.TestCase):
         proc,result=self.gate("--stage","final","--video",str(self.run/"previs.mp4"))
         self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr);self.assertTrue(result["full_technical_pass"])
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),"requires ffmpeg/ffprobe")
+    def test_v2_motivated_hold_preserves_raw_and_uses_same_motion_scope(self):
+        for file in (self.run/"frames/SH01").glob("*.jpg"):
+            Image.new("RGB",(128,96),(170,170,170)).save(file)
+        dp=json.loads((self.project/"dp.json").read_text())
+        dp["shots"][0]["static_reason"]="Intentionally observe the resolved action before the cut."
+        dump(self.project/"dp.json",dp);dump(self.project/"agent_contract.json",dict(version=2))
+        proc=self.export();self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        m=json.loads((self.run/"export/mpdecimate.json").read_text())
+        self.assertEqual(m["scope"],"non_declared_motion_shots");self.assertGreater(m["raw"]["drop_ratio"],.03)
+        self.assertEqual(m["raw"]["frames"],24);self.assertEqual(m["frames"],12)
+        proc,result=self.gate("--stage","final","--video",str(self.run/"previs.mp4"));self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
+        self.assertTrue(result['full_technical_pass'])
+
     def test_missing_first_still_is_not_complete_contact(self):
         (self.run/"stills/SH01_a.png").unlink()
         proc,result=self.gate();self.assertEqual(proc.returncode,2);self.assertFalse(result["passed"])

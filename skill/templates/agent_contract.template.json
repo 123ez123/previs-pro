@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "shot_review_policy": "story_first_v1",
+  "default_motion": "realistic",
+  "gates": [
+    "intake",
+    "director",
+    "cinematography",
+    "set",
+    "motion"
+  ],
+  "visual_review_required": true,
+  "camera_contract_required": true,
+  "resource_library_required": true,
+  "story_events_required": true,
+  "physical_scale_required": true
+}

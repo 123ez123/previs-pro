@@ -1,0 +1,450 @@
+test_absent_head_samples_are_technical_error (test_accept_export.GateFixture.test_absent_head_samples_are_technical_error) ... ok
+test_actual_frozen_frames_fail_g13 (test_accept_export.GateFixture.test_actual_frozen_frames_fail_g13) ... ok
+test_contact_ignores_export_manifest_video_requirement (test_accept_export.GateFixture.test_contact_ignores_export_manifest_video_requirement) ... ok
+test_contact_pass_is_not_full_technical_pass (test_accept_export.GateFixture.test_contact_pass_is_not_full_technical_pass) ... ok
+test_corrupt_mid_image_is_not_a_pass (test_accept_export.GateFixture.test_corrupt_mid_image_is_not_a_pass) ... ok
+test_dark_image_keeps_original_threshold_and_quality_exit (test_accept_export.GateFixture.test_dark_image_keeps_original_threshold_and_quality_exit) ... ok
+test_duplicate_report_shot_rejected (test_accept_export.GateFixture.test_duplicate_report_shot_rejected) ... ok
+test_each_existing_gate_still_rejects_quality_failure (test_accept_export.GateFixture.test_each_existing_gate_still_rejects_quality_failure) ... ok
+test_export_and_final_actual_video_pass (test_accept_export.GateFixture.test_export_and_final_actual_video_pass) ... ok
+test_export_frame_mismatch_raises_nonzero_error (test_accept_export.GateFixture.test_export_frame_mismatch_raises_nonzero_error) ... ok
+test_export_quality_failure_keeps_video_and_exit_two (test_accept_export.GateFixture.test_export_quality_failure_keeps_video_and_exit_two) ... ok
+test_export_refuses_missing_shot_before_encoding (test_accept_export.GateFixture.test_export_refuses_missing_shot_before_encoding) ... ok
+test_final_frames_pass_without_png_mid_index (test_accept_export.GateFixture.test_final_frames_pass_without_png_mid_index) ... ok
+test_final_missing_or_extra_frame_rejected (test_accept_export.GateFixture.test_final_missing_or_extra_frame_rejected) ... ok
+test_missing_first_still_is_not_complete_contact (test_accept_export.GateFixture.test_missing_first_still_is_not_complete_contact) ... ok
+test_missing_mid_image_is_technical_error (test_accept_export.GateFixture.test_missing_mid_image_is_technical_error) ... ok
+test_missing_proxy_cannot_claim_contact_pass (test_accept_export.GateFixture.test_missing_proxy_cannot_claim_contact_pass) ... ok
+test_partial_requires_explicit_scope (test_accept_export.GateFixture.test_partial_requires_explicit_scope) ... ok
+test_paths_with_spaces_and_apostrophe_export_and_accept (test_accept_export.GateFixture.test_paths_with_spaces_and_apostrophe_export_and_accept) ... ok
+test_proxy_frame_count_must_match_timing (test_accept_export.GateFixture.test_proxy_frame_count_must_match_timing) ... ok
+test_proxy_mpdecimate_original_three_percent_boundary (test_accept_export.GateFixture.test_proxy_mpdecimate_original_three_percent_boundary) ... ok
+test_proxy_near_dup_evidence_fails_even_if_issues_empty (test_accept_export.GateFixture.test_proxy_near_dup_evidence_fails_even_if_issues_empty) ... ok
+test_spec_threshold_still_fails (test_accept_export.GateFixture.test_spec_threshold_still_fails) ... ok
+test_v2_motivated_hold_preserves_raw_and_uses_same_motion_scope (test_accept_export.GateFixture.test_v2_motivated_hold_preserves_raw_and_uses_same_motion_scope) ... ok
+test_video_frame_mismatch_is_technical_error (test_accept_export.GateFixture.test_video_frame_mismatch_is_technical_error) ... ok
+test_dolly_zoom_preserves_projected_target_scale (test_camera_execution.CameraMathTests.test_dolly_zoom_preserves_projected_target_scale) ... ok
+test_roll_preserves_optical_axis_at_all_elevations (test_camera_execution.CameraMathTests.test_roll_preserves_optical_axis_at_all_elevations) ... ok
+test_roll_rotates_sensor_right_vector (test_camera_execution.CameraMathTests.test_roll_rotates_sensor_right_vector) ... ok
+test_zero_roll_legacy_orientation (test_camera_execution.CameraMathTests.test_zero_roll_legacy_orientation) ... ok
+test_bad_contract_rejected (test_camera_execution.ContractTests.test_bad_contract_rejected) ... ok
+test_bounds_detect_excessive_speed (test_camera_execution.ContractTests.test_bounds_detect_excessive_speed) ... ok
+test_contract_defaults_disable_automatic_camera_changes (test_camera_execution.ContractTests.test_contract_defaults_disable_automatic_camera_changes) ... ok
+test_contract_suppresses_undeclared_drift_not_explicit_move (test_camera_execution.ContractTests.test_contract_suppresses_undeclared_drift_not_explicit_move) ... ok
+test_fixed_pose_cannot_be_relocated (test_camera_execution.ContractTests.test_fixed_pose_cannot_be_relocated) ... ok
+test_qa_stage_does_not_modify_camera (test_camera_execution.ContractTests.test_qa_stage_does_not_modify_camera) ... ok
+test_rejected_proposal_has_no_input_or_hidden_side_effect (test_camera_execution.ContractTests.test_rejected_proposal_has_no_input_or_hidden_side_effect) ... ok
+test_soft_field_bound_and_hard_lens (test_camera_execution.ContractTests.test_soft_field_bound_and_hard_lens) ... ok
+test_stage_anchor_projection_catches_missing_information (test_camera_execution.ContractTests.test_stage_anchor_projection_catches_missing_information) ... ok
+test_capability_is_honest_about_unimplemented_focus (test_camera_execution.ResourceTests.test_capability_is_honest_about_unimplemented_focus) ... ok
+test_changed_tool_marks_evidence_stale (test_camera_execution.ResourceTests.test_changed_tool_marks_evidence_stale) ... ok
+test_facts_do_not_infer_missing_character_data (test_camera_execution.ResourceTests.test_facts_do_not_infer_missing_character_data) ... ok
+test_query_returns_relevant_packet_and_no_false_match (test_camera_execution.ResourceTests.test_query_returns_relevant_packet_and_no_false_match) ... ok
+test_selection_allows_original_design_and_detects_stale_inputs (test_camera_execution.ResourceTests.test_selection_allows_original_design_and_detects_stale_inputs) ... ok
+test_selection_requires_actual_current_resource (test_camera_execution.ResourceTests.test_selection_requires_actual_current_resource) ... ok
+test_verified_tool_dependencies_current (test_camera_execution.ResourceTests.test_verified_tool_dependencies_current) ... ok
+test_complete_shots_partition_and_partial_are_explicit (test_export_handoff.HandoffExportTests.test_complete_shots_partition_and_partial_are_explicit) ... ok
+test_missing_low_resolution_and_corrupt_frames_rejected (test_export_handoff.HandoffExportTests.test_missing_low_resolution_and_corrupt_frames_rejected) ... ok
+test_never_cut_an_oversized_shot_or_spilled_dialogue (test_export_handoff.HandoffExportTests.test_never_cut_an_oversized_shot_or_spilled_dialogue) ... ok
+test_nonempty_and_outside_destinations_never_overwritten (test_export_handoff.HandoffExportTests.test_nonempty_and_outside_destinations_never_overwritten) ... ok
+test_plan_only_does_not_create_output (test_export_handoff.HandoffExportTests.test_plan_only_does_not_create_output) ... ok
+test_proposal_prefers_explicit_editorial_break_and_needs_review (test_export_handoff.HandoffExportTests.test_proposal_prefers_explicit_editorial_break_and_needs_review) ... ok
+test_real_silent_clean_video_bundle_and_source_preservation (test_export_handoff.HandoffExportTests.test_real_silent_clean_video_bundle_and_source_preservation) ... ok
+test_reject_duplicate_reordered_and_unknown_shots (test_export_handoff.HandoffExportTests.test_reject_duplicate_reordered_and_unknown_shots) ... ok
+test_source_manifest_mismatch_rejected (test_export_handoff.HandoffExportTests.test_source_manifest_mismatch_rejected) ... ok
+test_asset_paths_names_collisions_and_voice_or_video_outputs_are_rejected (test_handoff_contract.HandoffContractTests.test_asset_paths_names_collisions_and_voice_or_video_outputs_are_rejected) ... ok
+test_cross_sequence_relative_times_use_global_frames (test_handoff_contract.HandoffContractTests.test_cross_sequence_relative_times_use_global_frames) ... ok
+test_each_shot_needs_performance_and_role_asset_must_be_in_segment_assets (test_handoff_contract.HandoffContractTests.test_each_shot_needs_performance_and_role_asset_must_be_in_segment_assets) ... ok
+test_offscreen_role_without_asset_still_has_voice_reference (test_handoff_contract.HandoffContractTests.test_offscreen_role_without_asset_still_has_voice_reference) ... ok
+test_opening_requires_preview_video_usage (test_handoff_contract.HandoffContractTests.test_opening_requires_preview_video_usage) ... ok
+test_prompt_does_not_render_paths_or_workflow_instructions (test_handoff_contract.HandoffContractTests.test_prompt_does_not_render_paths_or_workflow_instructions) ... ok
+test_prompt_uses_local_time_original_dialogue_offscreen_marker_and_safe_references (test_handoff_contract.HandoffContractTests.test_prompt_uses_local_time_original_dialogue_offscreen_marker_and_safe_references) ... ok
+test_strict_constraints_reject_bool_int_mixups_and_bad_delivery_settings (test_handoff_contract.HandoffContractTests.test_strict_constraints_reject_bool_int_mixups_and_bad_delivery_settings) ... ok
+test_symlink_escape_is_rejected_when_supported (test_handoff_contract.HandoffContractTests.test_symlink_escape_is_rejected_when_supported) ... skipped 'symlink creation unavailable'
+test_valid_contract (test_handoff_contract.HandoffContractTests.test_valid_contract) ... ok
+test_validator_returns_errors_for_non_string_segment_asset_and_role_ids (test_handoff_contract.HandoffContractTests.test_validator_returns_errors_for_non_string_segment_asset_and_role_ids) ... ok
+test_validator_returns_errors_for_unhashable_role_asset_reference (test_handoff_contract.HandoffContractTests.test_validator_returns_errors_for_unhashable_role_asset_reference) ... ok
+test_validator_returns_errors_for_unhashable_shot_id (test_handoff_contract.HandoffContractTests.test_validator_returns_errors_for_unhashable_shot_id) ... ok
+test_voice_output_token_cannot_collide_with_asset_filename (test_handoff_contract.HandoffContractTests.test_voice_output_token_cannot_collide_with_asset_filename) ... ok
+test_voice_ref_must_be_one_token (test_handoff_contract.HandoffContractTests.test_voice_ref_must_be_one_token) ... ok
+test_windows_filename_edge_cases_and_reserved_handoff_outputs (test_handoff_contract.HandoffContractTests.test_windows_filename_edge_cases_and_reserved_handoff_outputs) ... ok
+test_workflow_words_are_rejected_in_all_prompt_author_text_fields (test_handoff_contract.HandoffContractTests.test_workflow_words_are_rejected_in_all_prompt_author_text_fields) ... ok
+test_auto_exposure_change_invalidates_final_cache (test_pipeline.PipelineTests.test_auto_exposure_change_invalidates_final_cache) ... ok
+test_concurrent_output_is_rejected (test_pipeline.PipelineTests.test_concurrent_output_is_rejected) ... ok
+test_draft_quality_failure_is_deliverable_but_not_formal_or_technical_failure (test_pipeline.PipelineTests.test_draft_quality_failure_is_deliverable_but_not_formal_or_technical_failure) ... ok
+test_equals_scope_is_normalized_and_saved (test_pipeline.PipelineTests.test_equals_scope_is_normalized_and_saved) ... ok
+test_failure_preserves_stage_and_raw_log (test_pipeline.PipelineTests.test_failure_preserves_stage_and_raw_log) ... ok
+test_input_change_refuses_stale_frames_without_deleting_them (test_pipeline.PipelineTests.test_input_change_refuses_stale_frames_without_deleting_them) ... ok
+test_legacy_output_without_manifest_is_not_adopted (test_pipeline.PipelineTests.test_legacy_output_without_manifest_is_not_adopted) ... ok
+test_missing_spec_and_unsafe_delivery_rejected_before_work (test_pipeline.PipelineTests.test_missing_spec_and_unsafe_delivery_rejected_before_work) ... ok
+test_settings_and_blender_version_invalidate_cache (test_pipeline.PipelineTests.test_settings_and_blender_version_invalidate_cache) ... ok
+test_unknown_shots_stop_before_tts_and_blender (test_pipeline.PipelineTests.test_unknown_shots_stop_before_tts_and_blender) ... ok
+test_2d_move_has_no_height_warning (test_preflight.PreflightTests.test_2d_move_has_no_height_warning) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmplyz8m90r\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmplyz8m90r\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmplyz8m90r\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmplyz8m90r\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_3d_move_warning_allows_preview (test_preflight.PreflightTests.test_3d_move_warning_allows_preview) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpaakrs8fm\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpaakrs8fm\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpaakrs8fm\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpaakrs8fm\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_clean_project_ignores_stale_timing_and_does_not_write (test_preflight.PreflightTests.test_clean_project_ignores_stale_timing_and_does_not_write) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpe376qwut\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpe376qwut\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpe376qwut\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpe376qwut\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cli_report_and_exit_codes (test_preflight.PreflightTests.test_cli_report_and_exit_codes) ... ok
+test_cli_will_not_overwrite_project_input (test_preflight.PreflightTests.test_cli_will_not_overwrite_project_input) ... ok
+test_director_concept_alias_does_not_block_valid_dp_coordinate (test_preflight.PreflightTests.test_director_concept_alias_does_not_block_valid_dp_coordinate) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpm3jxk2c5\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpm3jxk2c5\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpm3jxk2c5\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpm3jxk2c5\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_invalid_json_missing_file_and_nan_report_errors (test_preflight.PreflightTests.test_invalid_json_missing_file_and_nan_report_errors) ... ok
+test_malformed_structures_report_instead_of_crashing (test_preflight.PreflightTests.test_malformed_structures_report_instead_of_crashing) ... ok
+test_original_motion_compile_failure_is_not_swallowed (test_preflight.PreflightTests.test_original_motion_compile_failure_is_not_swallowed) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpd3ilfjj4\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpd3ilfjj4\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpd3ilfjj4\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpd3ilfjj4\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_out_of_order_event_list_uses_resolved_time (test_preflight.PreflightTests.test_out_of_order_event_list_uses_resolved_time) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpf2xbkfv8\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpf2xbkfv8\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpf2xbkfv8\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpf2xbkfv8\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_partial_attachment_is_warning_not_full_coverage_error (test_preflight.PreflightTests.test_partial_attachment_is_warning_not_full_coverage_error) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpfcxc0hdv\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpfcxc0hdv\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpfcxc0hdv\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpfcxc0hdv\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rider_move_is_also_overridden (test_preflight.PreflightTests.test_rider_move_is_also_overridden) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmbjehm3j\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmbjehm3j\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmbjehm3j\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmbjehm3j\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rider_turn_is_a_confirmed_error (test_preflight.PreflightTests.test_rider_turn_is_a_confirmed_error) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmjlmapgw\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmjlmapgw\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmjlmapgw\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpmjlmapgw\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_turn_after_place_detaches_and_is_not_misreported (test_preflight.PreflightTests.test_turn_after_place_detaches_and_is_not_misreported) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp3fqf275z\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp3fqf275z\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp3fqf275z\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp3fqf275z\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unknown_pose_name_errors_and_unknown_pose_field_warns (test_preflight.PreflightTests.test_unknown_pose_name_errors_and_unknown_pose_field_warns) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmprgy3eiel\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmprgy3eiel\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmprgy3eiel\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmprgy3eiel\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unknown_references_and_inactive_actor_are_errors (test_preflight.PreflightTests.test_unknown_references_and_inactive_actor_are_errors) ... ok
+test_vehicle_turn_is_supported (test_preflight.PreflightTests.test_vehicle_turn_is_supported) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp917ir21e\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp917ir21e\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp917ir21e\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp917ir21e\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_actual_surface_support_passes (test_production_v2.ContractTests.test_actual_surface_support_passes) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1dnq6q5l\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1dnq6q5l\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1dnq6q5l\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1dnq6q5l\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_audits_do_not_write_inputs (test_production_v2.ContractTests.test_audits_do_not_write_inputs) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpvpdvuhod\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpvpdvuhod\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpvpdvuhod\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpvpdvuhod\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_blocked_route_fails_and_names_obstacle (test_production_v2.ContractTests.test_blocked_route_fails_and_names_obstacle) ... ok
+test_chosen_speed_outside_context_range_rejected (test_production_v2.ContractTests.test_chosen_speed_outside_context_range_rejected) ... ok
+test_clear_route_passes (test_production_v2.ContractTests.test_clear_route_passes) ... ok
+test_explicit_script_exception_declaration_is_not_engine_approval (test_production_v2.ContractTests.test_explicit_script_exception_declaration_is_not_engine_approval) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpi5z2dr1i\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpi5z2dr1i\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpi5z2dr1i\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpi5z2dr1i\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_forged_local_quote_rejected (test_production_v2.ContractTests.test_forged_local_quote_rejected) ... ok
+test_forged_surface_contact_fails (test_production_v2.ContractTests.test_forged_surface_contact_fails) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpeon2_mbx\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpeon2_mbx\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpeon2_mbx\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpeon2_mbx\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_low_opening_rejected (test_production_v2.ContractTests.test_low_opening_rejected) ... ok
+test_malformed_inputs_report_not_traceback (test_production_v2.ContractTests.test_malformed_inputs_report_not_traceback) ... ok
+test_missing_case_rejected (test_production_v2.ContractTests.test_missing_case_rejected) ... ok
+test_missing_explicit_speed_rejected (test_production_v2.ContractTests.test_missing_explicit_speed_rejected) ... ok
+test_nan_speed_rejected (test_production_v2.ContractTests.test_nan_speed_rejected) ... ok
+test_real_walk_and_fall_compiled_metrics (test_production_v2.ContractTests.test_real_walk_and_fall_compiled_metrics) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1ub_zpks\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1ub_zpks\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1ub_zpks\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmp1ub_zpks\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_short_fall_does_not_measure_after_bounce (test_production_v2.ContractTests.test_short_fall_does_not_measure_after_bounce) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpt4jyepvs\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpt4jyepvs\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpt4jyepvs\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpt4jyepvs\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_solid_wall_cannot_be_called_open_door (test_production_v2.ContractTests.test_solid_wall_cannot_be_called_open_door) ... ok
+test_unapproved_exception_rejected (test_production_v2.ContractTests.test_unapproved_exception_rejected) ... ok
+test_unsupported_initial_hover_is_rejected (test_production_v2.ContractTests.test_unsupported_initial_hover_is_rejected) ... D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpgiqleu3y\\sets.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpgiqleu3y\\blocking.json' mode='r' encoding='utf-8'>
+  sets = json.load(open(os.path.join(P, "sets.json"))); blk = json.load(open(os.path.join(P, "blocking.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpgiqleu3y\\director.json' mode='r' encoding='utf-8'>
+  D = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\KIMI\previs-pro-workspace\work\skill_upgrade\github_publish_20261019\skill\tools\timing.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\liurongyi\\AppData\\Local\\Temp\\tmpgiqleu3y\\director.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(P, "director.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bad_plan_stops_before_tts_or_blender (test_production_v2.PipelineV2Tests.test_bad_plan_stops_before_tts_or_blender) ... ok
+test_contract_change_invalidates_cache (test_production_v2.PipelineV2Tests.test_contract_change_invalidates_cache) ... ok
+test_impossible_throw_never_accelerated (test_production_v2.StrictBallisticTests.test_impossible_throw_never_accelerated) ... ok
+test_legacy_default_retained (test_production_v2.StrictBallisticTests.test_legacy_default_retained) ... ok
+test_nonfinite_and_nonpositive_rejected (test_production_v2.StrictBallisticTests.test_nonfinite_and_nonpositive_rejected) ... ok
+test_release_speed_and_endpoint_both_arcs (test_production_v2.StrictBallisticTests.test_release_speed_and_endpoint_both_arcs) ... ok
+test_short_and_long_solution_distinct (test_production_v2.StrictBallisticTests.test_short_and_long_solution_distinct) ... ok
+test_actual_set_anchor_valid (test_review_cinematography.CinematographyTests.test_actual_set_anchor_valid) ... ok
+test_correct_orbit_parameter (test_review_cinematography.CinematographyTests.test_correct_orbit_parameter) ... ok
+test_fixed_centred_empty_layers_are_valid (test_review_cinematography.CinematographyTests.test_fixed_centred_empty_layers_are_valid) ... ok
+test_fixed_legitimate_pan_is_valid (test_review_cinematography.CinematographyTests.test_fixed_legitimate_pan_is_valid) ... ok
+test_fixed_placement_ignored_translation_rejected (test_review_cinematography.CinematographyTests.test_fixed_placement_ignored_translation_rejected) ... ok
+test_handoff_focus_is_explicit_and_propagated (test_review_cinematography.CinematographyTests.test_handoff_focus_is_explicit_and_propagated) ... ok
+test_ignored_orbit_parameter_rejected (test_review_cinematography.CinematographyTests.test_ignored_orbit_parameter_rejected) ... ok
+test_legacy_prompt_no_metadata_change (test_review_cinematography.CinematographyTests.test_legacy_prompt_no_metadata_change) ... ok
+test_metadata_not_instruction_channel (test_review_cinematography.CinematographyTests.test_metadata_not_instruction_channel) ... ok
+test_missing_story_reason (test_review_cinematography.CinematographyTests.test_missing_story_reason) ... ok
+test_native_focus_false_claim (test_review_cinematography.CinematographyTests.test_native_focus_false_claim) ... ok
+test_no_static_reason (test_review_cinematography.CinematographyTests.test_no_static_reason) ... ok
+test_read_only (test_review_cinematography.CinematographyTests.test_read_only) ... ok
+test_review_pending (test_review_cinematography.CinematographyTests.test_review_pending) ... ok
+test_review_source_and_artifact_provenance (test_review_cinematography.CinematographyTests.test_review_source_and_artifact_provenance) ... ok
+test_unknown_foreground (test_review_cinematography.CinematographyTests.test_unknown_foreground) ... ok
+test_whip_needs_from (test_review_cinematography.CinematographyTests.test_whip_needs_from) ... ok
+test_native_camera_translations (test_review_cinematography.NativeCameraSmokeTests.test_native_camera_translations) ... ok
+test_pan_and_tilt_need_moving_attention (test_review_cinematography.NativeCameraSmokeTests.test_pan_and_tilt_need_moving_attention) ... ok
+test_roll_and_orbit_are_distinct (test_review_cinematography.NativeCameraSmokeTests.test_roll_and_orbit_are_distinct) ... ok
+test_whip_changes_actual_aim (test_review_cinematography.NativeCameraSmokeTests.test_whip_changes_actual_aim) ... ok
+test_adjacent_shots_detect_side_flip_across_sequence_boundary (test_review_continuity.ContinuityTests.test_adjacent_shots_detect_side_flip_across_sequence_boundary) ... ok
+test_duplicate_actor_id_is_rejected (test_review_continuity.ContinuityTests.test_duplicate_actor_id_is_rejected) ... ok
+test_duplicate_and_unknown_shots_and_missing_actor_roots_are_reported (test_review_continuity.ContinuityTests.test_duplicate_and_unknown_shots_and_missing_actor_roots_are_reported) ... ok
+test_dynamic_actor_line_catches_flip_a_fixed_reference_axis_can_miss (test_review_continuity.ContinuityTests.test_dynamic_actor_line_catches_flip_a_fixed_reference_axis_can_miss) ... ok
+test_explicit_axis_cross_is_reported_as_declared_not_suppressed (test_review_continuity.ContinuityTests.test_explicit_axis_cross_is_reported_as_declared_not_suppressed) ... ok
+test_near_axis_and_missing_sample_are_insufficient_not_pass (test_review_continuity.ContinuityTests.test_near_axis_and_missing_sample_are_insufficient_not_pass) ... ok
+test_changed_visual_artifact_pending (test_review_director.DirectorReviewTests.test_changed_visual_artifact_pending) ... ok
+test_equal_lengths_only_warning (test_review_director.DirectorReviewTests.test_equal_lengths_only_warning) ... ok
+test_image_only_not_continuous_review (test_review_director.DirectorReviewTests.test_image_only_not_continuous_review) ... ok
+test_invalid_root_json (test_review_director.DirectorReviewTests.test_invalid_root_json) ... ok
+test_measured_beat_metrics (test_review_director.DirectorReviewTests.test_measured_beat_metrics) ... ok
+test_measured_needs_visual_record (test_review_director.DirectorReviewTests.test_measured_needs_visual_record) ... ok
+test_missing_coverage_rejected (test_review_director.DirectorReviewTests.test_missing_coverage_rejected) ... ok
+test_missing_scale_reason_rejected (test_review_director.DirectorReviewTests.test_missing_scale_reason_rejected) ... ok
+test_read_only (test_review_director.DirectorReviewTests.test_read_only) ... ok
+test_stale_review_rejected (test_review_director.DirectorReviewTests.test_stale_review_rejected) ... ok
+test_valid_plan (test_review_director.DirectorReviewTests.test_valid_plan) ... ok
+test_action_beat_only_static_close_has_evidence_and_optional_advice (test_shot_language_review.ShotLanguageReviewTests.test_action_beat_only_static_close_has_evidence_and_optional_advice) ... ok
+test_cli_writes_report_without_failing_on_review_items (test_shot_language_review.ShotLanguageReviewTests.test_cli_writes_report_without_failing_on_review_items) ... ok
+test_closeup_and_els_runs_are_reported_separately (test_shot_language_review.ShotLanguageReviewTests.test_closeup_and_els_runs_are_reported_separately) ... ok
+test_emotional_turn_with_unchanged_coverage_is_advisory (test_shot_language_review.ShotLanguageReviewTests.test_emotional_turn_with_unchanged_coverage_is_advisory) ... ok
+test_exact_unexplained_repeated_coverage_has_evidence_but_motivated_run_does_not (test_shot_language_review.ShotLanguageReviewTests.test_exact_unexplained_repeated_coverage_has_evidence_but_motivated_run_does_not) ... ok
+test_explicit_offscreen_insert_is_legal_and_read_only (test_shot_language_review.ShotLanguageReviewTests.test_explicit_offscreen_insert_is_legal_and_read_only) ... ok
+test_explicit_review_note_can_explain_sustained_listener_closeup (test_shot_language_review.ShotLanguageReviewTests.test_explicit_review_note_can_explain_sustained_listener_closeup) ... ok
+test_flags_long_full_line_on_listener_closeup_with_evidence (test_shot_language_review.ShotLanguageReviewTests.test_flags_long_full_line_on_listener_closeup_with_evidence) ... ok
+test_long_offscreen_reaction_wording_needs_explicit_reason_to_suppress (test_shot_language_review.ShotLanguageReviewTests.test_long_offscreen_reaction_wording_needs_explicit_reason_to_suppress) ... ok
+test_motivated_repeated_push_family_is_not_a_generic_warning (test_shot_language_review.ShotLanguageReviewTests.test_motivated_repeated_push_family_is_not_a_generic_warning) ... ok
+test_ots_foreground_relation_and_group_coverage_are_legal_choices (test_shot_language_review.ShotLanguageReviewTests.test_ots_foreground_relation_and_group_coverage_are_legal_choices) ... ok
+test_short_explained_listener_reaction_is_not_flagged (test_shot_language_review.ShotLanguageReviewTests.test_short_explained_listener_reaction_is_not_flagged) ... ok
+test_actor_path_and_vehicle_attachment_share_world (test_spatial_proxy_scale.SpatialProxyScale.test_actor_path_and_vehicle_attachment_share_world) ... ok
+test_bad_time_and_nonfinite_rejected (test_spatial_proxy_scale.SpatialProxyScale.test_bad_time_and_nonfinite_rejected) ... ok
+test_fiction_exception_needs_original_user_quote (test_spatial_proxy_scale.SpatialProxyScale.test_fiction_exception_needs_original_user_quote) ... ok
+test_jump_from_carrier_uses_support_then_detaches (test_spatial_proxy_scale.SpatialProxyScale.test_jump_from_carrier_uses_support_then_detaches) ... ok
+test_jump_waits_for_carrier_track_and_uses_launch_position (test_spatial_proxy_scale.SpatialProxyScale.test_jump_waits_for_carrier_track_and_uses_launch_position) ... ok
+test_measured_scale_recomputes_raw_values (test_spatial_proxy_scale.SpatialProxyScale.test_measured_scale_recomputes_raw_values) ... ok
+test_measured_scale_rejects_missing_records_and_stale_source (test_spatial_proxy_scale.SpatialProxyScale.test_measured_scale_rejects_missing_records_and_stale_source) ... ok
+test_missing_entity_and_missing_basis_rejected (test_spatial_proxy_scale.SpatialProxyScale.test_missing_entity_and_missing_basis_rejected) ... ok
+test_path_has_correct_units_and_tangent (test_spatial_proxy_scale.SpatialProxyScale.test_path_has_correct_units_and_tangent) ... ok
+test_path_start_discontinuity_rejected (test_spatial_proxy_scale.SpatialProxyScale.test_path_start_discontinuity_rejected) ... ok
+test_proxy_anchor_preserves_metres_and_heading (test_spatial_proxy_scale.SpatialProxyScale.test_proxy_anchor_preserves_metres_and_heading) ... ok
+test_raised_door_anchor_includes_hinge_altitude (test_spatial_proxy_scale.SpatialProxyScale.test_raised_door_anchor_includes_hinge_altitude) ... ok
+test_real_size_positive_and_one_metre_book_rejected (test_spatial_proxy_scale.SpatialProxyScale.test_real_size_positive_and_one_metre_book_rejected) ... ok
+test_speed_overshoot_rejected_without_retiming (test_spatial_proxy_scale.SpatialProxyScale.test_speed_overshoot_rejected_without_retiming) ... ok
+test_unknown_component_parent_rejected (test_spatial_proxy_scale.SpatialProxyScale.test_unknown_component_parent_rejected) ... ok
+test_actual_source_quote_required (test_story_events.StoryEventTests.test_actual_source_quote_required) ... ok
+test_changed_dp_invalidates_geometry (test_story_events.StoryEventTests.test_changed_dp_invalidates_geometry) ... ok
+test_downstream_cannot_drop_director_event (test_story_events.StoryEventTests.test_downstream_cannot_drop_director_event) ... ok
+test_early_owner_detects_actual_switch_time_and_jump (test_story_events.StoryEventTests.test_early_owner_detects_actual_switch_time_and_jump) ... ok
+test_empty_contract_requires_reason (test_story_events.StoryEventTests.test_empty_contract_requires_reason) ... ok
+test_event_change_invalidates_render_cache (test_story_events.StoryEventTests.test_event_change_invalidates_render_cache) ... ok
+test_forged_pass_flag_cannot_replace_raw_window (test_story_events.StoryEventTests.test_forged_pass_flag_cannot_replace_raw_window) ... ok
+test_hand_orient_attachment_uses_arm_rotation (test_story_events.StoryEventTests.test_hand_orient_attachment_uses_arm_rotation) ... ok
+test_missing_measured_evidence_never_passes (test_story_events.StoryEventTests.test_missing_measured_evidence_never_passes) ... ok
+test_missing_window_frames_rejected (test_story_events.StoryEventTests.test_missing_window_frames_rejected) ... ok
+test_offscreen_voice_allowed_without_face_requirement (test_story_events.StoryEventTests.test_offscreen_voice_allowed_without_face_requirement) ... ok
+test_old_project_compatible (test_story_events.StoryEventTests.test_old_project_compatible) ... ok
+test_palm_invalid_units_rejected (test_story_events.StoryEventTests.test_palm_invalid_units_rejected) ... ok
+test_palm_opt_in_and_other_side_default (test_story_events.StoryEventTests.test_palm_opt_in_and_other_side_default) ... ok
+test_unsupported_vfx_not_certified (test_story_events.StoryEventTests.test_unsupported_vfx_not_certified) ... ok
+test_valid_plan_does_not_claim_geometry (test_story_events.StoryEventTests.test_valid_plan_does_not_claim_geometry) ... ok
+test_visibility_fault_propagates (test_story_events.StoryEventTests.test_visibility_fault_propagates) ... ok
+test_explicit_user_pov_spec_remains_failure (test_story_first_review.StoryFirstReview.test_explicit_user_pov_spec_remains_failure) ... ok
+test_extreme_emotion_without_pov_is_advice_not_quota (test_story_first_review.StoryFirstReview.test_extreme_emotion_without_pov_is_advice_not_quota) ... ok
+test_hands_without_content_reason_still_flagged (test_story_first_review.StoryFirstReview.test_hands_without_content_reason_still_flagged) ... ok
+test_head_detachment_remains_failure (test_story_first_review.StoryFirstReview.test_head_detachment_remains_failure) ... ok
+test_missing_story_design_blocks_even_with_valid_proxy_reason (test_story_first_review.StoryFirstReview.test_missing_story_design_blocks_even_with_valid_proxy_reason) ... ok
+test_qa_summary_does_not_reintroduce_pov_as_must_fix (test_story_first_review.StoryFirstReview.test_qa_summary_does_not_reintroduce_pov_as_must_fix) ... ok
+test_same_fixture_legacy_still_blocks (test_story_first_review.StoryFirstReview.test_same_fixture_legacy_still_blocks) ... ok
+test_slow_moving_or_frozen_frames_not_exempted_by_style (test_story_first_review.StoryFirstReview.test_slow_moving_or_frozen_frames_not_exempted_by_style) ... ok
+test_unknown_flag_cannot_self_declare_nonblocking (test_story_first_review.StoryFirstReview.test_unknown_flag_cannot_self_declare_nonblocking) ... ok
+test_unsupported_policy_rejected (test_story_first_review.StoryFirstReview.test_unsupported_policy_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 215 tests in 35.241s
+
+OK (skipped=1)
+{"shot_count": 1, "scene_count": 0, "dialogue_line_count": 1, "review_issue_count": 1, "dialogue_subject_review_count": 1, "long_listener_line_count": 0, "long_closeup_run_count": 0, "long_els_run_count": 0, "exception_count": 0}
+report: C:\Users\liurongyi\AppData\Local\Temp\tmpkwac98fn\report.json
